@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>TallyCaster – Screen design</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #172d38; background: #eaf0f2; font: 16px/1.6 "Yu Gothic UI", Meiryo, sans-serif }
+header { background: #152e39; color: white; padding: 10px max(4vw,20px); display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 24px }
+h1 { font-size: 23px; margin: 0 }
+.state { margin-left: auto; font-size: 15px; color: #dbedee }
+.shell { max-width: 1360px; margin: auto; padding: 10px clamp(12px,3vw,36px) 20px }
+.note { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 14px; color: #47606b; margin: 0 0 8px }
+select { font: inherit; color: inherit; padding: 2px 5px }
+nav { display: flex; flex-wrap: wrap; gap: 5px; border-bottom: 2px solid #abc0c7 }
+button { font: inherit; color: inherit }
+nav button { padding: 10px clamp(10px,2.4vw,30px); border: 0; background: transparent; cursor: pointer; font-weight: 600; border-radius: 6px 6px 0 0 }
+nav button[aria-selected="true"] { background: #245665; color: white }
+button:focus-visible { outline: 3px solid #b76a14; outline-offset: -3px }
+h2 { font-size: 25px; margin: 18px 0 4px }
+h3 { font-size: 18px; margin: 0 0 10px }
+p { margin: 0 0 10px }
+.desc { margin-bottom: 18px; color: #435a65 }
+.grid { display: grid; grid-template-columns: minmax(0,1.07fr) minmax(0,1fr); gap: 16px; align-items: start }
+.card { padding: 19px; background: white; border: 1px solid #bcccd1; border-radius: 8px }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #e0f2e9; color: #14533e; font-size: 14px; font-weight: 600 }
+.idle { background: #edf1f3; color: #435a65 }
+.label { margin: 13px 0 4px; font-weight: 600; display: block }
+.field { background: #f6f9f9; padding: 7px 10px; border: 1px solid #a1b7bf; border-radius: 4px; overflow-wrap: anywhere }
+.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 13px }
+.action { display: inline-block; padding: 5px 11px; border: 1px solid #91aab4; border-radius: 4px; color: #244957; background: #f8fafa; font-weight: 600 }
+.accent { background: #245665; color: white; border-color: #245665 }
+.monitors { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 12px 0 }
+.monitors .card,.pool { padding: 11px 14px }
+.pool h3,.monitors h3 { margin: 0 }
+.pool-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 8px }
+.media { padding: 7px 11px; border: 1px solid #d5dfe2; border-radius: 4px }
+.selected { background: #e7f1f3; border-left: 4px solid #267084; padding-left: 5px }
+.details { color: #4b626c; font-size: 14px }
+.thumb { height: clamp(104px,25vh,230px); margin: 7px 0; border: 4px solid #536573; border-radius: 4px; display: grid; place-content: center; gap: 4px; text-align: center; color: white; background: #223641 }
+.thumb strong { font-size: clamp(19px,2.8vw,35px); letter-spacing: .03em }
+.thumb span { font-size: 14px }
+.cue { background: linear-gradient(120deg,#403b58 63%,#514a70 63%); border-color: #665e7e }
+#program-monitor[data-mode=live] { background: linear-gradient(120deg,#234658 63%,#285569 63%) }
+#program-monitor[data-mode=holding] { background: #101416 }
+#program-monitor.onair { border-color: #dc3831 }
+.tag.onair { color: white; background: #a42521 }
+#tally:not(.onair) { color: #394e59; background: #e4eaed }
+[hidden] { display: none !important }
+.mini { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin-top: 6px }
+.mini .field { padding: 2px 8px }
+.seek { height: 5px; margin: 5px 0; border-radius: 4px; background: linear-gradient(to right,#705d85 26%,#d9dfe2 26%) }
+.between { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center }
+.line { border-top: 1px solid #d5dfe2; padding-top: 12px; margin-top: 15px }
+.n { font-variant-numeric: tabular-nums }
+.meter { background: linear-gradient(to right,#357c59 64%,#dce6df 64%); max-width: 230px; height: 9px; border-radius: 3px; margin: 5px 0 }
+.stack { display: grid; gap: 16px; min-width: 0 }
+.nowrap { white-space: nowrap }
+.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px; margin-bottom: 8px }
+.card select { display: block; width: 100%; max-width: 260px; padding: 6px 8px; border: 1px solid #a1b7bf; border-radius: 4px; background: #fff }
+.card select:disabled { background: #eef2f3; color: #55666e; cursor: not-allowed }
+@media (max-width: 760px) { .grid,.pool-grid,.pair { grid-template-columns: 1fr } .state { margin-left: 0 } .card { padding: 12px } .monitors { gap: 5px } .monitors .card { padding: 8px; overflow-wrap: anywhere } .thumb { height: clamp(86px,26vw,180px) } }
+</style>
+<header><h1 data-key="app">TallyCaster</h1><span id="global-state" class="state" role="status"></span></header>
+<main class="shell">
+  <div class="note"><span data-key="note">Design preview only. No connection, playback or transmission.</span>
+    <span><label><span data-key="language">Language</span> <select id="language"><option value="auto" data-key="system">System</option><option value="en">English</option><option value="ja">日本語</option></select></label>
+      <label><span data-key="example">Preview state</span> <select id="scenario">
+        <option value="live" data-key="live">Sending media</option><option value="idle" data-key="idle">Offline</option><option value="connecting" data-key="connecting">Connecting</option>
+        <option value="holding" data-key="holding">Sending black and silence</option><option value="stopping" data-key="stopping">Stopping</option><option value="fault" data-key="fault">Disconnected</option>
+      </select></label></span>
+  </div>
+  <nav role="tablist" aria-labelledby="t-manage t-settings">
+    <button id="t-manage" role="tab" aria-selected="true" aria-controls="manage" data-key="dashboard">Playout dashboard</button>
+    <button id="t-settings" role="tab" aria-selected="false" aria-controls="settings" tabindex="-1" data-key="settings">Streaming settings</button>
+  </nav>
+
+  <section role="tabpanel" id="settings" aria-labelledby="t-settings" hidden>
+    <h2 data-key="settings">Streaming settings</h2>
+    <p class="desc" data-key="pair">Use the URL and key issued together for the target Teams meeting.</p>
+    <div class="grid">
+      <div class="stack">
+        <div class="card"><h3 data-key="destination">Destination</h3>
+          <span class="label" data-key="url">Server ingest URL</span>
+          <div class="field">rtmps://ingest.example.invalid:50119/live</div>
+          <span class="label" data-key="key">Stream key</span><div class="field">••••••••••••••••</div>
+          <div class="buttons"><span class="action" id="apply-label"></span></div>
+        </div>
+        <div class="card"><h3 data-key="quality">Output quality</h3>
+          <p class="details" data-key="qualityFormat">1280×720 · 30 fps · H.264 CBR · AAC-LC 48 kHz stereo</p>
+          <div class="pair">
+            <div><label class="label" for="video-bitrate" data-key="videoBitrate">Video bitrate</label><select id="video-bitrate"></select></div>
+            <div><label class="label" for="audio-bitrate" data-key="audioBitrate">Audio bitrate</label><select id="audio-bitrate"></select></div>
+          </div>
+          <p class="details" id="quality-state"></p>
+          <p id="bandwidth"></p>
+          <p class="details" data-key="lowRateNote">At 1,000 kbps or below, clips with fine detail or fast motion can exceed the selected rate.</p>
+          <p class="details" data-key="qualitySaved">Your selection is kept on this PC. The URL and stream key are not saved.</p>
+        </div>
+      </div>
+      <aside class="card"><h3 data-key="teamsSetup">Set up Teams</h3>
+        <p data-key="teamsHelp">Enable RTMP-In under Production tools in the meeting options. Paste the server ingest URL and stream key into the fields on the left.</p>
+        <p class="line" data-key="applyHelp">Apply does not send video. Join the meeting, prepare a clip on the dashboard, then select Take.</p>
+        <p class="details" data-key="credentials">Connection details are discarded when you close the app.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="manage" aria-labelledby="t-manage">
+    <div class="monitors">
+      <div class="card"><div class="between"><h3 data-key="queue">Send queue</h3><span class="tag" data-key="ready">Ready · 1 / 1</span></div>
+        <div class="thumb cue"><span data-key="preview">Preview only</span><strong>講演本編</strong></div>
+        <div class="seek"></div><div class="between n"><span><span data-key="position">Preview</span>　2:35.000</span><span><span data-key="duration">Duration</span>　10:00</span></div>
+        <div class="mini"><span class="action" data-key="playPause">Play / pause</span><span class="action" data-key="usePosition">Use this position</span></div>
+        <div class="mini"><span data-key="start">Start at (m:ss)</span><span class="field n">2:35</span><span class="action accent" data-key="take">Take →</span></div>
+      </div>
+      <div class="card"><div class="between"><h3 data-key="program">Program</h3><span class="tag onair" id="tally" role="status">● ON AIR</span></div>
+        <div id="program-monitor" class="thumb onair" data-mode="live"><span data-key="localFeed">Local outgoing video</span><strong id="program-title"></strong></div>
+        <div class="between n"><span id="program-time"></span><span class="details" id="program-details"></span></div>
+        <div class="details" id="audio"></div><div class="meter" id="meter"></div>
+        <div class="mini"><span class="action" data-key="stop">Stop streaming…</span><span class="details" data-key="monitorHelp">Check reception and staging in Teams</span></div>
+      </div>
+    </div>
+    <div class="card pool"><div class="between"><h3 data-key="pool">Media pool</h3><div class="mini"><span class="action" data-key="add">Add media</span><span class="action accent" data-key="enqueue">Queue selected clip ↑</span></div></div>
+      <div class="pool-grid">
+        <div class="media"><strong>開会映像.mp4</strong> <span class="tag" id="current-tag" data-key="live">Sending media</span><div class="details">3:20　H.264 · <span data-key="hasAudio">Audio</span></div></div>
+        <div class="media selected"><strong>講演本編.mp4</strong> <span class="tag idle" data-key="selected">Selected</span><div class="details">10:00　H.264 · <span data-key="hasAudio">Audio</span></div></div>
+        <div class="media"><strong>閉会案内.mp4</strong><div class="details">1:15　H.264 · <span data-key="noAudio">No audio</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+const byId = id => document.getElementById(id);
+const labels = Array.from(document.querySelectorAll('[data-key]'));
+const en = Object.fromEntries(labels.map(el => [el.dataset.key, el.textContent]));
+Object.assign(en,{title:'TallyCaster – Screen design',black:'Black and silence',time:'1:42 / 3:20 · 1:38 remaining',noTime:'Position —',sound:'Program audio: −18 dBFS',silence:'Program audio: silence',noSound:'Program audio: —',apply:'Apply',locked:'Settings locked during streaming operations',
+  defaultSuffix:' (default)',bandwidth:'Keep about {0} Mbps of upload bandwidth available (twice the total).',qualityNext:'Changes apply from the next Take.',
+  qualityLocked:'Locked while connecting, sending or stopping.',measured:'Video measured'});
+const ja = {app:'TallyCaster',title:'TallyCaster｜画面設計',note:'画面設計見本　実際の接続・再生・送信は行いません。',language:'言語',system:'システム設定',example:'表示例',
+  live:'送出中',idle:'未接続',connecting:'接続中',holding:'待機映像を送出中',stopping:'停止処理中',fault:'切断',dashboard:'送出ダッシュボード',settings:'配信設定',
+  pair:'対象の Teams 会議で発行された URL とキーを、一組として入力します。',destination:'接続先',url:'サーバー取り込み URL',key:'ストリームのキー',teamsSetup:'Teams 側の準備',
+  teamsHelp:'会議オプションの「制作ツール」で RTMP-In を有効にし、表示された URL とストリームのキーを左の欄に貼り付けてください。',
+  applyHelp:'「適用」では映像を送りません。会議に参加してから、ダッシュボードで素材を用意して「送出」を押します。',credentials:'接続情報はアプリを閉じると消去されます。',
+  queue:'送出キュー',ready:'準備完了　1 / 1',preview:'待機プレビュー',position:'プレビュー',duration:'尺',playPause:'試聴・一時停止',usePosition:'この位置を開始点にする',start:'開始位置（分:秒）',take:'送出 →',
+  program:'配信中',localFeed:'ローカル送出映像',stop:'配信停止…',monitorHelp:'受信・公開は Teams 側で確認',pool:'メディアプール',add:'素材を追加',enqueue:'選択素材をキューへ ↑',
+  hasAudio:'音声あり',selected:'選択中',noAudio:'音声なし',black:'黒画面・無音',time:'1:42 / 3:20　残り 1:38',noTime:'素材内時刻　—',sound:'送出音声　−18 dBFS',silence:'送出音声　無音',noSound:'送出音声　—',
+  apply:'適用',locked:'接続中・送出中・停止処理中は変更できません',
+  quality:'送出品質',qualityFormat:'1280×720 · 30 fps · H.264 CBR · AAC-LC 48 kHz ステレオ',videoBitrate:'映像ビットレート',audioBitrate:'音声ビットレート',
+  lowRateNote:'1,000 kbps 以下では、細かい模様や動きの多い素材で設定値を上回ることがあります。',qualitySaved:'選択内容はこの PC に保存されます。URL とストリームのキーは保存しません。',
+  defaultSuffix:'（既定）',bandwidth:'上り回線は約 {0} Mbps を確保してください（合計の2倍）。',qualityNext:'変更は次の「送出」から反映されます。',
+  qualityLocked:'接続中・送出中・停止処理中は変更できません。',measured:'映像実測'};
+const catalogs = {en,ja};
+const ladders = {video:[500,750,1000,1500,2000,2500,3000], audio:[96,128,160,192]};
+const defaults = {video:2000, audio:128};
+let text = en, lang = 'en';
+const kbps = kind => Number(byId(kind + '-bitrate').value);
+const number = value => value.toLocaleString(lang);
+function fillBitrates() {
+  for (const kind of ['video','audio']) {
+    const select = byId(kind + '-bitrate'), current = kbps(kind) || defaults[kind];
+    select.replaceChildren(...ladders[kind].map(value =>
+      new Option(number(value) + ' kbps' + (value === defaults[kind] ? text.defaultSuffix : ''), value, false, value === current)));
+  }
+}
+function showQuality(mode) {
+  const total = (kbps('video') + kbps('audio')) * 2 / 1000;
+  byId('bandwidth').textContent = text.bandwidth.replace('{0}', total.toLocaleString(lang, {maximumFractionDigits:1}));
+  const measured = mode === 'live' ? Math.round(kbps('video') * 1.01) : mode === 'holding' ? 30 : 0;
+  const details = byId('program-details'), reading = document.createElement('span');
+  reading.className = 'nowrap';
+  reading.textContent = measured ? `${text.measured} ${number(measured)} kbps` : '';
+  details.replaceChildren(`720p · 30 fps · ${number(kbps('video'))} / ${number(kbps('audio'))} kbps${measured ? ' · ' : ''}`, reading);
+}
+function showScenario(mode) {
+  const live = mode === 'live', holding = mode === 'holding', sending = live || holding;
+  byId('global-state').textContent = text[mode] + (live ? '　開会映像.mp4' : '');
+  byId('tally').textContent = sending ? '● ON AIR' : text[mode];
+  byId('tally').classList.toggle('onair', sending);
+  byId('program-monitor').classList.toggle('onair', sending);
+  byId('program-monitor').dataset.mode = mode;
+  byId('program-title').textContent = live ? '開会映像' : holding ? text.black : text[mode];
+  byId('program-time').textContent = live ? text.time : text.noTime;
+  byId('audio').textContent = live ? text.sound : holding ? text.silence : text.noSound;
+  byId('meter').hidden = !live;
+  byId('current-tag').hidden = !live;
+  const editable = ['idle','fault'].includes(mode);
+  byId('apply-label').textContent = editable ? text.apply : text.locked;
+  for (const kind of ['video','audio']) byId(kind + '-bitrate').disabled = !editable;
+  byId('quality-state').textContent = editable ? text.qualityNext : text.qualityLocked;
+  showQuality(mode);
+}
+function showLanguage() {
+  const requested = byId('language').value === 'auto' ? navigator.language : byId('language').value;
+  let locale = requested;
+  while (locale && !Object.hasOwn(catalogs, locale)) {
+    const split = locale.lastIndexOf('-');
+    locale = split < 0 ? '' : locale.slice(0,split);
+  }
+  lang = document.documentElement.lang = locale || 'en';
+  text = {...en,...catalogs[locale]};
+  labels.forEach(el => el.textContent = text[el.dataset.key]);
+  document.title = text.title;
+  fillBitrates();
+  showScenario(byId('scenario').value);
+}
+byId('language').addEventListener('change', showLanguage);
+for (const kind of ['video','audio']) byId(kind + '-bitrate').addEventListener('change', () => showQuality(byId('scenario').value));
+showLanguage();
+byId('scenario').addEventListener('change', e => showScenario(e.target.value));
+function show(tab) {
+  for (const item of tabs) {
+    const current = item === tab;
+    item.setAttribute('aria-selected', String(current));
+    item.tabIndex = current ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !current;
+  }
+}
+for (const [index, tab] of tabs.entries()) {
+  tab.addEventListener('click', () => show(tab));
+  tab.addEventListener('keydown', event => {
+    const targets = {ArrowRight:(index+1)%tabs.length, ArrowLeft:(index+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1};
+    if (!(event.key in targets)) return;
+    event.preventDefault();
+    const next = tabs[targets[event.key]];
+    show(next); next.focus();
+  });
+}
+</script>
+</html>
