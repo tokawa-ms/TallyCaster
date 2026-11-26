@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Product>TallyCaster</Product>
+    <Company>TallyCaster</Company>
+    <Copyright>Copyright (c) TallyCaster contributors</Copyright>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PlatformTarget>x64</PlatformTarget>
+    <SatelliteResourceLanguages>en;ja</SatelliteResourceLanguages>
+    <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
+    <MediaRuntimeDir>$(RepoRoot)artifacts\media-runtime\win-x64\</MediaRuntimeDir>
+    <NativeBridgeDir>$(RepoRoot)artifacts\native\win-x64\</NativeBridgeDir>
+  </PropertyGroup>
+</Project>

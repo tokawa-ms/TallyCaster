@@ -1,0 +1,103 @@
+{
+  "ffmpeg": {
+    "version": "n8.1.3",
+    "commit": "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7",
+    "repository": "https://github.com/FFmpeg/FFmpeg.git",
+    "license": "LGPL-2.1-or-later",
+    "patches": []
+  },
+  "configure": [
+    "--target-os=mingw32",
+    "--arch=x86_64",
+    "--cross-prefix=x86_64-w64-mingw32-",
+    "--pkg-config=false",
+    "--extra-version=tallycaster",
+    "--extra-ldflags=-Wl,--no-insert-timestamp",
+    "--enable-shared",
+    "--disable-static",
+    "--disable-programs",
+    "--disable-doc",
+    "--disable-debug",
+    "--disable-autodetect",
+    "--enable-w32threads",
+    "--enable-mediafoundation",
+    "--enable-d3d11va",
+    "--enable-schannel",
+    "--enable-network",
+    "--disable-everything",
+    "--disable-avdevice",
+    "--disable-avfilter",
+    "--enable-encoder=h264_mf,aac_mf",
+    "--enable-bsf=h264_metadata",
+    "--enable-muxer=flv",
+    "--enable-protocol=file,tcp,tls,rtmp,rtmps"
+  ],
+  "toolchain": [
+    "x86_64-w64-mingw32-gcc (GCC) 13-win32",
+    "Package: binutils-mingw-w64-x86-64 Version: 2.41.90.20240122-1ubuntu1+11.4",
+    "Package: gcc-mingw-w64-base Version: 13.2.0-6ubuntu1+26.1",
+    "Package: gcc-mingw-w64-x86-64-win32 Version: 13.2.0-6ubuntu1+26.1",
+    "Package: gcc-mingw-w64-x86-64-win32-runtime Version: 13.2.0-6ubuntu1+26.1",
+    "Package: mingw-w64-common Version: 11.0.1-3build1",
+    "Package: mingw-w64-x86-64-dev Version: 11.0.1-3build1",
+    "Package: nasm Version: 2.16.01-1build1"
+  ],
+  "files": [
+    {
+      "path": "bin/avcodec-62.dll",
+      "sha256": "6c571daee9bb908b36b28fca9886e51190afdeb991a94fa2a2ba19910c0a17c6",
+      "size": 646656,
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ole32.dll",
+        "avutil-60.dll"
+      ]
+    },
+    {
+      "path": "bin/avformat-62.dll",
+      "sha256": "89d665b5028b39fe785aa05a24bce375b105c5c71cccaade8750281814d6547a",
+      "size": 495616,
+      "imports": [
+        "CRYPT32.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ncrypt.dll",
+        "Secur32.dll",
+        "WS2_32.dll",
+        "avcodec-62.dll",
+        "avutil-60.dll"
+      ]
+    },
+    {
+      "path": "bin/avutil-60.dll",
+      "sha256": "38429759ab97aa0ef1e450052ca49c2d87b789b7448ca808127ec5f993eca96c",
+      "size": 1033216,
+      "imports": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ]
+    },
+    {
+      "path": "bin/swresample-6.dll",
+      "sha256": "cb76d25a6360943b41d99297cff7ec84d31402f03dc909bb5d13018340bdf400",
+      "size": 139264,
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "avutil-60.dll"
+      ]
+    },
+    {
+      "path": "bin/swscale-9.dll",
+      "sha256": "894d832d74bff874fbb1b33365c42bcbc442de89602e6ff1a61fde43474c1ed8",
+      "size": 2042368,
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "avutil-60.dll"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<Window x:Class="TallyCaster.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TallyCaster.App" xmlns:res="clr-namespace:TallyCaster.App.Resources"
+        mc:Ignorable="d"
+        Title="{x:Static res:Strings.App_Title}" Height="450" Width="800">
+    <Grid>
+
+    </Grid>
+</Window>
+

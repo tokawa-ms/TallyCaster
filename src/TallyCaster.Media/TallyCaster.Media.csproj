@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>TallyCaster.Media</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TallyCaster.Core\TallyCaster.Core.csproj" />
+    <InternalsVisibleTo Include="TallyCaster.Tests" />
+    <InternalsVisibleTo Include="PlayoutProbe" />
+  </ItemGroup>
+
+  <!-- Native bridge and the codec-free FFmpeg runtime (eng\media\build.ps1, eng\build-native.ps1).
+       They flow to every project that references TallyCaster.Media. -->
+  <ItemGroup>
+    <None Include="$(NativeBridgeDir)*.dll" Condition="Exists('$(NativeBridgeDir)')" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(MediaRuntimeDir)bin\*.dll" Condition="Exists('$(MediaRuntimeDir)bin')" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>

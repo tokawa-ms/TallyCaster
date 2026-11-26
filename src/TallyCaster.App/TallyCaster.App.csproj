@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>TallyCaster.App</RootNamespace>
+    <AssemblyName>TallyCaster</AssemblyName>
+    <NeutralLanguage>en</NeutralLanguage>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TallyCaster.Core\TallyCaster.Core.csproj" />
+    <ProjectReference Include="..\TallyCaster.Media\TallyCaster.Media.csproj" />
+    <InternalsVisibleTo Include="TallyCaster.Tests" />
+  </ItemGroup>
+
+  <!-- Strings.resx (English) is the neutral dictionary in TallyCaster.dll; Strings.<lang>.resx become
+       satellites such as ja\TallyCaster.resources.dll (PAT-001). Strings.Designer.cs is regenerated from
+       the English file before XAML compilation, so a key used in code or XAML ({x:Static res:Strings.Key})
+       but missing from Strings.resx fails the build. -->
+  <ItemGroup>
+    <Compile Update="Resources\Strings.Designer.cs" DependentUpon="Strings.resx" AutoGen="true" DesignTime="true" />
+  </ItemGroup>
+
+  <Target Name="GenerateStringsClass"
+          BeforeTargets="MarkupCompilePass1;CoreCompile"
+          Inputs="Resources\Strings.resx"
+          Outputs="Resources\Strings.Designer.cs">
+    <GenerateResource Sources="Resources\Strings.resx"
+                      OutputResources="$(IntermediateOutputPath)Strings.codegen.resources"
+                      StronglyTypedLanguage="CSharp"
+                      StronglyTypedNamespace="TallyCaster.App.Resources"
+                      StronglyTypedClassName="Strings"
+                      StronglyTypedManifestPrefix="TallyCaster.App.Resources"
+                      StronglyTypedFileName="Resources\Strings.Designer.cs"
+                      PublicClass="true"
+                      ExecuteAsTool="false" />
+    <!-- On a clean tree the file did not exist when the Compile glob was evaluated. -->
+    <ItemGroup>
+      <Compile Remove="Resources\Strings.Designer.cs" />
+      <Compile Include="Resources\Strings.Designer.cs" />
+    </ItemGroup>
+  </Target>
+
+</Project>
