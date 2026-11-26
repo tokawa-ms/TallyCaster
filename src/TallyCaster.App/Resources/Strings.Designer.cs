@@ -58,11 +58,1352 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Program audio level.
+        /// </summary>
+        public static string A11y_AudioMeter {
+            get {
+                return ResourceManager.GetString("A11y_AudioMeter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preview position.
+        /// </summary>
+        public static string A11y_PreviewSlider {
+            get {
+                return ResourceManager.GetString("A11y_PreviewSlider", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cue preview video.
+        /// </summary>
+        public static string A11y_PreviewVideo {
+            get {
+                return ResourceManager.GetString("A11y_PreviewVideo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Program video sent from this PC.
+        /// </summary>
+        public static string A11y_ProgramVideo {
+            get {
+                return ResourceManager.GetString("A11y_ProgramVideo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add files….
+        /// </summary>
+        public static string Action_AddFiles {
+            get {
+                return ResourceManager.GetString("Action_AddFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply.
+        /// </summary>
+        public static string Action_Apply {
+            get {
+                return ResourceManager.GetString("Action_Apply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear cue.
+        /// </summary>
+        public static string Action_ClearCue {
+            get {
+                return ResourceManager.GetString("Action_ClearCue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cue.
+        /// </summary>
+        public static string Action_Cue {
+            get {
+                return ResourceManager.GetString("Action_Cue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cue this position.
+        /// </summary>
+        public static string Action_CueRecovery {
+            get {
+                return ResourceManager.GetString("Action_CueRecovery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pause.
+        /// </summary>
+        public static string Action_Pause {
+            get {
+                return ResourceManager.GetString("Action_Pause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play.
+        /// </summary>
+        public static string Action_Play {
+            get {
+                return ResourceManager.GetString("Action_Play", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove.
+        /// </summary>
+        public static string Action_Remove {
+            get {
+                return ResourceManager.GetString("Action_Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set.
+        /// </summary>
+        public static string Action_SetInPoint {
+            get {
+                return ResourceManager.GetString("Action_SetInPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start from this position.
+        /// </summary>
+        public static string Action_SetInPointHere {
+            get {
+                return ResourceManager.GetString("Action_SetInPointHere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop streaming.
+        /// </summary>
+        public static string Action_Stop {
+            get {
+                return ResourceManager.GetString("Action_Stop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Take.
+        /// </summary>
+        public static string Action_Take {
+            get {
+                return ResourceManager.GetString("Action_Take", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to TallyCaster.
         /// </summary>
         public static string App_Title {
             get {
                 return ResourceManager.GetString("App_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TallyCaster is streaming. Stop streaming and exit?.
+        /// </summary>
+        public static string Confirm_ExitWhileLive {
+            get {
+                return ResourceManager.GetString("Confirm_ExitWhileLive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server ingest URL uses unencrypted RTMP ({0}). The stream key, picture and sound will be sent without encryption. Use this URL?.
+        /// </summary>
+        public static string Confirm_Plaintext {
+            get {
+                return ResourceManager.GetString("Confirm_Plaintext", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replace {0} in the cue with {1}?.
+        /// </summary>
+        public static string Confirm_ReplaceCue {
+            get {
+                return ResourceManager.GetString("Confirm_ReplaceCue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop streaming? Participants will no longer receive the picture and sound..
+        /// </summary>
+        public static string Confirm_Stop {
+            get {
+                return ResourceManager.GetString("Confirm_Stop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A take is in progress..
+        /// </summary>
+        public static string Cue_Busy {
+            get {
+                return ResourceManager.GetString("Cue_Busy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a clip in the media pool and press Cue..
+        /// </summary>
+        public static string Cue_Empty {
+            get {
+                return ResourceManager.GetString("Cue_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cue.
+        /// </summary>
+        public static string Cue_Header {
+            get {
+                return ResourceManager.GetString("Cue_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start position (m:ss).
+        /// </summary>
+        public static string Cue_InPoint {
+            get {
+                return ResourceManager.GetString("Cue_InPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot be sent. {0}.
+        /// </summary>
+        public static string Cue_Invalid {
+            get {
+                return ResourceManager.GetString("Cue_Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preparing from {0}….
+        /// </summary>
+        public static string Cue_Preparing {
+            get {
+                return ResourceManager.GetString("Cue_Preparing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preview unavailable. {0}.
+        /// </summary>
+        public static string Cue_PreviewError {
+            get {
+                return ResourceManager.GetString("Cue_PreviewError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preview, not on air.
+        /// </summary>
+        public static string Cue_PreviewTag {
+            get {
+                return ResourceManager.GetString("Cue_PreviewTag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ready to send from {0}.
+        /// </summary>
+        public static string Cue_Ready {
+            get {
+                return ResourceManager.GetString("Cue_Ready", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sending was cancelled..
+        /// </summary>
+        public static string Cue_TakeCancelled {
+            get {
+                return ResourceManager.GetString("Cue_TakeCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The cued clip could not be sent. {0}.
+        /// </summary>
+        public static string Cue_TakeMediaFailed {
+            get {
+                return ResourceManager.GetString("Cue_TakeMediaFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sending could not start. {0}.
+        /// </summary>
+        public static string Cue_TakeOutputFailed {
+            get {
+                return ResourceManager.GetString("Cue_TakeOutputFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sending is disabled. {0}.
+        /// </summary>
+        public static string Engine_Blocked {
+            get {
+                return ResourceManager.GetString("Engine_Blocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking Media Foundation and the encoders….
+        /// </summary>
+        public static string Engine_Checking {
+            get {
+                return ResourceManager.GetString("Engine_Checking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Windows H.264 or AAC encoder is not available..
+        /// </summary>
+        public static string EngineHealth_EncoderUnavailable {
+            get {
+                return ResourceManager.GetString("EngineHealth_EncoderUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Media Foundation is not available on this PC. On Windows N editions, install the Media Feature Pack..
+        /// </summary>
+        public static string EngineHealth_MediaFoundationUnavailable {
+            get {
+                return ResourceManager.GetString("EngineHealth_MediaFoundationUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Media Foundation and the encoders are available..
+        /// </summary>
+        public static string EngineHealth_Ready {
+            get {
+                return ResourceManager.GetString("EngineHealth_Ready", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The bundled FFmpeg runtime could not be loaded. Reinstall TallyCaster..
+        /// </summary>
+        public static string EngineHealth_RuntimeUnavailable {
+            get {
+                return ResourceManager.GetString("EngineHealth_RuntimeUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The startup decode and encode test failed..
+        /// </summary>
+        public static string EngineHealth_SelfTestFailed {
+            get {
+                return ResourceManager.GetString("EngineHealth_SelfTestFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unexpected error occurred ({0}). If you are streaming, check the program monitor..
+        /// </summary>
+        public static string Error_Unexpected {
+            get {
+                return ResourceManager.GetString("Error_Unexpected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MP4 video (*.mp4;*.m4v)|*.mp4;*.m4v|All files (*.*)|*.*.
+        /// </summary>
+        public static string FileDialog_Filter {
+            get {
+                return ResourceManager.GetString("FileDialog_Filter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add clips.
+        /// </summary>
+        public static string FileDialog_Title {
+            get {
+                return ResourceManager.GetString("FileDialog_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server ingest URL must not contain #..
+        /// </summary>
+        public static string IngestTargetError_FragmentNotAllowed {
+            get {
+                return ResourceManager.GetString("IngestTargetError_FragmentNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The URL or the key contains a line break. Paste each value as a single line..
+        /// </summary>
+        public static string IngestTargetError_LineBreakNotAllowed {
+            get {
+                return ResourceManager.GetString("IngestTargetError_LineBreakNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server ingest URL has no server name..
+        /// </summary>
+        public static string IngestTargetError_MissingHost {
+            get {
+                return ResourceManager.GetString("IngestTargetError_MissingHost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No error..
+        /// </summary>
+        public static string IngestTargetError_None {
+            get {
+                return ResourceManager.GetString("IngestTargetError_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the server ingest URL..
+        /// </summary>
+        public static string IngestTargetError_ServerUrlEmpty {
+            get {
+                return ResourceManager.GetString("IngestTargetError_ServerUrlEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server ingest URL is not valid..
+        /// </summary>
+        public static string IngestTargetError_ServerUrlInvalid {
+            get {
+                return ResourceManager.GetString("IngestTargetError_ServerUrlInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the stream key..
+        /// </summary>
+        public static string IngestTargetError_StreamKeyEmpty {
+            get {
+                return ResourceManager.GetString("IngestTargetError_StreamKeyEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The stream key must not contain spaces or control characters..
+        /// </summary>
+        public static string IngestTargetError_StreamKeyInvalid {
+            get {
+                return ResourceManager.GetString("IngestTargetError_StreamKeyInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server ingest URL must start with rtmps:// or rtmp://..
+        /// </summary>
+        public static string IngestTargetError_UnsupportedScheme {
+            get {
+                return ResourceManager.GetString("IngestTargetError_UnsupportedScheme", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server ingest URL must not contain a user name or password..
+        /// </summary>
+        public static string IngestTargetError_UserInfoNotAllowed {
+            get {
+                return ResourceManager.GetString("IngestTargetError_UserInfoNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The start position must be before the end of the clip ({0})..
+        /// </summary>
+        public static string InPointError_AtOrBeyondEnd {
+            get {
+                return ResourceManager.GetString("InPointError_AtOrBeyondEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a start position..
+        /// </summary>
+        public static string InPointError_Empty {
+            get {
+                return ResourceManager.GetString("InPointError_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the start position as m:ss, for example 2:35..
+        /// </summary>
+        public static string InPointError_Format {
+            get {
+                return ResourceManager.GetString("InPointError_Format", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The start position cannot be negative..
+        /// </summary>
+        public static string InPointError_Negative {
+            get {
+                return ResourceManager.GetString("InPointError_Negative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no video frame at or after the start position..
+        /// </summary>
+        public static string InPointError_NoFrameAfter {
+            get {
+                return ResourceManager.GetString("InPointError_NoFrameAfter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No error..
+        /// </summary>
+        public static string InPointError_None {
+            get {
+                return ResourceManager.GetString("InPointError_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Seconds must be from 00 to 59..
+        /// </summary>
+        public static string InPointError_SecondsOutOfRange {
+            get {
+                return ResourceManager.GetString("InPointError_SecondsOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file could not be opened. Check that you can read it..
+        /// </summary>
+        public static string MediaError_AccessDenied {
+            get {
+                return ResourceManager.GetString("MediaError_AccessDenied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows could not decode the file..
+        /// </summary>
+        public static string MediaError_DecodeFailed {
+            get {
+                return ResourceManager.GetString("MediaError_DecodeFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file was changed or replaced after it was added. Remove it and add it again..
+        /// </summary>
+        public static string MediaError_FileChanged {
+            get {
+                return ResourceManager.GetString("MediaError_FileChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file was not found..
+        /// </summary>
+        public static string MediaError_FileNotFound {
+            get {
+                return ResourceManager.GetString("MediaError_FileNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HDR video is not supported..
+        /// </summary>
+        public static string MediaError_HdrNotSupported {
+            get {
+                return ResourceManager.GetString("MediaError_HdrNotSupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The start position is at or beyond the end of the clip..
+        /// </summary>
+        public static string MediaError_InPointBeyondEnd {
+            get {
+                return ResourceManager.GetString("MediaError_InPointBeyondEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Media Foundation is not available on this PC..
+        /// </summary>
+        public static string MediaError_MediaFoundationUnavailable {
+            get {
+                return ResourceManager.GetString("MediaError_MediaFoundationUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MP4 files with more than one edit are not supported..
+        /// </summary>
+        public static string MediaError_MultipleEdits {
+            get {
+                return ResourceManager.GetString("MediaError_MultipleEdits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Files in network locations are not supported. Copy the file to this PC..
+        /// </summary>
+        public static string MediaError_NetworkPathNotSupported {
+            get {
+                return ResourceManager.GetString("MediaError_NetworkPathNotSupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no video frame at or after the start position..
+        /// </summary>
+        public static string MediaError_NoFrameAfterInPoint {
+            get {
+                return ResourceManager.GetString("MediaError_NoFrameAfterInPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No error..
+        /// </summary>
+        public static string MediaError_None {
+            get {
+                return ResourceManager.GetString("MediaError_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file cannot be read from a chosen position..
+        /// </summary>
+        public static string MediaError_NotSeekable {
+            get {
+                return ResourceManager.GetString("MediaError_NotSeekable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file has no video track..
+        /// </summary>
+        public static string MediaError_NoVideo {
+            get {
+                return ResourceManager.GetString("MediaError_NoVideo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Protected (DRM) content cannot be used..
+        /// </summary>
+        public static string MediaError_ProtectedContent {
+            get {
+                return ResourceManager.GetString("MediaError_ProtectedContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The file could not be read..
+        /// </summary>
+        public static string MediaError_ReadFailed {
+            get {
+                return ResourceManager.GetString("MediaError_ReadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unknown error occurred while reading the file..
+        /// </summary>
+        public static string MediaError_Unknown {
+            get {
+                return ResourceManager.GetString("MediaError_Unknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The audio is not AAC-LC..
+        /// </summary>
+        public static string MediaError_UnsupportedAudioCodec {
+            get {
+                return ResourceManager.GetString("MediaError_UnsupportedAudioCodec", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only MP4 files are supported..
+        /// </summary>
+        public static string MediaError_UnsupportedContainer {
+            get {
+                return ResourceManager.GetString("MediaError_UnsupportedContainer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The video is not H.264..
+        /// </summary>
+        public static string MediaError_UnsupportedVideoCodec {
+            get {
+                return ResourceManager.GetString("MediaError_UnsupportedVideoCodec", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This H.264 format is not supported. Use 8-bit 4:2:0, Baseline, Main or High, Level 5.1 or lower..
+        /// </summary>
+        public static string MediaError_UnsupportedVideoFormat {
+            get {
+                return ResourceManager.GetString("MediaError_UnsupportedVideoFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The audio encoder did not produce AAC-LC, 48 kHz stereo..
+        /// </summary>
+        public static string OutputError_AudioConfigMismatch {
+            get {
+                return ResourceManager.GetString("OutputError_AudioConfigMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The operation was cancelled..
+        /// </summary>
+        public static string OutputError_Cancelled {
+            get {
+                return ResourceManager.GetString("OutputError_Cancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not connect to the server..
+        /// </summary>
+        public static string OutputError_ConnectFailed {
+            get {
+                return ResourceManager.GetString("OutputError_ConnectFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The encoder stopped with an error..
+        /// </summary>
+        public static string OutputError_EncoderFailed {
+            get {
+                return ResourceManager.GetString("OutputError_EncoderFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Windows encoder is not available..
+        /// </summary>
+        public static string OutputError_EncoderUnavailable {
+            get {
+                return ResourceManager.GetString("OutputError_EncoderUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server name could not be resolved..
+        /// </summary>
+        public static string OutputError_HostNotFound {
+            get {
+                return ResourceManager.GetString("OutputError_HostNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No error..
+        /// </summary>
+        public static string OutputError_None {
+            get {
+                return ResourceManager.GetString("OutputError_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server rejected the stream. Check the URL and stream key, and that RTMP-In is turned on for the meeting..
+        /// </summary>
+        public static string OutputError_PublishRejected {
+            get {
+                return ResourceManager.GetString("OutputError_PublishRejected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The bundled FFmpeg runtime is not available..
+        /// </summary>
+        public static string OutputError_RuntimeUnavailable {
+            get {
+                return ResourceManager.GetString("OutputError_RuntimeUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server did not respond in time..
+        /// </summary>
+        public static string OutputError_TimedOut {
+            get {
+                return ResourceManager.GetString("OutputError_TimedOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The secure connection failed because the server certificate could not be verified..
+        /// </summary>
+        public static string OutputError_TlsFailed {
+            get {
+                return ResourceManager.GetString("OutputError_TlsFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unknown error occurred in the output..
+        /// </summary>
+        public static string OutputError_Unknown {
+            get {
+                return ResourceManager.GetString("OutputError_Unknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data could not be sent. The connection may have been lost..
+        /// </summary>
+        public static string OutputError_WriteFailed {
+            get {
+                return ResourceManager.GetString("OutputError_WriteFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1} kHz · {2} ch.
+        /// </summary>
+        public static string Pool_AudioFormat {
+            get {
+                return ResourceManager.GetString("Pool_AudioFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Available.
+        /// </summary>
+        public static string Pool_Available {
+            get {
+                return ResourceManager.GetString("Pool_Available", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking….
+        /// </summary>
+        public static string Pool_Checking {
+            get {
+                return ResourceManager.GetString("Pool_Checking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Audio.
+        /// </summary>
+        public static string Pool_ColumnAudio {
+            get {
+                return ResourceManager.GetString("Pool_ColumnAudio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duration.
+        /// </summary>
+        public static string Pool_ColumnDuration {
+            get {
+                return ResourceManager.GetString("Pool_ColumnDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clip.
+        /// </summary>
+        public static string Pool_ColumnName {
+            get {
+                return ResourceManager.GetString("Pool_ColumnName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        public static string Pool_ColumnStatus {
+            get {
+                return ResourceManager.GetString("Pool_ColumnStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Video.
+        /// </summary>
+        public static string Pool_ColumnVideo {
+            get {
+                return ResourceManager.GetString("Pool_ColumnVideo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drop MP4 files here or press Add files..
+        /// </summary>
+        public static string Pool_DropHint {
+            get {
+                return ResourceManager.GetString("Pool_DropHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Media pool.
+        /// </summary>
+        public static string Pool_Header {
+            get {
+                return ResourceManager.GetString("Pool_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None.
+        /// </summary>
+        public static string Pool_NoAudio {
+            get {
+                return ResourceManager.GetString("Pool_NoAudio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unavailable. {0}.
+        /// </summary>
+        public static string Pool_Unavailable {
+            get {
+                return ResourceManager.GetString("Pool_Unavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}×{1} · {2} fps · {3} {4}.
+        /// </summary>
+        public static string Pool_VideoFormat {
+            get {
+                return ResourceManager.GetString("Pool_VideoFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The measured video bitrate is more than 15% above the selected value. The encoder cannot bring this footage down to the setting..
+        /// </summary>
+        public static string Program_AboveTarget {
+            get {
+                return ResourceManager.GetString("Program_AboveTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Audio.
+        /// </summary>
+        public static string Program_AudioLevel {
+            get {
+                return ResourceManager.GetString("Program_AudioLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 720p · 30 fps · {0} / {1} kbps · video measured {2}.
+        /// </summary>
+        public static string Program_Details {
+            get {
+                return ResourceManager.GetString("Program_Details", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Program.
+        /// </summary>
+        public static string Program_Header {
+            get {
+                return ResourceManager.GetString("Program_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sending black and silence.
+        /// </summary>
+        public static string Program_Holding {
+            get {
+                return ResourceManager.GetString("Program_Holding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Local view of the sent picture.
+        /// </summary>
+        public static string Program_LocalTag {
+            get {
+                return ResourceManager.GetString("Program_LocalTag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to measuring.
+        /// </summary>
+        public static string Program_Measuring {
+            get {
+                return ResourceManager.GetString("Program_Measuring", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not sending.
+        /// </summary>
+        public static string Program_NotSending {
+            get {
+                return ResourceManager.GetString("Program_NotSending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1} left.
+        /// </summary>
+        public static string Program_Position {
+            get {
+                return ResourceManager.GetString("Program_Position", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Applied: {0}.
+        /// </summary>
+        public static string Settings_Applied {
+            get {
+                return ResourceManager.GetString("Settings_Applied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Audio (AAC-LC, 48 kHz stereo).
+        /// </summary>
+        public static string Settings_AudioBitrate {
+            get {
+                return ResourceManager.GetString("Settings_AudioBitrate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (default).
+        /// </summary>
+        public static string Settings_DefaultChoice {
+            get {
+                return ResourceManager.GetString("Settings_DefaultChoice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Destination.
+        /// </summary>
+        public static string Settings_DestinationHeader {
+            get {
+                return ResourceManager.GetString("Settings_DestinationHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paste the two values that Teams shows for the meeting. Apply only checks the input; nothing is sent until you press Take. The URL and key are kept in memory and are not saved..
+        /// </summary>
+        public static string Settings_DestinationHelp {
+            get {
+                return ResourceManager.GetString("Settings_DestinationHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edited. Press Apply to use the new values..
+        /// </summary>
+        public static string Settings_Edited {
+            get {
+                return ResourceManager.GetString("Settings_Edited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These settings cannot be changed while connecting or streaming. Stop streaming to change them..
+        /// </summary>
+        public static string Settings_Locked {
+            get {
+                return ResourceManager.GetString("Settings_Locked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not applied.
+        /// </summary>
+        public static string Settings_NotApplied {
+            get {
+                return ResourceManager.GetString("Settings_NotApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unencrypted RTMP.
+        /// </summary>
+        public static string Settings_PlaintextApplied {
+            get {
+                return ResourceManager.GetString("Settings_PlaintextApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Output quality.
+        /// </summary>
+        public static string Settings_QualityHeader {
+            get {
+                return ResourceManager.GetString("Settings_QualityHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected values are used from the next session started with Take. Settings of 1,000 kbps or less suit slides and footage with little motion; with detailed or fast-moving footage the encoder can exceed the selected value..
+        /// </summary>
+        public static string Settings_QualityHelp {
+            get {
+                return ResourceManager.GetString("Settings_QualityHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The output quality could not be saved. The selection is used until TallyCaster exits..
+        /// </summary>
+        public static string Settings_SaveFailed {
+            get {
+                return ResourceManager.GetString("Settings_SaveFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Server ingest URL.
+        /// </summary>
+        public static string Settings_ServerUrl {
+            get {
+                return ResourceManager.GetString("Settings_ServerUrl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stream key.
+        /// </summary>
+        public static string Settings_StreamKey {
+            get {
+                return ResourceManager.GetString("Settings_StreamKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upload bandwidth needed: {0} or more (twice the total bitrate)..
+        /// </summary>
+        public static string Settings_Uplink {
+            get {
+                return ResourceManager.GetString("Settings_Uplink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Video (H.264, CBR).
+        /// </summary>
+        public static string Settings_VideoBitrate {
+            get {
+                return ResourceManager.GetString("Settings_VideoBitrate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connecting.
+        /// </summary>
+        public static string State_Connecting {
+            get {
+                return ResourceManager.GetString("State_Connecting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disconnected.
+        /// </summary>
+        public static string State_Faulted {
+            get {
+                return ResourceManager.GetString("State_Faulted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sending standby picture.
+        /// </summary>
+        public static string State_Holding {
+            get {
+                return ResourceManager.GetString("State_Holding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not connected.
+        /// </summary>
+        public static string State_Idle {
+            get {
+                return ResourceManager.GetString("State_Idle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live.
+        /// </summary>
+        public static string State_Live {
+            get {
+                return ResourceManager.GetString("State_Live", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopping.
+        /// </summary>
+        public static string State_Stopping {
+            get {
+                return ResourceManager.GetString("State_Stopping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connecting to {0}….
+        /// </summary>
+        public static string Status_Connecting {
+            get {
+                return ResourceManager.GetString("Status_Connecting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disconnected.
+        /// </summary>
+        public static string Status_Disconnected {
+            get {
+                return ResourceManager.GetString("Status_Disconnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sending stopped. {0} Check the network and the settings, then press Take to connect again..
+        /// </summary>
+        public static string Status_Faulted {
+            get {
+                return ResourceManager.GetString("Status_Faulted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} has ended. Black and silence are being sent on the same connection..
+        /// </summary>
+        public static string Status_HoldingEnd {
+            get {
+                return ResourceManager.GetString("Status_HoldingEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} could not be read: {1} Black and silence are being sent on the same connection..
+        /// </summary>
+        public static string Status_HoldingReadFailed {
+            get {
+                return ResourceManager.GetString("Status_HoldingReadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sending to {0}..
+        /// </summary>
+        public static string Status_Live {
+            get {
+                return ResourceManager.GetString("Status_Live", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the server ingest URL and stream key in Streaming settings, then press Apply..
+        /// </summary>
+        public static string Status_NoTarget {
+            get {
+                return ResourceManager.GetString("Status_NoTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ● ON AIR.
+        /// </summary>
+        public static string Status_OnAir {
+            get {
+                return ResourceManager.GetString("Status_OnAir", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Press Take to connect to {0} and start sending..
+        /// </summary>
+        public static string Status_ReadyToSend {
+            get {
+                return ResourceManager.GetString("Status_ReadyToSend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last position sent: {0} at {1}.
+        /// </summary>
+        public static string Status_Recovery {
+            get {
+                return ResourceManager.GetString("Status_Recovery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Closing the connection….
+        /// </summary>
+        public static string Status_Stopping {
+            get {
+                return ResourceManager.GetString("Status_Stopping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dashboard.
+        /// </summary>
+        public static string Tab_Dashboard {
+            get {
+                return ResourceManager.GetString("Tab_Dashboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Streaming settings.
+        /// </summary>
+        public static string Tab_Settings {
+            get {
+                return ResourceManager.GetString("Tab_Settings", resourceCulture);
             }
         }
     }

@@ -1,0 +1,75 @@
+<UserControl x:Class="TallyCaster.App.Views.CuePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:res="clr-namespace:TallyCaster.App.Resources"
+             xmlns:vm="clr-namespace:TallyCaster.App.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:CueViewModel}">
+    <!-- REQ-003 to REQ-005. This panel never shows a red frame: it is a preview, not the program. -->
+    <Border Style="{StaticResource Card}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" SharedSizeGroup="PanelHeader" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" SharedSizeGroup="PanelInfo" />
+            </Grid.RowDefinitions>
+
+            <DockPanel>
+                <TextBlock Text="{x:Static res:Strings.Cue_Header}" Style="{StaticResource CardTitle}" Margin="0,0,12,0" />
+                <TextBlock Text="{Binding ClipName}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                           FontWeight="SemiBold" ToolTip="{Binding ClipName}" />
+            </DockPanel>
+
+            <Border Grid.Row="1" Style="{StaticResource MonitorFrame}" BorderBrush="{StaticResource CueFrameBrush}">
+                <Grid>
+                    <Image Source="{Binding Image}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
+                           AutomationProperties.Name="{x:Static res:Strings.A11y_PreviewVideo}" />
+                    <Border Background="Black" Visibility="{Binding HasCue, Converter={StaticResource FalseToVisibility}}">
+                        <TextBlock Text="{x:Static res:Strings.Cue_Empty}" Foreground="#C8D3D8" TextWrapping="Wrap"
+                                   TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16" />
+                    </Border>
+                    <Border Style="{StaticResource MonitorCaption}">
+                        <TextBlock Text="{x:Static res:Strings.Cue_PreviewTag}" Foreground="White" FontSize="13" />
+                    </Border>
+                    <Border Background="#CC000000" VerticalAlignment="Bottom" Padding="8,4"
+                            Visibility="{Binding PreviewErrorText, Converter={StaticResource NotEmptyToVisibility}}">
+                        <TextBlock Text="{Binding PreviewErrorText}" Foreground="White" TextWrapping="Wrap" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="2">
+                <Slider Minimum="0" Maximum="{Binding DurationSeconds}" Value="{Binding PreviewSeconds}"
+                        IsEnabled="{Binding HasCue}" IsMoveToPointEnabled="True" SmallChange="0.04" LargeChange="5"
+                        AutomationProperties.Name="{x:Static res:Strings.A11y_PreviewSlider}" />
+                <TextBlock Text="{Binding PreviewPositionText}" Style="{StaticResource Muted}" Margin="0,2,0,6" />
+                <WrapPanel>
+                    <Button Content="{Binding PlayPauseText}" Command="{Binding PlayPauseCommand}" Margin="0,0,8,6" />
+                    <Button Content="{x:Static res:Strings.Action_SetInPointHere}" Command="{Binding SetInPointHereCommand}" Margin="0,0,8,6" />
+                    <Button Content="{x:Static res:Strings.Action_ClearCue}" Command="{Binding ClearCommand}" Margin="0,0,8,6" />
+                </WrapPanel>
+                <DockPanel Margin="0,2,0,0">
+                    <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Action_Take}" Command="{Binding TakeCommand}"
+                            Style="{StaticResource AccentButton}" MinWidth="110" MinHeight="36" FontSize="16" Margin="0" />
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Label Content="{x:Static res:Strings.Cue_InPoint}" Target="{Binding ElementName=InPointBox}"
+                               VerticalAlignment="Center" Padding="0,0,8,0" />
+                        <TextBox x:Name="InPointBox" Text="{Binding InPointText, UpdateSourceTrigger=PropertyChanged}"
+                                 Width="90" VerticalAlignment="Center" IsEnabled="{Binding HasCue}">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Enter" Command="{Binding ApplyInPointCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <Button Content="{x:Static res:Strings.Action_SetInPoint}" Command="{Binding ApplyInPointCommand}" Margin="8,0,0,0" />
+                    </StackPanel>
+                </DockPanel>
+                <TextBlock Text="{Binding StateText}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,8,0,0"
+                           AutomationProperties.LiveSetting="Polite" />
+                <TextBlock Text="{Binding InPointErrorText}" Style="{StaticResource ErrorText}" Margin="0,4,0,0" />
+                <TextBlock Text="{Binding MessageText}" Style="{StaticResource ErrorText}" Margin="0,4,0,0" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

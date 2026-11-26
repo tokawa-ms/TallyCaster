@@ -1,9 +1,93 @@
-﻿<Application x:Class="TallyCaster.App.App"
+<Application x:Class="TallyCaster.App.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:TallyCaster.App"
-             StartupUri="MainWindow.xaml">
+             xmlns:views="clr-namespace:TallyCaster.App.Views"
+             ShutdownMode="OnMainWindowClose">
     <Application.Resources>
-         
+        <SolidColorBrush x:Key="HeaderBrush" Color="#152E39" />
+        <SolidColorBrush x:Key="PageBrush" Color="#EAF0F2" />
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#BCCCD1" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#245665" />
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#47606B" />
+        <SolidColorBrush x:Key="ErrorTextBrush" Color="#A42521" />
+        <SolidColorBrush x:Key="WarningBackBrush" Color="#FFF4D6" />
+        <SolidColorBrush x:Key="WarningBorderBrush" Color="#C98A1B" />
+        <SolidColorBrush x:Key="OnAirBrush" Color="#DC3831" />
+        <SolidColorBrush x:Key="OnAirTagBrush" Color="#A42521" />
+        <SolidColorBrush x:Key="IdleTagBrush" Color="#E4EAED" />
+        <SolidColorBrush x:Key="MonitorFrameBrush" Color="#536573" />
+        <SolidColorBrush x:Key="CueFrameBrush" Color="#665E7E" />
+
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <views:NotEmptyToVisibilityConverter x:Key="NotEmptyToVisibility" />
+        <views:FalseToVisibilityConverter x:Key="FalseToVisibility" />
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14,10" />
+        </Style>
+
+        <Style x:Key="CardTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="Muted" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style x:Key="ErrorText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource ErrorTextBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Visibility" Value="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource NotEmptyToVisibility}}" />
+        </Style>
+
+        <Style x:Key="Tag" TargetType="Border">
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="Background" Value="{StaticResource IdleTagBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="11,4" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+
+        <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="4,3" />
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Padding" Value="4,3" />
+        </Style>
+
+        <Style x:Key="MonitorFrame" TargetType="Border">
+            <Setter Property="BorderThickness" Value="4" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Background" Value="Black" />
+            <Setter Property="Margin" Value="0,8" />
+        </Style>
+
+        <Style x:Key="MonitorCaption" TargetType="Border">
+            <Setter Property="Background" Value="#99000000" />
+            <Setter Property="Padding" Value="6,1" />
+            <Setter Property="Margin" Value="6" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
     </Application.Resources>
 </Application>

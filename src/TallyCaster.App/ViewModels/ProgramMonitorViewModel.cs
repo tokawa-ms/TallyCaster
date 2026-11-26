@@ -1,0 +1,134 @@
+using System.Windows.Media;
+using TallyCaster.App.Localization;
+using TallyCaster.App.Mvvm;
+using TallyCaster.Core;
+
+namespace TallyCaster.App.ViewModels;
+
+/// <summary>
+/// The program monitor, top right (REQ-006, REQ-007). It shows the frames the session encodes, not a separate
+/// playback of the file. The red frame and "● ON AIR" follow <see cref="PlayoutSnapshot.IsOnAir"/> only.
+/// </summary>
+public sealed class ProgramMonitorViewModel : ObservableObject
+{
+    public const double MeterFloorDbfs = -60;
+
+    private ImageSource? _image;
+    private bool _isOnAir;
+    private string _tallyText = UiText.Describe(ProgramState.Idle);
+    private string? _overlayText = UiText.Get("Program_NotSending");
+    private string _clipName = string.Empty;
+    private string _positionText = string.Empty;
+    private bool _isHolding;
+    private double _audioLevel = MeterFloorDbfs;
+    private string _detailText = string.Empty;
+    private bool _isAboveTarget;
+
+    public ImageSource? Image
+    {
+        get => _image;
+        set => Set(ref _image, value);
+    }
+
+    public bool IsOnAir
+    {
+        get => _isOnAir;
+        private set => Set(ref _isOnAir, value);
+    }
+
+    /// <summary>"● ON AIR" while on air, otherwise the state name (REQ-007).</summary>
+    public string TallyText
+    {
+        get => _tallyText;
+        private set => Set(ref _tallyText, value);
+    }
+
+    /// <summary>Text over the picture when nothing is being sent: the state name, or "Disconnected" after a fault.</summary>
+    public string? OverlayText
+    {
+        get => _overlayText;
+        private set => Set(ref _overlayText, value);
+    }
+
+    public string ClipName
+    {
+        get => _clipName;
+        private set => Set(ref _clipName, value);
+    }
+
+    public string PositionText
+    {
+        get => _positionText;
+        private set => Set(ref _positionText, value);
+    }
+
+    public bool IsHolding
+    {
+        get => _isHolding;
+        private set => Set(ref _isHolding, value);
+    }
+
+    /// <summary>Program audio level in dBFS, clamped to <see cref="MeterFloorDbfs"/>..0.</summary>
+    public double AudioLevel
+    {
+        get => _audioLevel;
+        private set => Set(ref _audioLevel, value);
+    }
+
+    /// <summary>"720p · 30 fps · 2,000 / 128 kbps · video measured 2,020 kbps" (REQ-009).</summary>
+    public string DetailText
+    {
+        get => _detailText;
+        private set => Set(ref _detailText, value);
+    }
+
+    /// <summary>The measured video bitrate is more than 15% above the setting. Informational only.</summary>
+    public bool IsAboveTarget
+    {
+        get => _isAboveTarget;
+        private set => Set(ref _isAboveTarget, value);
+    }
+
+    public void Update(PlayoutSnapshot snapshot, ProgramStatus? status)
+    {
+        IsOnAir = snapshot.IsOnAir;
+        TallyText = snapshot.IsOnAir ? UiText.Get("Status_OnAir") : UiText.Describe(snapshot.State);
+        OverlayText = snapshot.State switch
+        {
+            ProgramState.Live or ProgramState.Holding => null,
+            ProgramState.Faulted => UiText.Get("Status_Disconnected"),
+            ProgramState.Idle => UiText.Get("Program_NotSending"),
+            _ => UiText.Describe(snapshot.State),
+        };
+
+        if (status is null || !snapshot.IsOnAir)
+        {
+            // After a fault the last clip and position stay visible under "Disconnected".
+            if (snapshot.State == ProgramState.Idle)
+            {
+                ClipName = string.Empty;
+                PositionText = string.Empty;
+            }
+
+            IsHolding = false;
+            AudioLevel = MeterFloorDbfs;
+            DetailText = string.Empty;
+            IsAboveTarget = false;
+            return;
+        }
+
+        IsHolding = status.IsHolding || snapshot.State == ProgramState.Holding;
+        if (status.Asset is { } asset)
+        {
+            ClipName = asset.Name;
+            PositionText = UiText.Format(
+                "Program_Position", TimeFormat.MinutesSeconds(status.Position), TimeFormat.MinutesSeconds(status.Remaining));
+        }
+
+        AudioLevel = Math.Clamp(status.AudioLevelDbfs ?? MeterFloorDbfs, MeterFloorDbfs, 0);
+        string measured = status.MeasuredVideoKbps is { } kbps ? UiText.Kbps(kbps) : UiText.Get("Program_Measuring");
+        DetailText = UiText.Format(
+            "Program_Details", UiText.Number(status.Quality.VideoKbps), UiText.Number(status.Quality.AudioKbps), measured);
+        IsAboveTarget = status.MeasuredAboveTarget;
+    }
+}

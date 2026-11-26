@@ -1,0 +1,232 @@
+using System.IO;
+using TallyCaster.App.Localization;
+using TallyCaster.App.Mvvm;
+using TallyCaster.App.Services;
+using TallyCaster.Core;
+
+namespace TallyCaster.App.ViewModels;
+
+/// <summary>A bitrate in a drop-down. The label carries the regional digit grouping and the default marker.</summary>
+public sealed record BitrateChoice(int Kbps, bool IsDefault)
+{
+    public string Label => IsDefault ? UiText.Format("Settings_DefaultChoice", UiText.Kbps(Kbps)) : UiText.Kbps(Kbps);
+
+    public override string ToString() => Label;
+}
+
+/// <summary>
+/// The Streaming settings tab: destination (REQ-001) and output quality (REQ-009). Apply only validates; nothing
+/// is sent until Take. The URL and key stay in memory (SEC-001); only the bitrates are saved.
+/// </summary>
+public sealed class StreamingSettingsViewModel : ObservableObject
+{
+    private readonly PlayoutController _controller;
+    private readonly SettingsStore _store;
+    private readonly IUserPrompt _prompt;
+
+    private string _serverUrl = string.Empty;
+    private string _streamKey = string.Empty;
+    private IngestTarget? _applied;
+    private string _appliedUrlText = string.Empty;
+    private string _appliedKeyText = string.Empty;
+    private string? _errorText;
+    private string? _saveErrorText;
+    private bool _canEdit = true;
+    private BitrateChoice _video;
+    private BitrateChoice _audio;
+
+    public StreamingSettingsViewModel(PlayoutController controller, SettingsStore store, IUserPrompt prompt)
+    {
+        _controller = controller;
+        _store = store;
+        _prompt = prompt;
+        VideoChoices = [.. OutputQuality.VideoChoices.Select(v => new BitrateChoice(v, v == OutputQuality.DefaultVideoKbps))];
+        AudioChoices = [.. OutputQuality.AudioChoices.Select(v => new BitrateChoice(v, v == OutputQuality.DefaultAudioKbps))];
+        OutputQuality quality = controller.Snapshot.Quality;
+        _video = VideoChoices.First(c => c.Kbps == quality.VideoKbps);
+        _audio = AudioChoices.First(c => c.Kbps == quality.AudioKbps);
+        ApplyCommand = new RelayCommand(Apply, () => _canEdit);
+    }
+
+    public IReadOnlyList<BitrateChoice> VideoChoices { get; }
+
+    public IReadOnlyList<BitrateChoice> AudioChoices { get; }
+
+    public RelayCommand ApplyCommand { get; }
+
+    public string ServerUrl
+    {
+        get => _serverUrl;
+        set
+        {
+            if (Set(ref _serverUrl, value ?? string.Empty))
+            {
+                OnPropertyChanged(nameof(IsEdited));
+            }
+        }
+    }
+
+    /// <summary>The destination used by the next Take, or null.</summary>
+    public IngestTarget? AppliedTarget => _applied;
+
+    public bool IsApplied => _applied is not null;
+
+    public string AppliedText => _applied is null
+        ? UiText.Get("Settings_NotApplied")
+        : UiText.Format("Settings_Applied", _applied.ToString());
+
+    public bool IsPlaintextApplied => _applied?.IsPlaintext == true;
+
+    /// <summary>True when the text boxes differ from what was applied.</summary>
+    public bool IsEdited => _applied is not null
+        && (!string.Equals(_serverUrl, _appliedUrlText, StringComparison.Ordinal)
+            || !string.Equals(_streamKey, _appliedKeyText, StringComparison.Ordinal));
+
+    public string? ErrorText
+    {
+        get => _errorText;
+        private set => Set(ref _errorText, value);
+    }
+
+    public string? SaveErrorText
+    {
+        get => _saveErrorText;
+        private set => Set(ref _saveErrorText, value);
+    }
+
+    public bool CanEdit
+    {
+        get => _canEdit;
+        private set
+        {
+            if (Set(ref _canEdit, value))
+            {
+                OnPropertyChanged(nameof(LockedText));
+                ApplyCommand.NotifyCanExecuteChanged();
+            }
+        }
+    }
+
+    /// <summary>Why the settings are disabled, shown while connecting or streaming (REQ-009).</summary>
+    public string? LockedText => _canEdit ? null : UiText.Get("Settings_Locked");
+
+    public BitrateChoice SelectedVideo
+    {
+        get => _video;
+        set => ChangeQuality(value ?? _video, _audio);
+    }
+
+    public BitrateChoice SelectedAudio
+    {
+        get => _audio;
+        set => ChangeQuality(_video, value ?? _audio);
+    }
+
+    public OutputQuality Quality => new(_video.Kbps, _audio.Kbps);
+
+    public string UplinkText => UiText.Format("Settings_Uplink", UiText.Kbps(Quality.RecommendedUplinkKbps));
+
+    /// <summary>The key comes from a PasswordBox, which cannot be bound; it is never exposed for reading.</summary>
+    public void SetStreamKey(string? key)
+    {
+        _streamKey = key ?? string.Empty;
+        OnPropertyChanged(nameof(IsEdited));
+    }
+
+    public void Update(PlayoutSnapshot snapshot)
+    {
+        CanEdit = snapshot.CanEditSettings;
+        if (snapshot.Quality != Quality)
+        {
+            _video = VideoChoices.First(c => c.Kbps == snapshot.Quality.VideoKbps);
+            _audio = AudioChoices.First(c => c.Kbps == snapshot.Quality.AudioKbps);
+            OnQualityChanged();
+        }
+    }
+
+    private void Apply()
+    {
+        IngestTargetError error = IngestTarget.TryCreate(_serverUrl, _streamKey, out IngestTarget? target);
+        if (error != IngestTargetError.None || target is null)
+        {
+            ErrorText = UiText.Describe(error);
+            Commit(null);
+            return;
+        }
+
+        if (target.IsPlaintext && !_prompt.Confirm(UiText.Format("Confirm_Plaintext", target.ToString())))
+        {
+            return;
+        }
+
+        if (Commit(target))
+        {
+            ErrorText = null;
+        }
+    }
+
+    // The controller raises Changed synchronously, and the main view model reads AppliedTarget while handling it,
+    // so the new target is recorded before the call and rolled back if the controller refuses it.
+    private bool Commit(IngestTarget? target)
+    {
+        (IngestTarget? applied, string url, string key) previous = (_applied, _appliedUrlText, _appliedKeyText);
+        SetApplied(target, _serverUrl, _streamKey);
+        if (_controller.TryApplySettings(target, Quality))
+        {
+            return true;
+        }
+
+        SetApplied(previous.applied, previous.url, previous.key);
+        return false;
+    }
+
+    private void SetApplied(IngestTarget? target, string url, string key)
+    {
+        _applied = target;
+        _appliedUrlText = target is null ? string.Empty : url;
+        _appliedKeyText = target is null ? string.Empty : key;
+        OnPropertyChanged(nameof(AppliedTarget));
+        OnPropertyChanged(nameof(IsApplied));
+        OnPropertyChanged(nameof(AppliedText));
+        OnPropertyChanged(nameof(IsPlaintextApplied));
+        OnPropertyChanged(nameof(IsEdited));
+    }
+
+    private void ChangeQuality(BitrateChoice video, BitrateChoice audio)
+    {
+        if (video == _video && audio == _audio)
+        {
+            return;
+        }
+
+        OutputQuality quality = new(video.Kbps, audio.Kbps);
+        if (!_controller.TryApplySettings(_applied, quality))
+        {
+            // Locked while connecting or streaming: put the drop-downs back to the values in use.
+            OnQualityChanged();
+            return;
+        }
+
+        _video = video;
+        _audio = audio;
+        try
+        {
+            _store.Save(quality);
+            SaveErrorText = null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            SaveErrorText = UiText.Get("Settings_SaveFailed");
+        }
+
+        OnQualityChanged();
+    }
+
+    private void OnQualityChanged()
+    {
+        OnPropertyChanged(nameof(SelectedVideo));
+        OnPropertyChanged(nameof(SelectedAudio));
+        OnPropertyChanged(nameof(Quality));
+        OnPropertyChanged(nameof(UplinkText));
+    }
+}

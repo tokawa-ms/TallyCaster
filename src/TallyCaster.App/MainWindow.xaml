@@ -3,11 +3,82 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:TallyCaster.App" xmlns:res="clr-namespace:TallyCaster.App.Resources"
+        xmlns:res="clr-namespace:TallyCaster.App.Resources"
+        xmlns:views="clr-namespace:TallyCaster.App.Views"
+        xmlns:vm="clr-namespace:TallyCaster.App.ViewModels"
         mc:Ignorable="d"
-        Title="{x:Static res:Strings.App_Title}" Height="450" Width="800">
-    <Grid>
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+        Title="{x:Static res:Strings.App_Title}"
+        Width="1320" Height="900" MinWidth="980" MinHeight="700"
+        FontSize="14"
+        Background="{StaticResource PageBrush}"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Common status bar (REQ-007): visible on both tabs, so streaming can be checked and stopped anywhere. -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource HeaderBrush}" Padding="16,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Static res:Strings.App_Title}" Foreground="White" FontSize="20" FontWeight="SemiBold"
+                           VerticalAlignment="Center" Margin="0,0,20,0" />
+                <Border Grid.Column="1" Margin="0,0,14,0" CornerRadius="4" Padding="10,2" VerticalAlignment="Center"
+                        AutomationProperties.LiveSetting="Assertive">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{StaticResource IdleTagBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsOnAir}" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource OnAirTagBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock Text="{Binding Program.TallyText}" FontWeight="SemiBold">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#394E59" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsOnAir}" Value="True">
+                                        <Setter Property="Foreground" Value="White" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
+                <TextBlock Grid.Column="2" Text="{Binding StatusDetail}" Foreground="#DBEDEE" TextWrapping="Wrap"
+                           VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+                <Button Grid.Column="3" Content="{x:Static res:Strings.Action_Stop}" Command="{Binding StopCommand}"
+                        Margin="14,0,0,0" />
+            </Grid>
+        </Border>
 
-    </Grid>
+        <Border DockPanel.Dock="Top" Background="{StaticResource WarningBackBrush}" BorderBrush="{StaticResource WarningBorderBrush}"
+                BorderThickness="0,0,0,1" Padding="16,6"
+                Visibility="{Binding EngineText, Converter={StaticResource NotEmptyToVisibility}}">
+            <TextBlock Text="{Binding EngineText}" TextWrapping="Wrap" />
+        </Border>
+
+        <Border DockPanel.Dock="Top" Background="{StaticResource WarningBackBrush}" BorderBrush="{StaticResource WarningBorderBrush}"
+                BorderThickness="0,0,0,1" Padding="16,6"
+                Visibility="{Binding RecoveryText, Converter={StaticResource NotEmptyToVisibility}}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding RecoveryText}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <Button Content="{x:Static res:Strings.Action_CueRecovery}" Command="{Binding CueRecoveryCommand}" />
+            </StackPanel>
+        </Border>
+
+        <TabControl Margin="12,10,12,12" Padding="0,10,0,0" Background="Transparent" BorderThickness="0">
+            <TabItem Header="{x:Static res:Strings.Tab_Dashboard}" Padding="16,6">
+                <views:DashboardView />
+            </TabItem>
+            <TabItem Header="{x:Static res:Strings.Tab_Settings}" Padding="16,6">
+                <views:StreamingSettingsView DataContext="{Binding Settings}" />
+            </TabItem>
+        </TabControl>
+    </DockPanel>
 </Window>
-
