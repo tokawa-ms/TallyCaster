@@ -21,6 +21,35 @@
   <data name="Tab_Settings" xml:space="preserve">
     <value>配信設定</value>
   </data>
+  <data name="Tab_Logs" xml:space="preserve">
+    <value>ログ</value>
+  </data>
+  <data name="Log_Header" xml:space="preserve">
+    <value>このセッションの警告とエラー</value>
+  </data>
+  <data name="Log_Help" xml:space="preserve">
+    <value>最近の記録だけを保持し、アプリを閉じると消去します。テキストを選択して Ctrl+C でコピーできます。Ctrl+A でログ全体を選択できます。</value>
+  </data>
+  <data name="Log_Error" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="Log_Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Log_PlaylistPrepareFailed"><value>送出キューの先頭を準備できません。{0}</value></data>
+  <data name="Log_Unexpected"><value>アプリの操作中に予期しないエラーが発生しました。</value></data>
+  <data name="Log_CueFailed" xml:space="preserve">
+    <value>待機中の素材を送出できません。{0}</value>
+  </data>
+  <data name="Log_ReadFailed" xml:space="preserve">
+    <value>素材を読み取れないため、黒画面と無音の送出に切り替えました。{0}</value>
+  </data>
+  <data name="Log_RegistrationFailed" xml:space="preserve">
+    <value>素材プールにファイルを登録できませんでした。{0}</value>
+  </data>
+  <data name="Log_SettingsInvalid" xml:space="preserve">
+    <value>配信設定を適用できませんでした。{0}</value>
+  </data>
   <data name="State_Idle" xml:space="preserve">
     <value>未接続</value>
   </data>
@@ -73,7 +102,7 @@
     <value>最後に送信できた位置: {0} の {1}</value>
   </data>
   <data name="Action_CueRecovery" xml:space="preserve">
-    <value>この位置をキューへ</value>
+    <value>この位置をキューの先頭へ</value>
   </data>
   <data name="Engine_Checking" xml:space="preserve">
     <value>Media Foundation とエンコーダーを確認しています…</value>
@@ -105,8 +134,8 @@
   <data name="Action_Apply" xml:space="preserve">
     <value>適用</value>
   </data>
-  <data name="Action_Cue" xml:space="preserve">
-    <value>キューへ</value>
+  <data name="Action_Enqueue" xml:space="preserve">
+    <value>キューに追加</value>
   </data>
   <data name="Action_SetInPointHere" xml:space="preserve">
     <value>この位置を開始点にする</value>
@@ -120,9 +149,6 @@
   <data name="Action_Pause" xml:space="preserve">
     <value>一時停止</value>
   </data>
-  <data name="Action_ClearCue" xml:space="preserve">
-    <value>キューを空にする</value>
-  </data>
   <data name="Action_AddFiles" xml:space="preserve">
     <value>ファイルを追加…</value>
   </data>
@@ -134,9 +160,6 @@
   </data>
   <data name="Confirm_ExitWhileLive" xml:space="preserve">
     <value>配信中です。配信を停止して終了しますか？</value>
-  </data>
-  <data name="Confirm_ReplaceCue" xml:space="preserve">
-    <value>キューの {0} を {1} に置き換えますか？</value>
   </data>
   <data name="Confirm_Plaintext" xml:space="preserve">
     <value>サーバー取り込み URL は暗号化されない RTMP（{0}）です。ストリームのキー、映像、音声が暗号化されずに送信されます。この URL を使用しますか？</value>
@@ -190,10 +213,10 @@
     <value>送出品質を保存できませんでした。選んだ値は TallyCaster を終了するまで使われます。</value>
   </data>
   <data name="Cue_Header" xml:space="preserve">
-    <value>送出キュー</value>
+    <value>素材プレビュー</value>
   </data>
   <data name="Cue_Empty" xml:space="preserve">
-    <value>下のメディアプールで素材を選び、「キューへ」を押してください。</value>
+    <value>送出キューの先頭の素材がここに表示されます。</value>
   </data>
   <data name="Cue_PreviewTag" xml:space="preserve">
     <value>試聴（送出されません）</value>
@@ -255,6 +278,17 @@
   <data name="Pool_Header" xml:space="preserve">
     <value>メディアプール</value>
   </data>
+  <data name="Playlist_Title"><value>送出キュー</value></data>
+  <data name="Playlist_Send"><value>先頭を送出</value></data>
+  <data name="Playlist_Auto"><value>再生終了時に次を自動送出</value></data>
+  <data name="Playlist_Up"><value>上へ</value></data>
+  <data name="Playlist_Down"><value>下へ</value></data>
+  <data name="Playlist_Start"><value>開始位置</value></data>
+  <data name="Playlist_Empty"><value>メディアプールで素材を選び、「キューに追加」を押してください。</value></data>
+  <data name="Playlist_MediaError"><value>{0} を送出できません。{1}</value></data>
+  <data name="Playlist_NotSent"><value>{0} を送出できませんでした。先頭に残しています。</value></data>
+  <data name="Playlist_LoadError"><value>保存した送出キューを読み込めませんでした。</value></data>
+  <data name="Playlist_SaveError"><value>送出キューを保存できませんでした。今回の変更は再起動後に復元できません。</value></data>
   <data name="Pool_DropHint" xml:space="preserve">
     <value>MP4 ファイルをここにドロップするか、「ファイルを追加」を押してください。</value>
   </data>
@@ -462,4 +496,11 @@
   <data name="InPointError_NoFrameAfter" xml:space="preserve">
     <value>開始位置以降に映像フレームがありません。</value>
   </data>
+  <data name="Transport_Enable" xml:space="preserve"><value>映像コントロール（この素材のみ）</value></data>
+  <data name="Transport_Play" xml:space="preserve"><value>再生</value></data>
+  <data name="Transport_Pause" xml:space="preserve"><value>一時停止</value></data>
+  <data name="Transport_Rewind" xml:space="preserve"><value>10 秒戻る</value></data>
+  <data name="Transport_FastForward" xml:space="preserve"><value>10 秒進む</value></data>
+  <data name="Transport_Paused" xml:space="preserve"><value>一時停止中 · 静止画と無音を送出</value></data>
+  <data name="Transport_Failed" xml:space="preserve"><value>「{0}」に失敗しました: {1}</value></data>
 </root>

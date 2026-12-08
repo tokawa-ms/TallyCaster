@@ -55,16 +55,19 @@ internal sealed class AppHarness : IAsyncDisposable
 {
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "TallyCasterTests", Guid.NewGuid().ToString("N"));
 
-    public AppHarness(Func<CancellationToken, Task<EngineStatus>>? check = null)
+    public AppHarness(Func<CancellationToken, Task<EngineStatus>>? check = null,
+        Func<string, Task<RegistrationResult>>? register = null, IUiDispatcher? dispatcher = null,
+        IEnumerable<PlaylistEntry>? savedQueue = null)
     {
         Store = new SettingsStore(Path.Combine(_directory, "settings.json"));
+        if (savedQueue is not null) new PlaylistStore(Path.Combine(_directory, "playlist.json")).Save(savedQueue);
         Controller = new PlayoutController(Engine, Store.Load());
         var media = new MediaServices(
             check ?? (_ => Task.FromResult(new EngineStatus(EngineHealth.Ready))),
-            path => Task.FromResult(new RegistrationResult(path, TestAssets.Create(Path.GetFileNameWithoutExtension(path), TimeSpan.FromMinutes(1)), MediaError.None)),
+            register ?? (path => Task.FromResult(new RegistrationResult(path, TestAssets.Create(Path.GetFileNameWithoutExtension(path), TimeSpan.FromMinutes(1)), MediaError.None))),
             null,
             null);
-        Main = new MainViewModel(Controller, Store, Prompt, InlineDispatcher.Instance, media);
+        Main = new MainViewModel(Controller, Store, Prompt, dispatcher ?? InlineDispatcher.Instance, media);
     }
 
     public FakeEngine Engine { get; } = new();
@@ -92,7 +95,7 @@ internal sealed class AppHarness : IAsyncDisposable
     {
         await Main.InitializeAsync();
         Apply();
-        await Main.CueAsync(asset, TimeSpan.Zero);
+        await Main.Playlist.EnqueueAsync(asset, TimeSpan.Zero);
         Assert.True(Main.Cue.TakeCommand.CanExecute(null));
         await Main.Cue.TakeCommand.ExecuteAsync();
         await TestAssets.Eventually(() => Main.State == ProgramState.Live);

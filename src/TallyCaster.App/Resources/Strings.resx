@@ -22,6 +22,35 @@
   <data name="Tab_Settings" xml:space="preserve">
     <value>Streaming settings</value>
   </data>
+  <data name="Tab_Logs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Log_Header" xml:space="preserve">
+    <value>Session warnings and errors</value>
+  </data>
+  <data name="Log_Help" xml:space="preserve">
+    <value>Recent entries are kept only until you close the app. Select text and press Ctrl+C to copy. Ctrl+A selects the entire log.</value>
+  </data>
+  <data name="Log_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Log_Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Log_PlaylistPrepareFailed"><value>Could not prepare the first item in the playout queue. {0}</value></data>
+  <data name="Log_Unexpected"><value>An unexpected application error occurred.</value></data>
+  <data name="Log_CueFailed" xml:space="preserve">
+    <value>The cued clip is unavailable. {0}</value>
+  </data>
+  <data name="Log_ReadFailed" xml:space="preserve">
+    <value>Program playback switched to black and silence. {0}</value>
+  </data>
+  <data name="Log_RegistrationFailed" xml:space="preserve">
+    <value>Could not register a media file. {0}</value>
+  </data>
+  <data name="Log_SettingsInvalid" xml:space="preserve">
+    <value>Streaming settings were not applied. {0}</value>
+  </data>
   <data name="State_Idle" xml:space="preserve">
     <value>Not connected</value>
   </data>
@@ -83,7 +112,7 @@
     <comment>{0} = clip name, {1} = m:ss.fff</comment>
   </data>
   <data name="Action_CueRecovery" xml:space="preserve">
-    <value>Cue this position</value>
+    <value>Queue this position first</value>
   </data>
   <data name="Engine_Checking" xml:space="preserve">
     <value>Checking Media Foundation and the encoders…</value>
@@ -116,8 +145,8 @@
   <data name="Action_Apply" xml:space="preserve">
     <value>Apply</value>
   </data>
-  <data name="Action_Cue" xml:space="preserve">
-    <value>Cue</value>
+  <data name="Action_Enqueue" xml:space="preserve">
+    <value>Add to queue</value>
   </data>
   <data name="Action_SetInPointHere" xml:space="preserve">
     <value>Start from this position</value>
@@ -131,9 +160,6 @@
   <data name="Action_Pause" xml:space="preserve">
     <value>Pause</value>
   </data>
-  <data name="Action_ClearCue" xml:space="preserve">
-    <value>Clear cue</value>
-  </data>
   <data name="Action_AddFiles" xml:space="preserve">
     <value>Add files…</value>
   </data>
@@ -145,10 +171,6 @@
   </data>
   <data name="Confirm_ExitWhileLive" xml:space="preserve">
     <value>TallyCaster is streaming. Stop streaming and exit?</value>
-  </data>
-  <data name="Confirm_ReplaceCue" xml:space="preserve">
-    <value>Replace {0} in the cue with {1}?</value>
-    <comment>{0} = clip in the cue, {1} = new clip</comment>
   </data>
   <data name="Confirm_Plaintext" xml:space="preserve">
     <value>The server ingest URL uses unencrypted RTMP ({0}). The stream key, picture and sound will be sent without encryption. Use this URL?</value>
@@ -209,7 +231,7 @@
     <value>Cue</value>
   </data>
   <data name="Cue_Empty" xml:space="preserve">
-    <value>Select a clip in the media pool and press Cue.</value>
+    <value>The first clip in the playout queue appears here.</value>
   </data>
   <data name="Cue_PreviewTag" xml:space="preserve">
     <value>Preview, not on air</value>
@@ -279,6 +301,17 @@
   <data name="Pool_Header" xml:space="preserve">
     <value>Media pool</value>
   </data>
+  <data name="Playlist_Title"><value>Playout queue</value></data>
+  <data name="Playlist_Send"><value>Take first</value></data>
+  <data name="Playlist_Auto"><value>Take next when the clip ends</value></data>
+  <data name="Playlist_Up"><value>Move up</value></data>
+  <data name="Playlist_Down"><value>Move down</value></data>
+  <data name="Playlist_Start"><value>Start</value></data>
+  <data name="Playlist_Empty"><value>Select a clip in the media pool and choose Add to queue.</value></data>
+  <data name="Playlist_MediaError"><value>Could not take {0}. {1}</value></data>
+  <data name="Playlist_NotSent"><value>Could not take {0}. It remains first in the queue.</value></data>
+  <data name="Playlist_LoadError"><value>The saved playout queue could not be loaded.</value></data>
+  <data name="Playlist_SaveError"><value>The playout queue could not be saved. These changes will not survive a restart.</value></data>
   <data name="Pool_DropHint" xml:space="preserve">
     <value>Drop MP4 files here or press Add files.</value>
   </data>
@@ -492,4 +525,11 @@
   <data name="InPointError_NoFrameAfter" xml:space="preserve">
     <value>There is no video frame at or after the start position.</value>
   </data>
+  <data name="Transport_Enable" xml:space="preserve"><value>Enable live controls for this take</value></data>
+  <data name="Transport_Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Transport_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Transport_Rewind" xml:space="preserve"><value>Rewind 10 s</value></data>
+  <data name="Transport_FastForward" xml:space="preserve"><value>Fast-forward 10 s</value></data>
+  <data name="Transport_Paused" xml:space="preserve"><value>Paused · sending still picture and silence</value></data>
+  <data name="Transport_Failed" xml:space="preserve"><value>{0} failed: {1}</value></data>
 </root>

@@ -76,6 +76,9 @@ public sealed record PlayoutSnapshot(
     /// <summary>Tally: lit only while packets from a clip or the hold signal are actually being written.</summary>
     public bool IsOnAir => State is ProgramState.Live or ProgramState.Holding;
 
+    /// <summary>Identifies the successful take across cuts, re-takes of the same file and new sessions.</summary>
+    public long ProgramTakeId { get; init; }
+
     public bool CanEditSettings => State is ProgramState.Idle or ProgramState.Faulted;
 
     public bool CanEditCue => !IsTaking;
@@ -113,6 +116,8 @@ public sealed class PlayoutController : IAsyncDisposable
 
     private IPlayoutSession? _session;
     private long _generation;
+    private long _programTakeId;
+    private long? _armedTransportId;
     private MediaAsset? _programAsset;
     private ProgramEvent? _holdReason;
     private OutputError _fault;
@@ -141,7 +146,7 @@ public sealed class PlayoutController : IAsyncDisposable
             {
                 return new PlayoutSnapshot(
                     _state, _cue, _taking, _target is not null, _quality, _programAsset,
-                    _holdReason, _fault, _faultStage, _recovery);
+                    _holdReason, _fault, _faultStage, _recovery) { ProgramTakeId = _programTakeId };
             }
         }
     }
@@ -160,6 +165,46 @@ public sealed class PlayoutController : IAsyncDisposable
             return session?.Status;
         }
     }
+
+    public bool TryArmTransport(long expectedTakeId)
+    {
+        lock (_gate)
+        {
+            if (!CanControl(expectedTakeId))
+            {
+                return false;
+            }
+
+            _armedTransportId = expectedTakeId;
+            return true;
+        }
+    }
+
+    public void DisarmTransport(long expectedTakeId)
+    {
+        lock (_gate)
+        {
+            if (_armedTransportId == expectedTakeId)
+            {
+                _armedTransportId = null;
+            }
+        }
+    }
+
+    public Task<bool> TransportAsync(long expectedTakeId, ProgramTransport operation)
+    {
+        lock (_gate)
+        {
+            if (_armedTransportId != expectedTakeId || !CanControl(expectedTakeId))
+            {
+                return Task.FromResult(false);
+            }
+
+            return _session!.TransportAsync(_generation, operation);
+        }
+    }
+
+    private bool CanControl(long takeId) => !_disposed && !_taking && _state == ProgramState.Live && _session is not null && takeId == _programTakeId;
 
     /// <summary>The preparation started most recently. Lets callers and tests wait for it.</summary>
     internal Task PendingPreparation
@@ -251,7 +296,10 @@ public sealed class PlayoutController : IAsyncDisposable
     /// First take: connects and starts the program. Later takes: cuts to the cue on the same connection.
     /// A second call while a take is running returns <see cref="TakeResult.Busy"/>.
     /// </summary>
-    public Task<TakeResult> TakeAsync()
+    public Task<TakeResult> TakeAsync() => TakeAsync(null);
+
+    /// <summary>With an expected snapshot, take only the cue revision and program state the operator saw.</summary>
+    public Task<TakeResult> TakeAsync(PlayoutSnapshot? expected)
     {
         IPlayoutSession session;
         IPreparedMedia media;
@@ -270,6 +318,13 @@ public sealed class PlayoutController : IAsyncDisposable
             if (_cue.State != CueState.Ready || _prepared is null)
             {
                 return Task.FromResult(TakeResult.NotReady);
+            }
+
+            if (expected is not null && (expected.State != _state || expected.ProgramTakeId != _programTakeId ||
+                expected.Cue.Revision != _cue.Revision ||
+                !ReferenceEquals(expected.HoldReason, _holdReason)))
+            {
+                return Task.FromResult(TakeResult.InvalidState);
             }
 
             switch (_state)
@@ -516,7 +571,10 @@ public sealed class PlayoutController : IAsyncDisposable
         {
             lock (_gate)
             {
-                _takeCts = null;
+                if (_take == completion.Task)
+                {
+                    _takeCts = null;
+                }
             }
         }
 
@@ -569,6 +627,7 @@ public sealed class PlayoutController : IAsyncDisposable
             {
                 _taking = false;
                 _generation = generation;
+                _programTakeId++;
                 _programAsset = asset;
                 _holdReason = null;
                 _state = ProgramState.Live;

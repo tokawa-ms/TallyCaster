@@ -8,9 +8,11 @@
     <AssemblyName>TallyCaster</AssemblyName>
     <NeutralLanguage>en</NeutralLanguage>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\tallycaster.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\tallycaster.ico" />
     <ProjectReference Include="..\TallyCaster.Core\TallyCaster.Core.csproj" />
     <ProjectReference Include="..\TallyCaster.Media\TallyCaster.Media.csproj" />
     <InternalsVisibleTo Include="TallyCaster.Tests" />

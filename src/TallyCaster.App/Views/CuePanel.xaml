@@ -12,7 +12,7 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" SharedSizeGroup="PanelHeader" />
-                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" SharedSizeGroup="PanelInfo" />
             </Grid.RowDefinitions>
 
@@ -48,7 +48,6 @@
                 <WrapPanel>
                     <Button Content="{Binding PlayPauseText}" Command="{Binding PlayPauseCommand}" Margin="0,0,8,6" />
                     <Button Content="{x:Static res:Strings.Action_SetInPointHere}" Command="{Binding SetInPointHereCommand}" Margin="0,0,8,6" />
-                    <Button Content="{x:Static res:Strings.Action_ClearCue}" Command="{Binding ClearCommand}" Margin="0,0,8,6" />
                 </WrapPanel>
                 <DockPanel Margin="0,2,0,0">
                     <Button DockPanel.Dock="Right" Content="{x:Static res:Strings.Action_Take}" Command="{Binding TakeCommand}"

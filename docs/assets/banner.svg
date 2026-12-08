@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="180" viewBox="0 0 960 180" role="img" aria-labelledby="title desc">
+  <title id="title">TallyCaster</title>
+  <desc id="desc">The TallyCaster tally lamp and play mark beside a three-clip program timeline.</desc>
+  <rect width="960" height="180" rx="16" fill="#152e39"/>
+  <g transform="translate(36 34) scale(1.75)">
+    <rect width="64" height="64" rx="14" fill="#204451" stroke="#447481"/>
+    <path fill="#e6f6f4" d="M12 17h31v6H31v25h-7V23H12z"/>
+    <path fill="#63d6c1" d="M36 29l15 9-15 9z"/>
+    <circle cx="51" cy="16" r="5" fill="#ff705d"/>
+  </g>
+  <text x="178" y="106" font-family="Segoe UI,Arial,sans-serif" font-size="61" font-weight="600" fill="#f4faf9">TallyCaster</text>
+  <g transform="translate(572 60)">
+    <path d="M0 0h350M0 60h350" fill="none" stroke="#456470"/>
+    <g fill="#2b5865"><rect y="11" width="95" height="38" rx="5"/><rect x="102" y="11" width="132" height="38" rx="5"/><rect x="241" y="11" width="109" height="38" rx="5"/></g>
+    <path d="M10 30h8l4-5 6 13 6-18 5 10h45m30 0h16l5-7 4 13 6-17 6 22 5-14 5 3h60m32 0h18l5-8 5 16 5-20 5 12h45" fill="none" stroke="#63d6c1" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M160-9h16l-6 9v65h-4V0z" fill="#ff705d"/>
+  </g>
+</svg>

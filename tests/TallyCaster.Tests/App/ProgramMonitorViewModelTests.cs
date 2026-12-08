@@ -91,4 +91,73 @@ public sealed class ProgramMonitorViewModelTests
         Assert.Equal(string.Empty, vm.ClipName);
         Assert.Equal(string.Empty, vm.PositionText);
     }
+
+    [Fact]
+    public async Task Transport_OptInAppliesOnlyToTheDisplayedTakeAndDoesNotTouchTheCue()
+    {
+        FakeEngine engine = new();
+        await using PlayoutController controller = new(engine, OutputQuality.Default);
+        controller.TryApplySettings(TestAssets.Target(), OutputQuality.Default);
+        var vm = new ProgramMonitorViewModel(controller);
+        await controller.PrepareAsync(_a, TimeSpan.Zero);
+        await controller.TakeAsync();
+        vm.Update(controller.Snapshot, controller.ProgramStatus);
+        long first = controller.Snapshot.ProgramTakeId;
+
+        Assert.False(vm.TransportEnabled);
+        Assert.False(vm.PauseCommand.CanExecute(null));
+        Assert.False(await controller.TransportAsync(first, ProgramTransport.Pause));
+        vm.TransportEnabled = true;
+        await controller.PrepareAsync(_a, TimeSpan.FromSeconds(5));
+        var cue = controller.Snapshot.Cue;
+        await vm.PauseCommand.ExecuteAsync();
+        Assert.True(vm.IsPaused);
+        Assert.True(vm.PlayCommand.CanExecute(null));
+        Assert.Equal(cue, controller.Snapshot.Cue);
+
+        await controller.TakeAsync(); // Same file, same session. Simulate a delayed UI refresh.
+        await vm.RewindCommand.ExecuteAsync();
+        Assert.Equal([ProgramTransport.Pause], Assert.Single(engine.Sessions).TransportCalls);
+        Assert.False(vm.TransportEnabled);
+        Assert.False(vm.IsPaused);
+        await controller.StopAsync();
+        await controller.PrepareAsync(_a, TimeSpan.Zero);
+        await controller.TakeAsync();
+        Assert.False(await controller.TransportAsync(first, ProgramTransport.Pause));
+        vm.Update(controller.Snapshot, controller.ProgramStatus);
+        Assert.False(vm.PauseCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task Transport_SeekFailureReportsSafeLocalizedReasonAndLeavesProgramPaused()
+    {
+        using var culture = CultureScope.Use("ja-JP");
+        FakeEngine engine = new();
+        await using PlayoutController controller = new(engine, OutputQuality.Default);
+        controller.TryApplySettings(TestAssets.Target(), OutputQuality.Default);
+        await controller.PrepareAsync(_a, TimeSpan.Zero);
+        await controller.TakeAsync();
+        var vm = new ProgramMonitorViewModel(controller);
+        vm.Update(controller.Snapshot, controller.ProgramStatus);
+        vm.TransportEnabled = true;
+        await vm.PauseCommand.ExecuteAsync();
+        engine.Sessions[0].TransportFailure = new MediaException(MediaError.FileChanged);
+        List<string?> errors = [];
+        vm.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(vm.TransportErrorText) && vm.TransportErrorText is not null)
+            {
+                errors.Add(vm.TransportErrorText);
+            }
+        };
+
+        await vm.FastForwardCommand.ExecuteAsync();
+        await vm.FastForwardCommand.ExecuteAsync();
+
+        Assert.Equal(2, errors.Count);
+        Assert.Equal(UiText.Format("Transport_Failed", UiText.Get("Transport_FastForward"), UiText.Describe(MediaError.FileChanged)), errors[0]);
+        Assert.True(vm.IsPaused);
+        Assert.Equal(ProgramState.Live, controller.Snapshot.State);
+        Assert.True(vm.PlayCommand.CanExecute(null));
+    }
 }

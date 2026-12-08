@@ -9,7 +9,7 @@ namespace TallyCaster.Media;
 /// start + n/30 s and is always sent, so video and audio timestamps never jump. A take replaces the source
 /// at the next frame boundary; until the first take the clock does not run.
 /// </summary>
-internal sealed class PlayoutSession : IPlayoutSession
+internal sealed partial class PlayoutSession : IPlayoutSession
 {
     private const double FloorDbfs = -90;
     private const double LevelDecayPerFrame = 20.0 / NativeMethods.FramesPerSecond;
@@ -38,8 +38,8 @@ internal sealed class PlayoutSession : IPlayoutSession
     private volatile OutputException? _closeError;
 
     // Media thread only.
-    private readonly byte[] _frame = new byte[NativeMethods.FrameBytes];
-    private readonly short[] _pcm = new short[NativeMethods.SamplesPerFrame * NativeMethods.Channels];
+    private byte[] _frame = new byte[NativeMethods.FrameBytes];
+    private short[] _pcm = new short[NativeMethods.SamplesPerFrame * NativeMethods.Channels];
     private readonly BitrateMeter _meter = new(NativeMethods.FramesPerSecond);
     private ClipReader? _reader;
     private MediaAsset? _asset;
@@ -49,6 +49,7 @@ internal sealed class PlayoutSession : IPlayoutSession
     private TimeSpan _clipStart;
     private TimeSpan _position;
     private bool _holding;
+    private bool _paused;
     private bool _forceKeyframe;
     private double? _level;
 
@@ -108,6 +109,7 @@ internal sealed class PlayoutSession : IPlayoutSession
 
             superseded = _pending;
             _pending = take;
+            CancelPendingTransport();
             _wake.Set();
         }
 
@@ -132,6 +134,7 @@ internal sealed class PlayoutSession : IPlayoutSession
             }
 
             _stopRequested = true;
+            CancelPendingTransport();
             thread = _thread;
             publisher = _publisher;
             _wake.Set();
@@ -156,6 +159,7 @@ internal sealed class PlayoutSession : IPlayoutSession
         Thread? thread;
         Publisher? publisher;
         Task? connect;
+        Task seekCleanup;
         bool flushing;
         lock (_gate)
         {
@@ -166,9 +170,11 @@ internal sealed class PlayoutSession : IPlayoutSession
 
             flushing = _stopRequested && _thread is not null;
             _disposed = true;
+            CancelPendingTransport();
             thread = _thread;
             publisher = _publisher;
             connect = _connectTask;
+            seekCleanup = _seekCleanup;
             _wake.Set();
         }
 
@@ -194,6 +200,7 @@ internal sealed class PlayoutSession : IPlayoutSession
             await _exited.Task.ConfigureAwait(false);
         }
 
+        await seekCleanup.ConfigureAwait(false);
         lock (_gate)
         {
             _scaler?.Dispose();
@@ -321,7 +328,7 @@ internal sealed class PlayoutSession : IPlayoutSession
                 {
                     timer.WaitUntil(clockStart + (long)((Int128)n * Stopwatch.Frequency / NativeMethods.FramesPerSecond));
                     PendingTake? take = Dequeue();
-                    if (take is null || !Switch(take, n))
+                    if ((take is null || !Switch(take, n)) && !ApplyTransport(n))
                     {
                         Produce(n);
                     }
@@ -356,7 +363,9 @@ internal sealed class PlayoutSession : IPlayoutSession
         ClipReader next = take.Media.TakeReader();
         TimeSpan at = take.Media.EffectiveIn;
         take.Media.Dispose();
-        int status = next.Pull(at, _frame, _pcm, out _, out int native);
+        // Do not let a failed first pull overwrite the frozen program picture.
+        byte[] frame = _paused ? new byte[_frame.Length] : _frame;
+        int status = next.Pull(at, frame, _pcm, out _, out int native);
         if (status != (int)NativeStatus.Ok)
         {
             next.Dispose();
@@ -365,12 +374,14 @@ internal sealed class PlayoutSession : IPlayoutSession
         }
 
         _reader?.Dispose();
+        _frame = frame;
         _reader = next;
         _asset = next.Asset;
         _clipStartFrame = n;
         _clipStart = at;
         _position = at;
         _holding = false;
+        _paused = false;
         _generation++;
         _forceKeyframe = true;
         _inFlight = take;
@@ -379,6 +390,12 @@ internal sealed class PlayoutSession : IPlayoutSession
 
     private void Produce(long n)
     {
+        if (_paused)
+        {
+            Array.Clear(_pcm);
+            return;
+        }
+
         if (_reader is not null && !_holding)
         {
             TimeSpan position = _clipStart + FrameOffset(n - _clipStartFrame);
@@ -390,6 +407,10 @@ internal sealed class PlayoutSession : IPlayoutSession
             }
 
             _holding = true;
+            lock (_gate)
+            {
+                CancelPendingTransport();
+            }
             _reader.Dispose();
             _reader = null;
             ProgramEvent e = status == (int)NativeStatus.Eof
@@ -422,7 +443,11 @@ internal sealed class PlayoutSession : IPlayoutSession
 
         int? kbps = _meter.Kbps;
         _status = new ProgramStatus(
-            _asset, _position, _holding, _level, _quality, kbps, BitrateMeter.IsAboveTarget(kbps, _quality.VideoKbps));
+            _asset, _position, _holding, _level, _quality, kbps, BitrateMeter.IsAboveTarget(kbps, _quality.VideoKbps))
+        { IsPaused = _paused, Generation = _generation };
+
+        _applyingTransport?.Completion.TrySetResult(true);
+        _applyingTransport = null;
 
         if (_inFlight is { } done)
         {
@@ -440,6 +465,7 @@ internal sealed class PlayoutSession : IPlayoutSession
         lock (_gate)
         {
             _fault ??= fault;
+            CancelPendingTransport(fault);
             pending = _pending;
             _pending = null;
             quiet = _disposed;
@@ -448,6 +474,8 @@ internal sealed class PlayoutSession : IPlayoutSession
         pending?.Media.Dispose();
         pending?.Fail(fault);
         _inFlight?.Fail(fault);
+        _applyingTransport?.Completion.TrySetException(fault);
+        _applyingTransport = null;
         _inFlight = null;
         if (!quiet)
         {
@@ -466,10 +494,12 @@ internal sealed class PlayoutSession : IPlayoutSession
             _pending = null;
             publisher = _publisher;
             faulted = _fault is not null;
+            CancelPendingTransport();
         }
 
         pending?.Cancel(CancellationToken.None);
         _inFlight?.Cancel(CancellationToken.None);
+        _applyingTransport?.Completion.TrySetResult(false);
         _inFlight = null;
         _reader?.Dispose();
         _reader = null;
@@ -510,7 +540,7 @@ internal sealed class PlayoutSession : IPlayoutSession
         }
 
         double dbfs = peak == 0 ? FloorDbfs : Math.Max(FloorDbfs, 20 * Math.Log10(peak / 32768.0));
-        _level = _level is double previous && previous - LevelDecayPerFrame > dbfs ? previous - LevelDecayPerFrame : dbfs;
+        _level = !_paused && _level is double previous && previous - LevelDecayPerFrame > dbfs ? previous - LevelDecayPerFrame : dbfs;
     }
 
     private void Raise(ProgramEvent e)

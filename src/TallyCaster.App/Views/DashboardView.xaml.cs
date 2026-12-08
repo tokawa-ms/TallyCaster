@@ -29,13 +29,13 @@ public partial class DashboardView : UserControl
         }
     }
 
-    private async void OnPoolDoubleClick(object sender, MouseButtonEventArgs e)
+    private void OnPoolDoubleClick(object sender, MouseButtonEventArgs e)
     {
         if (Pool is { } pool
             && e.OriginalSource is DependencyObject source
             && ItemsControl.ContainerFromElement(PoolList, source) is ListViewItem { DataContext: MediaItemViewModel item })
         {
-            await pool.CueAsync(item);
+            pool.Enqueue(item);
         }
     }
 }

@@ -9,12 +9,13 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="{x:Static res:Strings.App_Title}"
+        Icon="Assets/tallycaster.ico"
         Width="1320" Height="900" MinWidth="980" MinHeight="700"
         FontSize="14"
         Background="{StaticResource PageBrush}"
         WindowStartupLocation="CenterScreen">
     <DockPanel>
-        <!-- Common status bar (REQ-007): visible on both tabs, so streaming can be checked and stopped anywhere. -->
+        <!-- Common status bar (REQ-007): streaming can be checked and stopped from any tab. -->
         <Border DockPanel.Dock="Top" Background="{StaticResource HeaderBrush}" Padding="16,8">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -78,6 +79,18 @@
             </TabItem>
             <TabItem Header="{x:Static res:Strings.Tab_Settings}" Padding="16,6">
                 <views:StreamingSettingsView DataContext="{Binding Settings}" />
+            </TabItem>
+            <TabItem Header="{x:Static res:Strings.Tab_Logs}" Padding="16,6">
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Style="{StaticResource CardTitle}" Text="{x:Static res:Strings.Log_Header}" />
+                        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Muted}" Text="{x:Static res:Strings.Log_Help}" Margin="0,4,0,10" />
+                        <TextBox Text="{Binding Logs.Text, Mode=OneWay}" IsReadOnly="True" IsUndoEnabled="False"
+                                 AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                 VerticalContentAlignment="Top" TextChanged="OnLogTextChanged"
+                                 AutomationProperties.Name="{x:Static res:Strings.Log_Header}" />
+                    </DockPanel>
+                </Border>
             </TabItem>
         </TabControl>
     </DockPanel>

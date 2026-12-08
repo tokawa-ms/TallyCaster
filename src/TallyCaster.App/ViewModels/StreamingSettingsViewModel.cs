@@ -48,6 +48,10 @@ public sealed class StreamingSettingsViewModel : ObservableObject
         ApplyCommand = new RelayCommand(Apply, () => _canEdit);
     }
 
+    internal event Action<IngestTargetError>? ValidationFailed;
+    internal event Action? SaveFailed;
+    internal event Action? PlaintextApplied;
+
     public IReadOnlyList<BitrateChoice> VideoChoices { get; }
 
     public IReadOnlyList<BitrateChoice> AudioChoices { get; }
@@ -150,6 +154,7 @@ public sealed class StreamingSettingsViewModel : ObservableObject
         if (error != IngestTargetError.None || target is null)
         {
             ErrorText = UiText.Describe(error);
+            ValidationFailed?.Invoke(error);
             Commit(null);
             return;
         }
@@ -162,6 +167,10 @@ public sealed class StreamingSettingsViewModel : ObservableObject
         if (Commit(target))
         {
             ErrorText = null;
+            if (target.IsPlaintext)
+            {
+                PlaintextApplied?.Invoke();
+            }
         }
     }
 
@@ -217,6 +226,7 @@ public sealed class StreamingSettingsViewModel : ObservableObject
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             SaveErrorText = UiText.Get("Settings_SaveFailed");
+            SaveFailed?.Invoke();
         }
 
         OnQualityChanged();

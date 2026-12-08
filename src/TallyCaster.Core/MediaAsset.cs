@@ -40,5 +40,9 @@ public sealed record ProgramStatus(
     int? MeasuredVideoKbps,
     bool MeasuredAboveTarget)
 {
+    public bool IsPaused { get; init; }
+
+    public long Generation { get; init; }
+
     public TimeSpan Remaining => Asset is null ? TimeSpan.Zero : TimeSpan.FromTicks(Math.Max(0, (Asset.Duration - Position).Ticks));
 }

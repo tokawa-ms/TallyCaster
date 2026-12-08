@@ -117,7 +117,7 @@ public sealed class StreamingSettingsViewModelTests
         await using var app = new AppHarness();
         await app.Main.InitializeAsync();
         app.Apply();
-        await app.Main.CueAsync(_a, TimeSpan.Zero);
+        await app.Main.Playlist.EnqueueAsync(_a, TimeSpan.Zero);
         var gate = new TaskCompletionSource();
         app.Engine.OnCreateSession = s => s.ConnectGate = gate;
 

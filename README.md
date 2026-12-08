@@ -1,90 +1,57 @@
-# TallyCaster
+![TallyCaster](docs/assets/banner.svg)
 
-[日本語](README.ja.md)
+![バージョン 0.2.0、Windows 11 x64、.NET 10、RTMP／RTMPS](docs/assets/badges.svg)
 
-TallyCaster is a Windows app for playing local video clips into a Microsoft Teams meeting through RTMP-In. While one clip is on air, the operator can load the next one, preview it and choose where it should start. Pressing Take switches video and audio together. All clips share a single connection to the meeting, so a cut does not reconnect to Teams or restart the encoder.
+日本語 · [English](README-en.md)
 
-Windows Media Foundation decodes the clips and encodes the H.264 and AAC output, so TallyCaster ships no codecs of its own. FFmpeg is included as LGPL shared libraries built without any decoders or software encoders. It handles scaling, resampling, the calls into the Windows encoders, FLV multiplexing and RTMP/RTMPS.
+TallyCaster は、手元の MP4 動画を Microsoft Teams 会議の RTMP-In に送出する Windows アプリです。例えば、開会前の案内、本編、休憩映像を番組順に並べ、それぞれ指定した位置から再生できます。素材が切り替わっても会議への接続とエンコーダーは維持されます。実際の Teams 会議で、RTMP-In への取り込みと会議内での受信を確認しています。
 
-The design specification (in Japanese) is in [plan/design-teams-rtmp-in-1.md](plan/design-teams-rtmp-in-1.md), and [plan/screens.html](plan/screens.html) is a static mockup of both screens.
+## 最初の配信
 
-## Status
+1. 開催者が Teams 会議で RTMP-In を有効にします。会議に表示されたサーバー取り込み URL とストリームのキーを、TallyCaster の「配信設定」に貼り付けて「適用」を押します。この時点では送信しません。
+2. 右下の「メディアプール」に MP4 をドロップします。素材をダブルクリックするか、選択して「キューに追加」を押すと、左下の「送出キュー」の末尾に入ります。同じファイルを複数回追加することもできます。
+3. キューの先頭が左上の「素材プレビュー」に自動で表示されます。途中から使うときは、映像を見ながら「この位置を開始点にする」を押すか、開始位置を `分:秒` で入力して「設定」を押します。この開始位置はキューのその項目に保存されます。「上へ」「下へ」で先頭を変更すると、プレビューも切り替わります。
+4. プレビューの「送出」またはキューの「先頭を送出」を押します。素材がオンエアになった時点でその項目がキューから外れ、次の素材がプレビューに入ります。接続や送出に失敗した場合、先頭の項目は残ります。
+5. 「再生終了時に次を自動送出」をオンにすると、配信中の素材が正常に終わるたびに次の素材を送出します。オフでも次の素材はプレビューに準備されるため、任意のタイミングで手動送出できます。
 
-Version 0.1.0 is a development build. It contains the full application:
+### 配信中にできること
 
-- A dashboard with a media pool, a cue panel with preview and start position, and a program monitor with an on-air tally, audio meter and measured video bitrate
-- A streaming settings tab for the Teams ingest URL, stream key and output bitrates
-- English and Japanese user interfaces, selected from the Windows display language
+| 操作 | 視聴者に届く映像と音声 |
+| --- | --- |
+| プレビューの再生・頭出し、キューの並べ替え | 配信中の素材には影響しません。 |
+| 配信中の映像を操作 | 「映像コントロール」をオンにすると、再生・一時停止・10 秒戻し・10 秒送りができます。一時停止中は静止画と無音を送り、素材が切り替わるとコントロールはオフに戻ります。 |
+| 素材が終了 | 自動送出がオフ、またはキューが空なら、黒画面と無音で接続を維持します。読み取りエラーでは自動で次へ進みません。 |
+| 配信停止 | 確認後に接続を閉じます。通信障害でも勝手に再接続しません。最後に送信できた位置をプレビューに戻して再開できます。 |
 
-The output has been checked against a local FLV recording and a loopback RTMP receiver. The measurements are in [spikes/PlayoutProbe/README.md](spikes/PlayoutProbe/README.md). Sending to an actual Teams meeting, RTMPS against a real certificate, and packaging (ZIP and MSIX) have not been done yet. There is no installer; the app runs from the build output.
+「ログ」タブには映像ビットレートの警告や送出エラーが時刻付きで直近 300 件まで残ります。ビットレートの警告には、その時点の設定値と実測値も記録されます。トラブルの報告には、必要な行を選んで `Ctrl+C` でコピーします。履歴はアプリを閉じると消えます。
 
-With detailed or fast-moving footage, the video bitrate can exceed the selected value. The cause and the measurements are described in the PlayoutProbe README.
+## 動作環境とビルド
 
-## Requirements
+実行環境は Windows 11 x64 と .NET 10 Desktop Runtime です。Windows N では Media Feature Pack も必要です。起動時に内蔵素材で Media Foundation の復号・符号化を確認し、使えないときは送出を無効にします。
 
-Running TallyCaster requires:
-
-- Windows 11 x64. Windows Server is not supported, because the H.264 encoder in Media Foundation is not available there.
-- .NET 10 Desktop Runtime.
-- The Media Foundation H.264 and AAC components that come with Windows. N editions need the Media Feature Pack. At startup, TallyCaster decodes and encodes a short built-in clip and does not allow streaming if this fails.
-
-Building from source also requires:
-
-- .NET 10 SDK and PowerShell 7 (`pwsh`)
-- Visual Studio or Visual Studio Build Tools with the C++ desktop workload (MSVC x64 tools and the CMake and Ninja that come with it)
-- WSL with a distribution named `Ubuntu`, for cross-compiling FFmpeg. The script downloads the mingw-w64 and NASM packages with `apt-get download` and does not need root.
-- Internet access to fetch the FFmpeg source from GitHub
-
-## Building
+ソースからビルドするには、.NET 10 SDK、PowerShell 7、Visual Studio の「C++ によるデスクトップ開発」（MSVC x64、CMake、Ninja）、および `Ubuntu` という名前の WSL ディストリビューションを用意します。初回の FFmpeg ビルドはソースとツールチェーンをダウンロードします。
 
 ```powershell
 pwsh -NoProfile -File eng\media\build.ps1
 pwsh -NoProfile -File eng\build-native.ps1
 dotnet build TallyCaster.sln
 dotnet test tests\TallyCaster.Tests
-```
-
-The first script builds the FFmpeg DLLs into `artifacts\media-runtime\win-x64` and records their source, configuration and hashes in `eng\media\runtime-lock.json`. It only needs to run again when the FFmpeg version or configuration changes; `-Verify` compares existing DLLs with the lock file without rebuilding. The second script builds the native media bridge, `TallyCaster.MediaBridge.dll`, into `artifacts\native\win-x64`. The .NET build copies both into the output folder of every project that uses them.
-
-The Media integration tests are skipped when the native bridge has not been built.
-
-To start the app:
-
-```powershell
 dotnet run --project src\TallyCaster.App
 ```
 
-## Using TallyCaster
+ネイティブ DLL のビルド済み出力は `artifacts` 以下に置かれ、.NET ビルド時にアプリへコピーされます。ネイティブブリッジがない場合、メディア結合テストはスキップされます。
 
-1. In Teams, the organizer enables RTMP-In for the meeting. After joining, copy the server ingest URL and the stream key that Teams shows.
-2. On the Streaming settings tab, paste the two values and press Apply. Apply only checks the input; nothing is sent until Take. If Teams issued an unencrypted `rtmp://` URL, TallyCaster asks for confirmation. It never falls back from RTMPS to RTMP on its own.
-3. Under Output quality, choose the video bitrate (500 to 3,000 kbps, default 2,000) and the audio bitrate (96 to 192 kbps, default 128). The values apply from the next session started with Take and cannot be changed while connecting or streaming.
-4. On the Dashboard, add MP4 files with Add files or by dropping them onto the media pool. The pool shows each clip's duration, format, audio and whether it can be used.
-5. Select a clip and press Cue. In the Cue panel, play, pause and seek the preview, then press Start from this position, or type the position as `m:ss` and press Set. Replacing a clip that is already cued asks for confirmation.
-6. Press Take. The first Take connects and starts from the cued position. Later Takes cut to the cued clip on the same connection and free the cue slot. The red frame and ON AIR appear on the program monitor only after video is actually being sent.
-7. When a clip ends, TallyCaster sends black video and silence and shows that it is holding. It does not start another clip by itself.
-8. Press Stop streaming to end the session. If the connection fails, TallyCaster shows the last position it sent and offers Cue this position. It does not reconnect automatically.
+## 対応形式と保存先
 
-TallyCaster accepts local MP4 files with H.264 video (Baseline, Main or High, up to Level 5.1, 8-bit 4:2:0, SDR) and AAC-LC audio or no audio. It sends 1280x720 at 30 fps, H.264 Main with constant bitrate, a keyframe every 2 seconds and no B-frames, with AAC-LC audio at 48 kHz stereo. Other aspect ratios are fitted with black bars, and mono audio is sent on both channels.
+| 項目 | 内容 |
+| --- | --- |
+| 入力 | ローカルの MP4。映像は H.264 Baseline／Main／High、Level 5.1 以下、8-bit 4:2:0、SDR。音声は AAC-LC または音声なし。 |
+| 出力 | 1280×720・30 fps の H.264 と、48 kHz ステレオの AAC-LC。映像は 500～3,000 kbps（既定 2,000）、音声は 96～192 kbps（既定 128）。 |
+| ローカル保存 | `%LOCALAPPDATA%\TallyCaster` の `settings.json` にビットレート、`playlist.json` に未送出の素材のパス・順序・開始位置を保存します。素材本体はコピーしません。再起動時に自動送出はオフです。 |
+| 接続情報 | 取り込み URL とストリームのキーはメモリ上だけで扱います。平文の `rtmp://` には確認が必要で、RTMPS から自動的に切り替えることはありません。 |
 
-## Settings and privacy
+動きの激しい素材では実測ビットレートが設定を上回る場合があります。[ローカル FLV・ループバック RTMP の検証記録](spikes/PlayoutProbe/README.md)に測定条件と結果があります。メディア処理の構成は[初期設計書](plan/design-teams-rtmp-in-1.md)を参照してください。
 
-The ingest URL and stream key are kept in memory only. They are not saved to disk, and FFmpeg's log text is discarded by the native bridge, so the key does not appear in any log. Only the selected bitrates are saved, in `%LOCALAPPDATA%\TallyCaster\settings.json`.
+## ライセンス
 
-## Repository layout
-
-| Path | Contents |
-|---|---|
-| `src/TallyCaster.Core` | Domain model, input validation, settings and the playout state machine (`PlayoutController`), with no Windows dependencies |
-| `src/TallyCaster.Media` | .NET side of the media engine: interop with the native bridge, the playout session, preview and the bitrate meter |
-| `src/TallyCaster.App` | WPF application (MVVM) and the English and Japanese resources |
-| `native/media_bridge` | C and C++ bridge between Media Foundation and FFmpeg, exposed through a small C ABI |
-| `eng` | Build scripts for FFmpeg and the bridge, and `runtime-lock.json` |
-| `spikes/PlayoutProbe` | Command-line probe, test clip generator and analysis script used for the output tests |
-| `tests/TallyCaster.Tests` | xUnit tests for Core, Media and App |
-| `plan` | Design specification and screen mockup |
-| `licenses` | License texts of third-party components |
-
-## Third-party software
-
-FFmpeg is distributed under the LGPL 2.1 or later. Versions, build options and license texts are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+TallyCaster のソースコードは [MIT License](LICENSE) で公開しています。同梱する FFmpeg などのコンポーネントには、それぞれのライセンスが適用されます。対象と条件は[サードパーティ表記](THIRD-PARTY-NOTICES.md)にまとめています。

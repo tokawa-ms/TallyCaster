@@ -49,13 +49,24 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         FrameSurface? previewSurface = media.Preview is null ? null : new FrameSurface(media.Preview.Frames);
 
         Settings = new StreamingSettingsViewModel(controller, store, prompt);
-        Program = new ProgramMonitorViewModel { Image = _programSurface?.Bitmap };
-        Cue = new CueViewModel(controller, media.Preview, previewSurface, ui, () => IsEngineReady);
-        Pool = new MediaPoolViewModel(media.Register, prompt, asset => CueAsync(asset, TimeSpan.Zero));
+        Program = new ProgramMonitorViewModel(controller) { Image = _programSurface?.Bitmap };
+        Playlist = new PlaylistViewModel(controller,
+            new PlaylistStore(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(store.FilePath)!, "playlist.json")),
+            media.Register, () => IsEngineReady, Logs.PlaylistFailed);
+        Cue = new CueViewModel(Playlist, media.Preview, previewSurface, ui);
+        Pool = new MediaPoolViewModel(media.Register, prompt, asset => Playlist.EnqueueAsync(asset, TimeSpan.Zero));
         StopCommand = new AsyncRelayCommand(StopAsync, () => _snapshot.CanStop);
         CueRecoveryCommand = new AsyncRelayCommand(CueRecoveryAsync, () => RecoveryCandidate is not null);
 
+        Program.PropertyChanged += Logs.OnProgramChanged;
+        Pool.RegistrationFailed += Logs.RegistrationFailed;
+        Cue.PreviewFailed += Logs.PreviewFailed;
+        Cue.InPointRejected += Logs.InPointRejected;
+        Settings.ValidationFailed += Logs.SettingsInvalid;
+        Settings.SaveFailed += Logs.SettingsSaveFailed;
+        Settings.PlaintextApplied += Logs.PlaintextApplied;
         _controller.Changed += OnControllerChanged;
+        Logs.ObservePlayout(_controller, _ui);
         Refresh();
     }
 
@@ -67,9 +78,13 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 
     public MediaPoolViewModel Pool { get; }
 
+    public PlaylistViewModel Playlist { get; }
+
     public AsyncRelayCommand StopCommand { get; }
 
     public AsyncRelayCommand CueRecoveryCommand { get; }
+
+    public LogsViewModel Logs { get; } = new();
 
     public bool IsOnAir => _snapshot.IsOnAir;
 
@@ -110,6 +125,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
     /// <summary>Runs the startup check (CON-004). Registration and preview work even when sending is blocked.</summary>
     public async Task InitializeAsync()
     {
+        Task restorePreview = Playlist.PrepareHeadAsync();
         EngineStatus status;
         try
         {
@@ -121,9 +137,15 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         }
 
         _engine = status;
+        if (!status.IsReady)
+        {
+            Logs.EngineFailed(status.Health);
+        }
+
         EngineText = status.IsReady ? null : UiText.Format("Engine_Blocked", UiText.Describe(status.Health));
         OnPropertyChanged(nameof(IsEngineReady));
-        Cue.NotifyCommands();
+        Playlist.Update();
+        await restorePreview;
     }
 
     /// <summary>Called by the UI timer (about 30 times a second).</summary>
@@ -137,39 +159,6 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         _programSurface?.Update();
         Cue.Tick();
         Program.Update(_snapshot, _controller.ProgramStatus);
-    }
-
-    /// <summary>
-    /// Puts <paramref name="asset"/> in the cue slot. An occupied slot is replaced only after confirmation
-    /// (REQ-003); the program does not change.
-    /// </summary>
-    public async Task CueAsync(MediaAsset asset, TimeSpan inPoint)
-    {
-        PlayoutSnapshot snapshot = _controller.Snapshot;
-        if (!snapshot.CanEditCue)
-        {
-            Cue.MessageText = UiText.Get("Cue_Busy");
-            return;
-        }
-
-        MediaAsset? current = snapshot.Cue.Asset;
-        if (current is not null && !_prompt.Confirm(UiText.Format("Confirm_ReplaceCue", current.Name, asset.Name)))
-        {
-            return;
-        }
-
-        Cue.MessageText = null;
-        Task<CueRequestResult> preparation = _controller.PrepareAsync(asset, inPoint);
-        if (ReferenceEquals(current, asset))
-        {
-            // The same clip again: the preview stays open, so move it to the new start position.
-            Cue.SeekPreview(inPoint);
-        }
-
-        if (await preparation == CueRequestResult.Busy)
-        {
-            Cue.MessageText = UiText.Get("Cue_Busy");
-        }
     }
 
     /// <summary>Stops on an orderly path after confirmation; the cue is kept (REQ-007).</summary>
@@ -194,21 +183,28 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         }
 
         _disposed = true;
+        Playlist.Dispose();
         _controller.Changed -= OnControllerChanged;
         await _controller.DisposeAsync();
         Cue.Dispose();
     }
 
     private Task CueRecoveryAsync() =>
-        RecoveryCandidate is { } candidate ? CueAsync(candidate.Asset, candidate.Position) : Task.CompletedTask;
+        RecoveryCandidate is { } candidate
+            ? Playlist.EnqueueAsync(candidate.Asset, candidate.Position, atFront: true)
+            : Task.CompletedTask;
 
-    private void OnControllerChanged(object? sender, EventArgs e) => _ui.Post(() =>
+    private void OnControllerChanged(object? sender, EventArgs e)
     {
-        if (!_disposed)
+        Logs.ObservePlayout(_controller, _ui);
+        _ui.Post(() =>
         {
-            Refresh();
-        }
-    });
+            if (!_disposed)
+            {
+                Refresh();
+            }
+        });
+    }
 
     private void Refresh()
     {
@@ -240,6 +236,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         OnPropertyChanged(nameof(State));
         StopCommand.NotifyCanExecuteChanged();
         CueRecoveryCommand.NotifyCanExecuteChanged();
+        Playlist.Update();
     }
 
     private static string HoldingText(PlayoutSnapshot s)

@@ -23,6 +23,65 @@ public sealed class ProgramMonitorViewModel : ObservableObject
     private double _audioLevel = MeterFloorDbfs;
     private string _detailText = string.Empty;
     private bool _isAboveTarget;
+    private readonly PlayoutController? _controller;
+    private long _transportTakeId;
+    private bool _transportAvailable;
+    private bool _transportEnabled;
+    private bool _transportBusy;
+    private bool _isPaused;
+    private string? _transportErrorText;
+
+    public ProgramMonitorViewModel() : this(null) { }
+
+    public ProgramMonitorViewModel(PlayoutController? controller)
+    {
+        _controller = controller;
+        PlayCommand = Command(ProgramTransport.Play);
+        PauseCommand = Command(ProgramTransport.Pause);
+        RewindCommand = Command(ProgramTransport.Rewind);
+        FastForwardCommand = Command(ProgramTransport.FastForward);
+    }
+
+    public AsyncRelayCommand PlayCommand { get; }
+    public AsyncRelayCommand PauseCommand { get; }
+    public AsyncRelayCommand RewindCommand { get; }
+    public AsyncRelayCommand FastForwardCommand { get; }
+
+    public bool CanEnableTransport => _transportAvailable && !_transportBusy;
+
+    /// <summary>Deliberate opt-in for this take only; disarming never changes the picture.</summary>
+    public bool TransportEnabled
+    {
+        get => _transportEnabled;
+        set
+        {
+            if (value == _transportEnabled || (value && (!CanEnableTransport || !_controller!.TryArmTransport(_transportTakeId))))
+            {
+                return;
+            }
+
+            if (!value)
+            {
+                _controller?.DisarmTransport(_transportTakeId);
+            }
+
+            Set(ref _transportEnabled, value);
+            NotifyTransportCommands();
+        }
+    }
+
+    public bool IsPaused
+    {
+        get => _isPaused;
+        private set => Set(ref _isPaused, value);
+    }
+
+    /// <summary>Safe to log: only localized operation captions and error categories, never exception text.</summary>
+    public string? TransportErrorText
+    {
+        get => _transportErrorText;
+        private set => Set(ref _transportErrorText, value);
+    }
 
     public ImageSource? Image
     {
@@ -91,6 +150,7 @@ public sealed class ProgramMonitorViewModel : ObservableObject
 
     public void Update(PlayoutSnapshot snapshot, ProgramStatus? status)
     {
+        UpdateTransport(snapshot, status);
         IsOnAir = snapshot.IsOnAir;
         TallyText = snapshot.IsOnAir ? UiText.Get("Status_OnAir") : UiText.Describe(snapshot.State);
         OverlayText = snapshot.State switch
@@ -130,5 +190,76 @@ public sealed class ProgramMonitorViewModel : ObservableObject
         DetailText = UiText.Format(
             "Program_Details", UiText.Number(status.Quality.VideoKbps), UiText.Number(status.Quality.AudioKbps), measured);
         IsAboveTarget = status.MeasuredAboveTarget;
+    }
+
+    private AsyncRelayCommand Command(ProgramTransport operation) => new(
+        () => RunTransportAsync(operation),
+        () => CanEnableTransport && TransportEnabled && operation switch
+        {
+            ProgramTransport.Play => IsPaused,
+            ProgramTransport.Pause => !IsPaused,
+            _ => true,
+        });
+
+    private async Task RunTransportAsync(ProgramTransport operation)
+    {
+        long id = _transportTakeId;
+        _transportBusy = true;
+        TransportErrorText = null;
+        NotifyTransportCommands();
+        try
+        {
+            await _controller!.TransportAsync(id, operation);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            string reason = ex switch
+            {
+                MediaException media => UiText.Describe(media.Error),
+                OutputException output => UiText.Describe(output.Error),
+                _ => UiText.Describe(MediaError.Unknown),
+            };
+            TransportErrorText = UiText.Format("Transport_Failed", UiText.Get($"Transport_{operation}"), reason);
+        }
+        finally
+        {
+            _transportBusy = false;
+            UpdateTransport(_controller!.Snapshot, _controller.ProgramStatus);
+            NotifyTransportCommands();
+        }
+    }
+
+    private void UpdateTransport(PlayoutSnapshot snapshot, ProgramStatus? status)
+    {
+        bool available = _controller is not null && snapshot.State == ProgramState.Live && !snapshot.IsTaking &&
+            status is { IsHolding: false, Asset: not null } && status.Asset == snapshot.ProgramAsset;
+        if (snapshot.ProgramTakeId != _transportTakeId)
+        {
+            TransportErrorText = null;
+        }
+
+        if (snapshot.ProgramTakeId != _transportTakeId || !available)
+        {
+            TransportEnabled = false;
+            _transportTakeId = snapshot.ProgramTakeId;
+        }
+
+        bool changed = _transportAvailable != available;
+        _transportAvailable = available;
+        bool paused = snapshot.State == ProgramState.Live && status?.IsPaused == true;
+        if (paused != IsPaused || changed)
+        {
+            IsPaused = paused;
+            NotifyTransportCommands();
+        }
+    }
+
+    private void NotifyTransportCommands()
+    {
+        OnPropertyChanged(nameof(CanEnableTransport));
+        PlayCommand.NotifyCanExecuteChanged();
+        PauseCommand.NotifyCanExecuteChanged();
+        RewindCommand.NotifyCanExecuteChanged();
+        FastForwardCommand.NotifyCanExecuteChanged();
     }
 }

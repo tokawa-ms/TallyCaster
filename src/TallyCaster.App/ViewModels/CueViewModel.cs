@@ -17,14 +17,14 @@ public sealed class CueViewModel : ObservableObject, IDisposable
 {
     private static readonly long ScrubHoldTicks = Stopwatch.Frequency * 3 / 10;
 
-    private readonly PlayoutController _controller;
+    private readonly PlaylistViewModel _playlist;
     private readonly PreviewPlayer? _preview;
     private readonly FrameSurface? _surface;
     private readonly IUiDispatcher _ui;
-    private readonly Func<bool> _canSend;
 
     private PlayoutSnapshot? _snapshot;
     private MediaAsset? _previewAsset;
+    private PlaylistItem? _shownHead;
     private TimeSpan? _shownRequestedIn;
     private long _lastScrub;
     private bool _disposed;
@@ -42,18 +42,15 @@ public sealed class CueViewModel : ObservableObject, IDisposable
     private string? _messageText;
 
     public CueViewModel(
-        PlayoutController controller, PreviewPlayer? preview, FrameSurface? surface, IUiDispatcher ui, Func<bool> canSend)
+        PlaylistViewModel playlist, PreviewPlayer? preview, FrameSurface? surface, IUiDispatcher ui)
     {
-        _controller = controller;
+        _playlist = playlist;
         _preview = preview;
         _surface = surface;
         _ui = ui;
-        _canSend = canSend;
-        TakeCommand = new AsyncRelayCommand(TakeAsync, () => _snapshot?.CanTake == true && _canSend());
         PlayPauseCommand = new RelayCommand(PlayPause, () => HasCue && _preview is not null);
         SetInPointHereCommand = new AsyncRelayCommand(SetInPointHereAsync, CanEditCue);
         ApplyInPointCommand = new AsyncRelayCommand(ApplyInPointAsync, CanEditCue);
-        ClearCommand = new RelayCommand(() => _controller.ClearCue(), CanEditCue);
         if (_preview is not null)
         {
             _preview.StateChanged += OnPreviewStateChanged;
@@ -62,15 +59,16 @@ public sealed class CueViewModel : ObservableObject, IDisposable
 
     public ImageSource? Image => _surface?.Bitmap;
 
-    public AsyncRelayCommand TakeCommand { get; }
+    internal event Action<MediaError>? PreviewFailed;
+    internal event Action<InPointError, TimeSpan>? InPointRejected;
+
+    public AsyncRelayCommand TakeCommand => _playlist.SendHeadCommand;
 
     public RelayCommand PlayPauseCommand { get; }
 
     public AsyncRelayCommand SetInPointHereCommand { get; }
 
     public AsyncRelayCommand ApplyInPointCommand { get; }
-
-    public RelayCommand ClearCommand { get; }
 
     public bool HasCue => _previewAsset is not null;
 
@@ -168,8 +166,12 @@ public sealed class CueViewModel : ObservableObject, IDisposable
     {
         _snapshot = snapshot;
         CueStatus cue = snapshot.Cue;
-        if (!ReferenceEquals(cue.Asset, _previewAsset))
+        if (!ReferenceEquals(cue.Asset, _previewAsset) || _playlist.Head != _shownHead)
         {
+            _shownHead = _playlist.Head;
+            _shownRequestedIn = null;
+            MessageText = null;
+            InPointErrorText = null;
             _previewAsset = cue.Asset;
             OpenPreview(cue.Asset, cue.RequestedIn);
         }
@@ -184,6 +186,7 @@ public sealed class CueViewModel : ObservableObject, IDisposable
         else if (cue.Asset is null)
         {
             _shownRequestedIn = null;
+            InPointText = string.Empty;
         }
 
         State = cue.State;
@@ -199,14 +202,12 @@ public sealed class CueViewModel : ObservableObject, IDisposable
         NotifyCommands();
     }
 
-    /// <summary>Re-evaluates Take after the engine check finishes.</summary>
-    public void NotifyCommands()
+    /// <summary>Re-evaluates the private preview controls.</summary>
+    private void NotifyCommands()
     {
-        TakeCommand.NotifyCanExecuteChanged();
         PlayPauseCommand.NotifyCanExecuteChanged();
         SetInPointHereCommand.NotifyCanExecuteChanged();
         ApplyInPointCommand.NotifyCanExecuteChanged();
-        ClearCommand.NotifyCanExecuteChanged();
     }
 
     /// <summary>Called by the UI timer: draws the latest preview frame and follows the preview position.</summary>
@@ -231,8 +232,7 @@ public sealed class CueViewModel : ObservableObject, IDisposable
         }
     }
 
-    /// <summary>Moves the preview to <paramref name="position"/>, e.g. after the same clip is cued again.</summary>
-    public void SeekPreview(TimeSpan position)
+    private void SeekPreview(TimeSpan position)
     {
         if (_previewAsset is not null)
         {
@@ -299,37 +299,27 @@ public sealed class CueViewModel : ObservableObject, IDisposable
         }
     }
 
-    private void OnPreviewStateChanged(object? sender, EventArgs e) => _ui.Post(() =>
+    private void OnPreviewStateChanged(object? sender, EventArgs e)
     {
-        if (_preview is null || _disposed)
+        PreviewState state = _preview!.State;
+        _ui.Post(() =>
         {
-            return;
-        }
+            if (_disposed)
+            {
+                return;
+            }
 
-        PreviewState state = _preview.State;
-        if (!ReferenceEquals(state.Asset, _previewAsset))
-        {
-            return;
-        }
+            if (state.Error != MediaError.None)
+            {
+                PreviewFailed?.Invoke(state.Error);
+            }
 
-        IsPlaying = state.IsPlaying;
-        PreviewErrorText = state.Error == MediaError.None ? null : UiText.Format("Cue_PreviewError", UiText.Describe(state.Error));
-    });
-
-    private async Task TakeAsync()
-    {
-        MessageText = null;
-        TakeResult result = await _controller.TakeAsync();
-        PlayoutSnapshot after = _controller.Snapshot;
-        MessageText = result switch
-        {
-            TakeResult.NoTarget => UiText.Get("Status_NoTarget"),
-            TakeResult.Busy => UiText.Get("Cue_Busy"),
-            TakeResult.MediaFailed => UiText.Format("Cue_TakeMediaFailed", UiText.Describe(after.Cue.Error)),
-            TakeResult.OutputFailed => UiText.Format("Cue_TakeOutputFailed", UiText.Describe(after.Fault)),
-            TakeResult.Cancelled => UiText.Get("Cue_TakeCancelled"),
-            _ => null,
-        };
+            if (ReferenceEquals(state.Asset, _previewAsset) && ReferenceEquals(state, _preview.State))
+            {
+                IsPlaying = state.IsPlaying;
+                PreviewErrorText = state.Error == MediaError.None ? null : UiText.Format("Cue_PreviewError", UiText.Describe(state.Error));
+            }
+        });
     }
 
     private async Task SetInPointHereAsync()
@@ -352,7 +342,7 @@ public sealed class CueViewModel : ObservableObject, IDisposable
         InPointError error = InPoint.TryParse(_inPointText, out TimeSpan value);
         if (error != InPointError.None)
         {
-            InPointErrorText = UiText.Describe(error, asset.Duration);
+            RejectInPoint(error, asset.Duration);
             return;
         }
 
@@ -367,23 +357,29 @@ public sealed class CueViewModel : ObservableObject, IDisposable
         InPointError validation = InPoint.Validate(value, asset.Duration);
         if (validation != InPointError.None)
         {
-            InPointErrorText = UiText.Describe(validation, asset.Duration);
+            RejectInPoint(validation, asset.Duration);
             return false;
         }
 
         InPointErrorText = null;
         MessageText = null;
-        CueRequestResult result = await _controller.SetInPointAsync(value);
+        CueRequestResult result = await _playlist.SetInPointAsync(value);
         switch (result)
         {
             case CueRequestResult.Busy:
                 MessageText = UiText.Get("Cue_Busy");
                 return false;
             case CueRequestResult.InvalidInPoint:
-                InPointErrorText = UiText.Describe(InPointError.AtOrBeyondEnd, asset.Duration);
+                RejectInPoint(InPointError.AtOrBeyondEnd, asset.Duration);
                 return false;
             default:
-                return true;
+                return result == CueRequestResult.Ready;
         }
+    }
+
+    private void RejectInPoint(InPointError error, TimeSpan duration)
+    {
+        InPointErrorText = UiText.Describe(error, duration);
+        InPointRejected?.Invoke(error, duration);
     }
 }

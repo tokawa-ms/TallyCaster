@@ -75,6 +75,31 @@
             <Setter Property="Padding" Value="4,3" />
         </Style>
 
+        <Style x:Key="Switch" TargetType="CheckBox">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel x:Name="Body" Orientation="Horizontal" Background="Transparent">
+                            <Border x:Name="Track" Width="32" Height="18" CornerRadius="9" Margin="0,0,7,0"
+                                    Background="{DynamicResource {x:Static SystemColors.ControlDarkDarkBrushKey}}">
+                                <Ellipse x:Name="Thumb" Fill="White" Width="12" Height="12" HorizontalAlignment="Left" Margin="3,0" />
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True" />
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right" />
+                                <Setter TargetName="Track" Property="Background" Value="{StaticResource AccentBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Body" Property="Opacity" Value="0.55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="MonitorFrame" TargetType="Border">
             <Setter Property="BorderThickness" Value="4" />
             <Setter Property="CornerRadius" Value="4" />

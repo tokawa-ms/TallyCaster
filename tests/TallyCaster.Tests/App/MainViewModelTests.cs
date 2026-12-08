@@ -17,7 +17,7 @@ public sealed class MainViewModelTests
         await using var app = new AppHarness(_ => Task.FromResult(new EngineStatus(EngineHealth.EncoderUnavailable)));
         await app.Main.InitializeAsync();
         app.Apply();
-        await app.Main.CueAsync(_a, TimeSpan.Zero);
+        await app.Main.Playlist.EnqueueAsync(_a, TimeSpan.Zero);
 
         Assert.True(app.Controller.Snapshot.CanTake);
         Assert.False(app.Main.IsEngineReady);
@@ -37,29 +37,20 @@ public sealed class MainViewModelTests
     }
 
     [Fact]
-    public async Task CueIntoAnEmptySlot_DoesNotAsk()
+    public async Task AddingFromPool_CuesFirstClipAndAppendsWithoutReplacingIt()
     {
         await using var app = new AppHarness();
 
-        await app.Main.CueAsync(_a, TimeSpan.Zero);
+        var pool = app.Main.Pool;
+        await pool.AddAsync([_a.Path, _b.Path]);
+        pool.EnqueueCommand.Execute(null);
+        pool.Enqueue(pool.Items[1]);
 
         Assert.Empty(app.Prompt.Questions);
-        Assert.Equal(_a, app.Controller.Snapshot.Cue.Asset);
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task ReplacingTheCue_AsksFirst(bool answer)
-    {
-        await using var app = new AppHarness();
-        await app.Main.CueAsync(_a, TimeSpan.Zero);
-        app.Prompt.Answers.Enqueue(answer);
-
-        await app.Main.CueAsync(_b, TimeSpan.Zero);
-
-        Assert.Equal([UiText.Format("Confirm_ReplaceCue", "A.mp4", "B.mp4")], app.Prompt.Questions);
-        Assert.Equal(answer ? _b : _a, app.Controller.Snapshot.Cue.Asset);
+        Assert.Equal(["A.mp4", "B.mp4"], app.Main.Playlist.Items.Select(item => item.Name));
+        Assert.Equal("A.mp4", app.Main.Cue.ClipName);
+        Assert.Single(app.Engine.Prepared);
+        Assert.Empty(app.Engine.Sessions);
     }
 
     [Fact]
@@ -112,6 +103,7 @@ public sealed class MainViewModelTests
     {
         await using var app = new AppHarness();
         await app.GoLiveAsync(_a);
+        await app.Main.Playlist.EnqueueAsync(_b, TimeSpan.Zero);
         var session = app.Engine.Sessions[0];
         session.LastSentPosition = new ProgramPosition(_a, TimeSpan.FromSeconds(161));
 
@@ -125,5 +117,6 @@ public sealed class MainViewModelTests
 
         Assert.Equal(_a, app.Controller.Snapshot.Cue.Asset);
         Assert.Equal(TimeSpan.FromSeconds(161), app.Controller.Snapshot.Cue.RequestedIn);
+        Assert.Equal([_a.Name, _b.Name], app.Main.Playlist.Items.Select(i => i.Name));
     }
 }

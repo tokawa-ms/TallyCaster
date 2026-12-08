@@ -17,11 +17,13 @@
     <EmbeddedResource Include="Assets\selftest.mp4" LogicalName="TallyCaster.Media.Assets.selftest.mp4" />
   </ItemGroup>
 
-  <!-- Native bridge and the codec-free FFmpeg runtime (eng\media\build.ps1, eng\build-native.ps1), with the
-       third-party notices and license texts. They flow to every project that references TallyCaster.Media. -->
+  <!-- Native bridge and the codec-free FFmpeg runtime (eng\media\build.ps1, eng\build-native.ps1), with
+       TallyCaster's own license, the third-party notices and license texts. They flow to every project that
+       references TallyCaster.Media. -->
   <ItemGroup>
     <None Include="$(NativeBridgeDir)*.dll" Condition="Exists('$(NativeBridgeDir)')" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
     <None Include="$(MediaRuntimeDir)bin\*.dll" Condition="Exists('$(MediaRuntimeDir)bin')" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(RepoRoot)LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" Visible="false" />
     <None Include="$(RepoRoot)THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" Visible="false" />
     <None Include="$(RepoRoot)licenses\**\*" Link="licenses\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>

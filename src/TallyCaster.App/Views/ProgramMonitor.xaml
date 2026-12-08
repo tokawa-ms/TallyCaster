@@ -12,7 +12,7 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" SharedSizeGroup="PanelHeader" />
-                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" SharedSizeGroup="PanelInfo" />
             </Grid.RowDefinitions>
 
@@ -68,6 +68,10 @@
                             Visibility="{Binding IsHolding, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock Text="{x:Static res:Strings.Program_Holding}" Foreground="White" FontSize="13" />
                     </Border>
+                    <Border Style="{StaticResource MonitorCaption}" VerticalAlignment="Bottom"
+                            Visibility="{Binding IsPaused, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{x:Static res:Strings.Transport_Paused}" Foreground="White" FontSize="13" />
+                    </Border>
                 </Grid>
             </Border>
 
@@ -90,6 +94,16 @@
                         Visibility="{Binding IsAboveTarget, Converter={StaticResource BoolToVisibility}}">
                     <TextBlock Text="{x:Static res:Strings.Program_AboveTarget}" TextWrapping="Wrap" />
                 </Border>
+                <CheckBox Margin="0,8,0,0" Content="{x:Static res:Strings.Transport_Enable}" Style="{StaticResource Switch}"
+                          IsEnabled="{Binding CanEnableTransport}" IsChecked="{Binding TransportEnabled, Mode=TwoWay}" />
+                <WrapPanel Margin="0,4,0,0">
+                    <Button Content="{x:Static res:Strings.Transport_Play}" Command="{Binding PlayCommand}" Margin="0,0,4,2" />
+                    <Button Content="{x:Static res:Strings.Transport_Pause}" Command="{Binding PauseCommand}" Margin="0,0,4,2" />
+                    <Button Content="{x:Static res:Strings.Transport_Rewind}" Command="{Binding RewindCommand}" Margin="0,0,4,2" />
+                    <Button Content="{x:Static res:Strings.Transport_FastForward}" Command="{Binding FastForwardCommand}" Margin="0,0,0,2" />
+                </WrapPanel>
+                <TextBlock Text="{Binding TransportErrorText}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"
+                           Visibility="{Binding TransportErrorText, Converter={StaticResource NotEmptyToVisibility}}" />
             </StackPanel>
         </Grid>
     </Border>

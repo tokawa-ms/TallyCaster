@@ -8,12 +8,10 @@
              xmlns:vm="clr-namespace:TallyCaster.App.ViewModels"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:MainViewModel}">
-    <!-- REQ-006: the two monitors keep their place side by side; only the pool list scrolls. Shared size groups
-         keep the header and info rows of both panels the same height, so the two pictures are the same size. -->
     <Grid Grid.IsSharedSizeScope="True">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" MinHeight="150" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="*" MinHeight="210" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
@@ -23,14 +21,50 @@
         <views:CuePanel DataContext="{Binding Cue}" Margin="0,0,6,0" />
         <views:ProgramMonitor Grid.Column="1" DataContext="{Binding Program}" Margin="6,0,0,0" />
 
-        <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Card}" Margin="0,12,0,0" DataContext="{Binding Pool}">
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,12,6,0" DataContext="{Binding Playlist}">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top">
+                    <TextBlock Text="{x:Static res:Strings.Playlist_Title}" Style="{StaticResource CardTitle}" />
+                    <CheckBox Content="{x:Static res:Strings.Playlist_Auto}" IsChecked="{Binding AutoAdvance}" Style="{StaticResource Switch}"
+                              HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </DockPanel>
+                <WrapPanel DockPanel.Dock="Top" Margin="0,6,0,6">
+                    <Button Content="{x:Static res:Strings.Playlist_Up}" Command="{Binding UpCommand}" />
+                    <Button Content="{x:Static res:Strings.Playlist_Down}" Command="{Binding DownCommand}" />
+                    <Button Content="{x:Static res:Strings.Action_Remove}" Command="{Binding RemoveCommand}" />
+                    <Button Content="{x:Static res:Strings.Playlist_Send}" Command="{Binding SendHeadCommand}" Style="{StaticResource AccentButton}" />
+                </WrapPanel>
+                <TextBlock DockPanel.Dock="Bottom" Text="{Binding Message}" Style="{StaticResource ErrorText}" />
+                <Grid>
+                    <ListView ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" SelectionMode="Single"
+                              AutomationProperties.Name="{x:Static res:Strings.Playlist_Title}">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="ToolTip" Value="{Binding Entry.Path}" />
+                                <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnName}" Width="240" DisplayMemberBinding="{Binding Name}" />
+                                <GridViewColumn Header="{x:Static res:Strings.Playlist_Start}" Width="95" DisplayMemberBinding="{Binding StartText}" />
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                    <TextBlock Text="{x:Static res:Strings.Playlist_Empty}" Style="{StaticResource Muted}" Margin="12,24,12,0"
+                               TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
+                               Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+            </DockPanel>
+        </Border>
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Margin="6,12,0,0" DataContext="{Binding Pool}">
             <DockPanel>
                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                     <TextBlock Text="{x:Static res:Strings.Pool_Header}" Style="{StaticResource CardTitle}" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                         <Button Content="{x:Static res:Strings.Action_AddFiles}" Command="{Binding AddFilesCommand}" />
                         <Button Content="{x:Static res:Strings.Action_Remove}" Command="{Binding RemoveCommand}" />
-                        <Button Content="{x:Static res:Strings.Action_Cue}" Command="{Binding CueCommand}"
+                        <Button Content="{x:Static res:Strings.Action_Enqueue}" Command="{Binding EnqueueCommand}"
                                 Style="{StaticResource AccentButton}" Margin="0" />
                     </StackPanel>
                 </DockPanel>
@@ -46,21 +80,15 @@
                         </ListView.ItemContainerStyle>
                         <ListView.View>
                             <GridView>
-                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnName}" Width="280" DisplayMemberBinding="{Binding Name}" />
-                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnDuration}" Width="80" DisplayMemberBinding="{Binding DurationText}" />
+                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnName}" Width="145" DisplayMemberBinding="{Binding Name}" />
+                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnDuration}" Width="58" DisplayMemberBinding="{Binding DurationText}" />
+                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnStatus}" Width="200" DisplayMemberBinding="{Binding StatusText}" />
                                 <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnVideo}" Width="300" DisplayMemberBinding="{Binding VideoText}" />
                                 <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnAudio}" Width="170" DisplayMemberBinding="{Binding AudioText}" />
-                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnStatus}" Width="360">
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" />
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
                             </GridView>
                         </ListView.View>
                     </ListView>
-                    <TextBlock Text="{x:Static res:Strings.Pool_DropHint}" Style="{StaticResource Muted}"
+                    <TextBlock Text="{x:Static res:Strings.Pool_DropHint}" Style="{StaticResource Muted}" Margin="12,24,12,0" TextAlignment="Center"
                                HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
                                Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
                 </Grid>

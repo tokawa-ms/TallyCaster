@@ -112,29 +112,20 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Clear cue.
-        /// </summary>
-        public static string Action_ClearCue {
-            get {
-                return ResourceManager.GetString("Action_ClearCue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cue.
-        /// </summary>
-        public static string Action_Cue {
-            get {
-                return ResourceManager.GetString("Action_Cue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cue this position.
+        ///   Looks up a localized string similar to Queue this position first.
         /// </summary>
         public static string Action_CueRecovery {
             get {
                 return ResourceManager.GetString("Action_CueRecovery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add to queue.
+        /// </summary>
+        public static string Action_Enqueue {
+            get {
+                return ResourceManager.GetString("Action_Enqueue", resourceCulture);
             }
         }
         
@@ -229,15 +220,6 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Replace {0} in the cue with {1}?.
-        /// </summary>
-        public static string Confirm_ReplaceCue {
-            get {
-                return ResourceManager.GetString("Confirm_ReplaceCue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Stop streaming? Participants will no longer receive the picture and sound..
         /// </summary>
         public static string Confirm_Stop {
@@ -256,7 +238,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select a clip in the media pool and press Cue..
+        ///   Looks up a localized string similar to The first clip in the playout queue appears here..
         /// </summary>
         public static string Cue_Empty {
             get {
@@ -598,6 +580,96 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The cued clip is unavailable. {0}.
+        /// </summary>
+        public static string Log_CueFailed {
+            get {
+                return ResourceManager.GetString("Log_CueFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        public static string Log_Error {
+            get {
+                return ResourceManager.GetString("Log_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Session warnings and errors.
+        /// </summary>
+        public static string Log_Header {
+            get {
+                return ResourceManager.GetString("Log_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recent entries are kept only until you close the app. Select text and press Ctrl+C to copy. Ctrl+A selects the entire log..
+        /// </summary>
+        public static string Log_Help {
+            get {
+                return ResourceManager.GetString("Log_Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not prepare the first item in the playout queue. {0}.
+        /// </summary>
+        public static string Log_PlaylistPrepareFailed {
+            get {
+                return ResourceManager.GetString("Log_PlaylistPrepareFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Program playback switched to black and silence. {0}.
+        /// </summary>
+        public static string Log_ReadFailed {
+            get {
+                return ResourceManager.GetString("Log_ReadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not register a media file. {0}.
+        /// </summary>
+        public static string Log_RegistrationFailed {
+            get {
+                return ResourceManager.GetString("Log_RegistrationFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Streaming settings were not applied. {0}.
+        /// </summary>
+        public static string Log_SettingsInvalid {
+            get {
+                return ResourceManager.GetString("Log_SettingsInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An unexpected application error occurred..
+        /// </summary>
+        public static string Log_Unexpected {
+            get {
+                return ResourceManager.GetString("Log_Unexpected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warning.
+        /// </summary>
+        public static string Log_Warning {
+            get {
+                return ResourceManager.GetString("Log_Warning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The file could not be opened. Check that you can read it..
         /// </summary>
         public static string MediaError_AccessDenied {
@@ -891,6 +963,105 @@ namespace TallyCaster.App.Resources {
         public static string OutputError_WriteFailed {
             get {
                 return ResourceManager.GetString("OutputError_WriteFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Take next when the clip ends.
+        /// </summary>
+        public static string Playlist_Auto {
+            get {
+                return ResourceManager.GetString("Playlist_Auto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move down.
+        /// </summary>
+        public static string Playlist_Down {
+            get {
+                return ResourceManager.GetString("Playlist_Down", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a clip in the media pool and choose Add to queue..
+        /// </summary>
+        public static string Playlist_Empty {
+            get {
+                return ResourceManager.GetString("Playlist_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The saved playout queue could not be loaded..
+        /// </summary>
+        public static string Playlist_LoadError {
+            get {
+                return ResourceManager.GetString("Playlist_LoadError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not take {0}. {1}.
+        /// </summary>
+        public static string Playlist_MediaError {
+            get {
+                return ResourceManager.GetString("Playlist_MediaError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not take {0}. It remains first in the queue..
+        /// </summary>
+        public static string Playlist_NotSent {
+            get {
+                return ResourceManager.GetString("Playlist_NotSent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The playout queue could not be saved. These changes will not survive a restart..
+        /// </summary>
+        public static string Playlist_SaveError {
+            get {
+                return ResourceManager.GetString("Playlist_SaveError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Take first.
+        /// </summary>
+        public static string Playlist_Send {
+            get {
+                return ResourceManager.GetString("Playlist_Send", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start.
+        /// </summary>
+        public static string Playlist_Start {
+            get {
+                return ResourceManager.GetString("Playlist_Start", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Playout queue.
+        /// </summary>
+        public static string Playlist_Title {
+            get {
+                return ResourceManager.GetString("Playlist_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move up.
+        /// </summary>
+        public static string Playlist_Up {
+            get {
+                return ResourceManager.GetString("Playlist_Up", resourceCulture);
             }
         }
         
@@ -1399,11 +1570,83 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Logs.
+        /// </summary>
+        public static string Tab_Logs {
+            get {
+                return ResourceManager.GetString("Tab_Logs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Streaming settings.
         /// </summary>
         public static string Tab_Settings {
             get {
                 return ResourceManager.GetString("Tab_Settings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable live controls for this take.
+        /// </summary>
+        public static string Transport_Enable {
+            get {
+                return ResourceManager.GetString("Transport_Enable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} failed: {1}.
+        /// </summary>
+        public static string Transport_Failed {
+            get {
+                return ResourceManager.GetString("Transport_Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fast-forward 10 s.
+        /// </summary>
+        public static string Transport_FastForward {
+            get {
+                return ResourceManager.GetString("Transport_FastForward", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pause.
+        /// </summary>
+        public static string Transport_Pause {
+            get {
+                return ResourceManager.GetString("Transport_Pause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paused · sending still picture and silence.
+        /// </summary>
+        public static string Transport_Paused {
+            get {
+                return ResourceManager.GetString("Transport_Paused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play.
+        /// </summary>
+        public static string Transport_Play {
+            get {
+                return ResourceManager.GetString("Transport_Play", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rewind 10 s.
+        /// </summary>
+        public static string Transport_Rewind {
+            get {
+                return ResourceManager.GetString("Transport_Rewind", resourceCulture);
             }
         }
     }

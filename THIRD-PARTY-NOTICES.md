@@ -1,6 +1,6 @@
 # Third-party notices
 
-TallyCaster ships with the components listed below. Each is distributed under its own license, which is not changed by the license of TallyCaster's own code.
+TallyCaster's own code is licensed under the MIT License (see `LICENSE`). TallyCaster ships with the components listed below. Each is distributed under its own license, which is not changed by the MIT License.
 
 ## FFmpeg
 

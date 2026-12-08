@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Threading;
 using TallyCaster.App.ViewModels;
 
@@ -23,6 +24,15 @@ public partial class MainWindow : Window
         _viewModel = viewModel;
         DataContext = viewModel;
         _timer.Start();
+    }
+
+    private void OnLogTextChanged(object sender, TextChangedEventArgs e)
+    {
+        var box = (TextBox)sender;
+        if (box.SelectionLength == 0 && box.VerticalOffset >= box.ExtentHeight - box.ViewportHeight - 1)
+        {
+            box.ScrollToEnd();
+        }
     }
 
     protected override async void OnClosing(CancelEventArgs e)

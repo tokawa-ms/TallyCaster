@@ -111,7 +111,11 @@ internal sealed class FakeSession(OutputQuality quality) : IPlayoutSession
 
     public OutputQuality Quality { get; } = quality;
 
-    public ProgramStatus Status => new(null, TimeSpan.Zero, false, null, Quality, null, false);
+    public ProgramStatus Status { get; private set; } = new(null, TimeSpan.Zero, false, null, quality, null, false);
+
+    public Exception? TransportFailure { get; set; }
+
+    public List<ProgramTransport> TransportCalls { get; } = [];
 
     public ProgramPosition? LastSentPosition { get; set; }
 
@@ -163,7 +167,29 @@ internal sealed class FakeSession(OutputQuality quality) : IPlayoutSession
             throw TakeFailure;
         }
 
-        return ++_generation;
+        Status = new ProgramStatus(media.Asset, media.EffectiveIn, false, null, Quality, null, false) { Generation = ++_generation };
+        return _generation;
+    }
+
+    public Task<bool> TransportAsync(long generation, ProgramTransport operation)
+    {
+        if (generation != _generation)
+        {
+            return Task.FromResult(false);
+        }
+
+        TransportCalls.Add(operation);
+        if (TransportFailure is { } error)
+        {
+            return Task.FromException<bool>(error);
+        }
+
+        if (operation is ProgramTransport.Play or ProgramTransport.Pause)
+        {
+            Status = Status with { IsPaused = operation == ProgramTransport.Pause };
+        }
+
+        return Task.FromResult(true);
     }
 
     public Task StopAsync()

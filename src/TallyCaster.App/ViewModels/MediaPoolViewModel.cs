@@ -87,21 +87,23 @@ public sealed class MediaPoolViewModel : ObservableObject
 {
     private readonly Func<string, Task<RegistrationResult>> _register;
     private readonly IUserPrompt _prompt;
-    private readonly Func<MediaAsset, Task> _cue;
+    private readonly Func<MediaAsset, Task> _enqueue;
     private MediaItemViewModel? _selected;
 
-    public MediaPoolViewModel(Func<string, Task<RegistrationResult>> register, IUserPrompt prompt, Func<MediaAsset, Task> cue)
+    public MediaPoolViewModel(Func<string, Task<RegistrationResult>> register, IUserPrompt prompt, Func<MediaAsset, Task> enqueue)
     {
         _register = register;
         _prompt = prompt;
-        _cue = cue;
+        _enqueue = enqueue;
         Items.CollectionChanged += (_, _) => OnPropertyChanged(nameof(IsEmpty));
         AddFilesCommand = new AsyncRelayCommand(() => AddAsync(_prompt.PickMediaFiles()));
         RemoveCommand = new RelayCommand(Remove, () => _selected is not null);
-        CueCommand = new AsyncRelayCommand(CueSelectedAsync, () => _selected?.Asset is not null);
+        EnqueueCommand = new RelayCommand(() => Enqueue(_selected), () => _selected?.Asset is not null);
     }
 
     public ObservableCollection<MediaItemViewModel> Items { get; } = [];
+
+    internal event Action<MediaError>? RegistrationFailed;
 
     public bool IsEmpty => Items.Count == 0;
 
@@ -109,7 +111,7 @@ public sealed class MediaPoolViewModel : ObservableObject
 
     public RelayCommand RemoveCommand { get; }
 
-    public AsyncRelayCommand CueCommand { get; }
+    public RelayCommand EnqueueCommand { get; }
 
     public MediaItemViewModel? SelectedItem
     {
@@ -119,7 +121,7 @@ public sealed class MediaPoolViewModel : ObservableObject
             if (Set(ref _selected, value))
             {
                 RemoveCommand.NotifyCanExecuteChanged();
-                CueCommand.NotifyCanExecuteChanged();
+                EnqueueCommand.NotifyCanExecuteChanged();
             }
         }
     }
@@ -137,6 +139,7 @@ public sealed class MediaPoolViewModel : ObservableObject
             }
             catch (Exception ex) when (ex is ArgumentException or NotSupportedException or System.IO.PathTooLongException)
             {
+                RegistrationFailed?.Invoke(MediaError.Unknown);
                 continue;
             }
 
@@ -147,7 +150,7 @@ public sealed class MediaPoolViewModel : ObservableObject
 
             MediaItemViewModel item = new(full);
             Items.Add(item);
-            pending.Add((item, _register(full)));
+            pending.Add((item, RegisterAsync(full)));
         }
 
         if (pending.Count > 0 && SelectedItem is null)
@@ -157,29 +160,36 @@ public sealed class MediaPoolViewModel : ObservableObject
 
         foreach ((MediaItemViewModel item, Task<RegistrationResult> task) in pending)
         {
-            RegistrationResult result;
-            try
+            RegistrationResult result = await task;
+            item.Complete(result);
+            if (!item.IsAvailable)
             {
-                result = await task;
-            }
-            catch (Exception ex) when (ex is not OutOfMemoryException)
-            {
-                result = new RegistrationResult(item.Path, null, MediaError.Unknown);
+                RegistrationFailed?.Invoke(result.Error);
             }
 
-            item.Complete(result);
             if (ReferenceEquals(item, _selected))
             {
-                CueCommand.NotifyCanExecuteChanged();
+                EnqueueCommand.NotifyCanExecuteChanged();
             }
         }
     }
 
-    /// <summary>Cues <paramref name="item"/> (double-click or the Cue button).</summary>
-    public Task CueAsync(MediaItemViewModel? item) =>
-        item?.Asset is { } asset ? _cue(asset) : Task.CompletedTask;
+    private async Task<RegistrationResult> RegisterAsync(string path)
+    {
+        try
+        {
+            return await _register(path);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            return new RegistrationResult(path, null, MediaError.Unknown);
+        }
+    }
 
-    private Task CueSelectedAsync() => CueAsync(_selected);
+    public void Enqueue(MediaItemViewModel? item)
+    {
+        if (item?.Asset is { } asset) _ = _enqueue(asset);
+    }
 
     private void Remove()
     {

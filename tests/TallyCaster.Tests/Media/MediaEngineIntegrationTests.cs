@@ -113,7 +113,8 @@ public sealed class MediaEngineIntegrationTests : IDisposable
         using PreviewPlayer preview = engine.CreatePreview();
 
         preview.Open(asset, TimeSpan.FromSeconds(0.4));
-        await WaitUntil(() => preview.Frames.Sequence > 0 && preview.Position >= TimeSpan.FromSeconds(0.39));
+        await WaitUntil(() => preview.State.Asset == asset && preview.Frames.Sequence > 0 &&
+            preview.Position >= TimeSpan.FromSeconds(0.39));
         Assert.InRange(preview.Position.TotalSeconds, 0.39, 0.44);
         Assert.Equal(asset, preview.State.Asset);
         Assert.False(preview.State.IsPlaying);

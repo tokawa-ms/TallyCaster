@@ -2,7 +2,7 @@
 goal: 'TallyCaster：Teams RTMP-In 向け Windows 素材送出アプリの設計と実装計画'
 version: '1.0'
 date_created: '2026-11-27'
-last_updated: '2026-11-27'
+last_updated: '2026-12-08'
 owner: 'TallyCaster 開発チーム'
 status: 'Planned'
 tags: [design, windows, csharp, teams, rtmp, media]
@@ -11,6 +11,8 @@ tags: [design, windows, csharp, teams, rtmp, media]
 # Introduction
 
 ![Status: Planned](https://img.shields.io/badge/status-Planned-blue)
+
+**2026-12-08 追記。** 実際の Teams 会議で、TallyCaster から RTMP-In への取り込みと会議内での受信を確認した。本書の Teams に関する試験計画（TASK-003、TEST-008）と 6章の測定結果は、設計時点のものである。
 
 ## TallyCaster：Teams RTMP-In 向け Windows 素材送出アプリ
 
@@ -93,7 +95,7 @@ Windows 11 x64、.NET 10 LTS、WPF / MVVM を採用する。画面、状態遷�
 | 時計・切替 | 1セッションにつき映像・音声エンコーダー、FLV muxer、publish 接続を各1個保持する。メディアスレッド1本で `Take(expectedRevision)` を直列処理し、次の映像境界で映像と音声の供給元をまとめて交換。新しい素材の先頭でキーフレームを要求するが、新しい FLV ヘッダーは書かない。 |
 | 時刻・同期 | 単調時計で実時間にペーシング。番組の第 `n` フレームの PTS は `n/30` 秒、音声は1区間1,600サンプル/チャンネル。AAC は連続 FIFO から通常1,024サンプル単位で符号化し、切替で残量を捨てない。音声 PTS は累積サンプル数/48,000。各パケットを出力ストリームの time base に変換して多重化する。素材の PTS を番組時計へそのまま流さない。 |
 | モニター | 番組クロックが選択したエンコード直前のフレームから、最新の1枚だけを UI に渡す。遅い描画は間引き、メディアスレッドは UI を待たない。素材内時刻は選択フレーム由来。「ローカル送出映像」と明記し、書き込み停止時は古い画像の上に「切断」を表示する。 |
-| 宛先 | `IngestTarget(ServerUrl, StreamKey)`。ホストのある絶対 `rtmps` / `rtmp` URI のみ。ユーザー情報・フラグメント・改行・空キーは拒否。サーバー URL のパス・ポート・クエリを維持し、キーは不透明な publish 名として扱う。`rtmp_app`、`rtmp_tcurl`、`rtmp_playpath` を明示し、文字列全体を再エスケープしたりキーをクエリ末尾に足したりしない。実際の発行形式は Teams 試験で確定する。 |
+| 宛先 | `IngestTarget(ServerUrl, StreamKey)`。ホストのある絶対 `rtmps` / `rtmp` URI のみ。ユーザー情報・フラグメント・改行・空キーは拒否。サーバー URL のパス・ポート・クエリを維持し、キーは不透明な publish 名として扱う。`rtmp_app`、`rtmp_tcurl`、`rtmp_playpath` を明示し、文字列全体を再エスケープしたりキーをクエリ末尾に足したりしない。Teams が発行した URL とキーをこの方法で組み立て、実際の会議への取り込みを確認した。 |
 
 **Media Foundation による読み取り。** 素材ごとに `MFCreateSourceReaderFromURL` で Source Reader を作り、登録時の検査、待機の準備、試聴、番組で別のインスタンスを使う。映像は NV12、音声は PCM を要求し、`SetCurrentMediaType` の成功だけで判断せず、`GetCurrentMediaType` で実際の形式を確認する。最初のサンプルの前に `MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED` が届くため、そのたびに形式を取り直す。1080p の H.264 は 1920×1088 で出力され、表示領域は `MF_MT_MINIMUM_DISPLAY_APERTURE` が示す 1920×1080 である。UV 面の位置は `IMF2DBuffer` の pitch と符号化上の高さから求め、表示領域で切り出す。Source Reader は音声のリサンプリングとチャンネル変換を行わないため、48 kHz・ステレオへの変換は `swresample` で行う。
 
@@ -114,7 +116,7 @@ Windows 11 x64、.NET 10 LTS、WPF / MVVM を採用する。画面、状態遷�
 
 - **SEC-001**: 初版は URL とキーをセッションのメモリにのみ保持する。設定ファイル・履歴・テレメトリ・例外・プロセス引数には出さない。ネイティブログも生文字列を転送せず、段階・エラーコード・ホスト名のみを許可する。TLS の証明書チェーンと接続先ホスト名を検証する。
 - **CON-004**: Teams に必要なのは **H.264 のビットストリーム**であり、**x264 はそのエンコーダー実装の一つ**。**配布物にはコーデックの実装を含めない。** 素材の復号は Media Foundation の Source Reader（MPEG-4 File Source、H.264 Video Decoder、AAC Decoder）で行い、符号化は Media Foundation の H.264 Video Encoder と AAC Encoder を FFmpeg の `h264_mf`／`aac_mf` から呼ぶ。いずれも Windows に含まれるコンポーネントであり、アプリはコーデックの DLL を同梱しない。起動時に短い素材の復号と符号化を実際に行い、Media Foundation が使えない端末（N エディションでメディア機能が未導入の場合など）や失敗時は理由を表示し、送出を禁止する。
-- **CON-005**: FFmpeg は **LGPL-2.1-or-later で、コーデックを含まない構成**を採用する。`--disable-everything` から始め、有効にするのは `h264_mf`／`aac_mf` エンコーダー（OS のエンコーダーを呼ぶラッパー）、`h264_metadata` などヘッダーを書き換えるビットストリームフィルター、`flv` muxer、`rtmp`／`rtmps`／`tls` プロトコル（Schannel）、`swscale`、`swresample` に限る。デコーダー、demuxer、parser、FFmpeg 内蔵のエンコーダーは含めない。共有ビルド、GPL・nonfree・version3 無効、`libx264` と `libfdk_aac` 不使用。自社 C# コードのライセンスを FFmpeg と混同しない。非公開配布を想定でき、公開する場合の自作部分の候補は MIT。いずれも第三者 DLL の条件は残る。
+- **CON-005**: FFmpeg は **LGPL-2.1-or-later で、コーデックを含まない構成**を採用する。`--disable-everything` から始め、有効にするのは `h264_mf`／`aac_mf` エンコーダー（OS のエンコーダーを呼ぶラッパー）、`h264_metadata` などヘッダーを書き換えるビットストリームフィルター、`flv` muxer、`rtmp`／`rtmps`／`tls` プロトコル（Schannel）、`swscale`、`swresample` に限る。デコーダー、demuxer、parser、FFmpeg 内蔵のエンコーダーは含めない。共有ビルド、GPL・nonfree・version3 無効、`libx264` と `libfdk_aac` 不使用。自社 C# コードのライセンスを FFmpeg と混同しない。自作部分は MIT License で公開する（リポジトリ直下の `LICENSE`）。第三者 DLL の条件はそのまま残る。
 - **CON-006**: 配布物ごとに DLL の出所・ハッシュ・ビルド設定・依存ライブラリ・ライセンスを記録し、ライセンス本文、著作権表示、対応する正確なソース・パッチ・再ビルド手順を提供する。DLL を互換版に差し替えられるようにする。ライセンス表示・入手先をアプリと配布ページに設け、EULA が LGPL の認める変更・デバッグを禁じないよう確認する。H.264/AAC の特許は OSS ライセンスとは別に、地域・配布形態を前提に法務確認する。
 
 ### 名称と識別子

@@ -1,0 +1,57 @@
+![TallyCaster](docs/assets/banner.svg)
+
+![Version 0.2.0, Windows 11 x64, .NET 10, RTMP / RTMPS](docs/assets/badges.svg)
+
+[日本語](README.md) · English
+
+TallyCaster plays local MP4 files into a Microsoft Teams meeting through RTMP-In. An operator can line up an opening announcement, a talk and a break video, each with its own start position. Switching clips keeps the same meeting connection and encoders running. Ingest through RTMP-In and playback inside the meeting have been confirmed in a real Teams meeting.
+
+## Run a show
+
+1. Have the organizer enable RTMP-In for the Teams meeting. Paste the server ingest URL and stream key from the meeting into **Streaming settings**, then select **Apply**. Applying settings does not start a stream.
+2. Drop MP4 files into the media pool at the bottom right. Double-click a clip or select **Add to queue** to append it to the playout queue. You can add the same file more than once.
+3. The first queued clip appears in the upper-left cue preview. To change that entry's start position, select **Start from this position**, or enter `m:ss` and press **Set**. Moving a different entry to the top changes the preview without interrupting the program.
+4. Press **Take** in the preview or **Take first** in the queue. Once the clip goes on air, its entry leaves the queue and the next clip loads into the preview. A failed connection or take leaves the first entry in place.
+5. Enable **Take next when the clip ends** to advance automatically at the end of each clip. With this option off, the next clip is still cued for a manual take.
+
+### While on air
+
+| Action | What the audience receives |
+| --- | --- |
+| Preview, seek in the cue, or reorder the queue | The current program continues unchanged. |
+| Control the on-air clip | Enable the live controls to play, pause, or skip backward or forward ten seconds. Pause sends a still frame and silence. Each new take locks the controls again. |
+| Reach the end of a clip | With automatic playout off or an empty queue, the stream holds on black and silence. A read error does not advance the queue. |
+| Stop streaming | After confirmation, the connection closes. A network fault does not trigger a reconnect; cue the last position sent to resume manually. |
+
+The **Logs** tab keeps the latest 300 warnings and errors with timestamps. A bitrate warning includes both the configured and measured rates. Select the lines you need and press `Ctrl+C` to include them in a report. The history is discarded when the app closes.
+
+## Requirements and build
+
+Run on Windows 11 x64 with the .NET 10 Desktop Runtime. Windows N editions also require the Media Feature Pack. The startup check decodes and encodes a built-in clip using Media Foundation; if that fails, streaming is disabled.
+
+To build from source, install the .NET 10 SDK, PowerShell 7, Visual Studio's **Desktop development with C++** workload (MSVC x64, CMake and Ninja), and a WSL distribution named `Ubuntu`. The first FFmpeg build downloads its sources and toolchain.
+
+```powershell
+pwsh -NoProfile -File eng\media\build.ps1
+pwsh -NoProfile -File eng\build-native.ps1
+dotnet build TallyCaster.sln
+dotnet test tests\TallyCaster.Tests
+dotnet run --project src\TallyCaster.App
+```
+
+The native scripts place their outputs under `artifacts`; the .NET build copies the required DLLs into the app directory. Media integration tests are skipped if the native bridge has not been built.
+
+## Formats and local data
+
+| Item | Details |
+| --- | --- |
+| Input | Local MP4 with H.264 Baseline, Main or High video up to Level 5.1 (8-bit 4:2:0, SDR) and AAC-LC audio or no audio. |
+| Output | 1280×720 at 30 fps, H.264 video and 48 kHz stereo AAC-LC. Video: 500–3,000 kbps (default 2,000); audio: 96–192 kbps (default 128). |
+| Saved on disk | Under `%LOCALAPPDATA%\TallyCaster`, `settings.json` stores the bitrates and `playlist.json` stores the remaining files, their order and start positions. Media files are referenced, not copied. Automatic playout starts off after a restart. |
+| Connection details | The ingest URL and stream key stay in memory. A plain `rtmp://` destination requires confirmation; TallyCaster never downgrades RTMPS automatically. |
+
+Detailed or fast-moving footage can exceed the selected bitrate. See the [local FLV and loopback RTMP measurements](spikes/PlayoutProbe/README.md) and the [original design notes (Japanese)](plan/design-teams-rtmp-in-1.md).
+
+## License
+
+TallyCaster's source code is released under the [MIT License](LICENSE). Bundled components such as the FFmpeg libraries remain under their own licenses; the [third-party notices](THIRD-PARTY-NOTICES.md) list them with their terms.

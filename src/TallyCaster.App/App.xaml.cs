@@ -43,6 +43,7 @@ public partial class App : Application
     {
         // Keep the window up: a session that is sending runs on its own thread and stays visible on the monitor.
         e.Handled = true;
+        (MainWindow?.DataContext as MainViewModel)?.Logs.UnexpectedFailure();
         MessageBox.Show(
             MainWindow,
             UiText.Format("Error_Unexpected", e.Exception.GetType().Name),

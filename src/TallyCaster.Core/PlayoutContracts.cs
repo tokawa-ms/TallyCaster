@@ -39,6 +39,14 @@ public sealed record ProgramEvent(
     OutputError OutputError = OutputError.None,
     string? Stage = null);
 
+public enum ProgramTransport
+{
+    Play,
+    Pause,
+    Rewind,
+    FastForward,
+}
+
 /// <summary>One publish connection with one video and one audio encoder (design: 時計・切替).</summary>
 public interface IPlayoutSession : IAsyncDisposable
 {
@@ -61,6 +69,10 @@ public interface IPlayoutSession : IAsyncDisposable
     /// continues) and <see cref="OutputException"/> on a fault.
     /// </summary>
     Task<long> TakeAsync(IPreparedMedia media, CancellationToken cancellationToken);
+
+    /// <summary>Controls only this live generation. False means the request was stale or unavailable;
+    /// media/output errors are reported to the caller. A skip moves the source by ten seconds.</summary>
+    Task<bool> TransportAsync(long generation, ProgramTransport operation);
 
     /// <summary>Flushes and closes the connection normally.</summary>
     Task StopAsync();
