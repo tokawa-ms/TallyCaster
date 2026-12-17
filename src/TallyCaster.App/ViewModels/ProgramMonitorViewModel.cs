@@ -24,6 +24,8 @@ public sealed class ProgramMonitorViewModel : ObservableObject
     private string _detailText = string.Empty;
     private bool _isAboveTarget;
     private readonly PlayoutController? _controller;
+    private readonly Func<ProgramStill?>? _getStill;
+    private EmergencyOutput _emergency = EmergencyOutput.Normal;
     private long _transportTakeId;
     private bool _transportAvailable;
     private bool _transportEnabled;
@@ -33,9 +35,14 @@ public sealed class ProgramMonitorViewModel : ObservableObject
 
     public ProgramMonitorViewModel() : this(null) { }
 
-    public ProgramMonitorViewModel(PlayoutController? controller)
+    public ProgramMonitorViewModel(PlayoutController? controller, Func<ProgramStill?>? getStill = null)
     {
         _controller = controller;
+        _getStill = getStill;
+        StillCommand = new(() => SetEmergency(_emergency with { Still = _emergency.Still is null ? _getStill?.Invoke() : null }),
+            () => IsOnAir && _controller is not null && (_emergency.Still is not null || _getStill?.Invoke() is not null));
+        FadeCommand = new(() => SetEmergency(_emergency with { FadeToBlack = !_emergency.FadeToBlack }),
+            () => IsOnAir && _controller is not null && _emergency.Still is null);
         PlayCommand = Command(ProgramTransport.Play);
         PauseCommand = Command(ProgramTransport.Pause);
         RewindCommand = Command(ProgramTransport.Rewind);
@@ -46,6 +53,16 @@ public sealed class ProgramMonitorViewModel : ObservableObject
     public AsyncRelayCommand PauseCommand { get; }
     public AsyncRelayCommand RewindCommand { get; }
     public AsyncRelayCommand FastForwardCommand { get; }
+    public RelayCommand StillCommand { get; }
+    public RelayCommand FadeCommand { get; }
+    public string StillAction => UiText.Get(_emergency.Still is null ? "Still_Send" : "Still_Release");
+    public string FadeAction => UiText.Get(_emergency.FadeToBlack ? "Fade_In" : "Fade_Out");
+
+    private void SetEmergency(EmergencyOutput output)
+    {
+        if (!_controller!.TrySetEmergency(output))
+            Update(_controller.Snapshot, _controller.ProgramStatus);
+    }
 
     public bool CanEnableTransport => _transportAvailable && !_transportBusy;
 
@@ -151,7 +168,16 @@ public sealed class ProgramMonitorViewModel : ObservableObject
     public void Update(PlayoutSnapshot snapshot, ProgramStatus? status)
     {
         UpdateTransport(snapshot, status);
-        IsOnAir = snapshot.IsOnAir;
+        EmergencyOutput emergency = snapshot.IsOnAir ? snapshot.Emergency : EmergencyOutput.Normal;
+        if (IsOnAir != snapshot.IsOnAir || _emergency != emergency)
+        {
+            IsOnAir = snapshot.IsOnAir;
+            _emergency = emergency;
+            OnPropertyChanged(nameof(StillAction));
+            OnPropertyChanged(nameof(FadeAction));
+            StillCommand.NotifyCanExecuteChanged();
+            FadeCommand.NotifyCanExecuteChanged();
+        }
         TallyText = snapshot.IsOnAir ? UiText.Get("Status_OnAir") : UiText.Describe(snapshot.State);
         OverlayText = snapshot.State switch
         {
@@ -177,7 +203,7 @@ public sealed class ProgramMonitorViewModel : ObservableObject
             return;
         }
 
-        IsHolding = status.IsHolding || snapshot.State == ProgramState.Holding;
+        IsHolding = _emergency.Still is null && (status.IsHolding || snapshot.State == ProgramState.Holding);
         if (status.Asset is { } asset)
         {
             ClipName = asset.Name;

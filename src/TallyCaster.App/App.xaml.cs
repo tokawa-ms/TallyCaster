@@ -29,10 +29,10 @@ public partial class App : Application
 
         MediaEngine engine = new();
         SettingsStore store = new();
-        PlayoutController controller = new(engine, store.Load());
+        PlayoutController controller = new(engine, store.Load(out string? stillImagePath));
         MainWindow window = new();
         MainViewModel viewModel = new(
-            controller, store, new DialogPrompt(window), new WpfDispatcher(Dispatcher), MediaServices.From(engine));
+            controller, store, new DialogPrompt(window), new WpfDispatcher(Dispatcher), MediaServices.From(engine), stillImagePath);
         window.Attach(viewModel);
         MainWindow = window;
         window.Show();

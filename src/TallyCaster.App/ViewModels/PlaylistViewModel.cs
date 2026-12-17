@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.Json;
 using TallyCaster.App.Localization;
 using TallyCaster.App.Mvvm;
+using TallyCaster.App.Services;
 using TallyCaster.Core;
 using TallyCaster.Media;
 
@@ -16,11 +17,14 @@ public sealed class PlaylistItem(PlaylistEntry entry, MediaAsset? asset = null) 
     internal MediaAsset? Asset { get; set; } = asset;
     public string Name => Path.GetFileName(Entry.Path);
     public string StartText => TimeFormat.WithMilliseconds(Entry.InPoint);
+    /// <summary>The frame at this occurrence's own start position.</summary>
+    public ThumbnailRequest Thumbnail => new(Entry.Path, Asset, Entry.InPoint);
 
     internal void SetStart(TimeSpan start)
     {
         Entry = Entry with { InPoint = start };
         OnPropertyChanged(nameof(StartText));
+        OnPropertyChanged(nameof(Thumbnail));
     }
 }
 
@@ -33,24 +37,27 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
     private readonly Func<string, Task<RegistrationResult>> _register;
     private readonly Func<bool> _canSend;
     private readonly Action<PlaylistIssue, string?> _report;
+    private readonly IUserPrompt _prompt;
     private readonly ObservableCollection<PlaylistItem> _items = [];
     private PlaylistItem? _selected;
     private PlaylistItem? _previewHead;
     private long _headVersion;
     private ProgramEvent? _handledEnd;
     private bool _taking;
-    private bool _autoAdvance;
+    private bool _autoAdvance = true;
     private bool _disposed;
     private string? _message;
 
     internal PlaylistViewModel(PlayoutController controller, PlaylistStore store,
-        Func<string, Task<RegistrationResult>> register, Func<bool> canSend, Action<PlaylistIssue, string?> report)
+        Func<string, Task<RegistrationResult>> register, Func<bool> canSend, Action<PlaylistIssue, string?> report,
+        IUserPrompt prompt)
     {
         _controller = controller;
         _store = store;
         _register = register;
         _canSend = canSend;
         _report = report;
+        _prompt = prompt;
         Items = new(_items);
         RemoveCommand = new(() => EditSelection(0), () => CanEdit && Selected is not null);
         UpCommand = new(() => EditSelection(-1), () => CanEdit && Selected is not null && _items.IndexOf(Selected) > 0);
@@ -75,7 +82,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
     public AsyncRelayCommand SendHeadCommand { get; }
     public string? Message { get => _message; private set => Set(ref _message, value); }
     internal PlaylistItem? Head => _items.FirstOrDefault();
-    private bool CanEdit => !_disposed && !_taking && _controller.Snapshot.CanEditCue;
+    internal bool CanEdit => !_disposed && !_taking && _controller.Snapshot.CanEditCue;
 
     public PlaylistItem? Selected
     {
@@ -95,6 +102,16 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         }
     }
 
+    internal Task ReplaceAsync(IEnumerable<PlaylistEntry> entries)
+    {
+        _items.Clear();
+        foreach (var entry in entries) _items.Add(new(entry));
+        Selected = Head;
+        Message = null;
+        _handledEnd = _controller.Snapshot.HoldReason;
+        return QueueChangedAsync();
+    }
+
     internal Task EnqueueAsync(MediaAsset asset, TimeSpan start, bool atFront = false)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
@@ -109,6 +126,59 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         else _items.Add(item);
         Selected = item;
         return QueueChangedAsync();
+    }
+
+    internal async Task EditStartAsync(PlaylistItem item)
+    {
+        if (!CanEdit || !_items.Contains(item)) return;
+        var asset = item.Asset;
+        if (asset is null)
+        {
+            try
+            {
+                asset = await RegisterEntryAsync(item);
+                if (!CanEdit || !_items.Contains(item)) return;
+            }
+            catch (Exception ex) when (ex is MediaException or OutputException or IOException or UnauthorizedAccessException)
+            {
+                if (!_disposed && _items.Contains(item)) ReportMediaError(item, ex);
+                return;
+            }
+        }
+
+        var original = item.Entry;
+        var start = _prompt.EditStart(item.Name, original.InPoint, asset.Duration);
+        // A modal dialog pumps dispatcher events: an automatic take may have consumed this exact row.
+        if (start is null || start == original.InPoint || _disposed) return;
+        if (!_items.Contains(item) || item.Entry != original)
+        {
+            Message = UiText.Get("Playlist_EntryChanged");
+            return;
+        }
+        if (!CanEdit)
+        {
+            Message = UiText.Get("Cue_Busy");
+            return;
+        }
+        var error = InPoint.Validate(start.Value, asset.Duration);
+        if (error != InPointError.None)
+        {
+            Message = UiText.Describe(error, asset.Duration);
+            return;
+        }
+
+        item.Asset ??= asset;
+        item.SetStart(start.Value);
+        if (item == Head)
+        {
+            // Reopen both the preview and the prepared cue, including a previously invalid head.
+            _previewHead = null;
+            await QueueChangedAsync();
+        }
+        else
+        {
+            Save();
+        }
     }
 
     internal async Task<CueRequestResult> SetInPointAsync(TimeSpan start)
@@ -137,9 +207,9 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         {
             if (head.Asset is null)
             {
-                var registration = await _register(head.Entry.Path);
+                var asset = await RegisterEntryAsync(head);
                 if (_disposed || version != _headVersion) return;
-                head.Asset = registration.Asset ?? throw new MediaException(registration.Error);
+                head.Asset = asset;
             }
 
             var result = await _controller.PrepareAsync(head.Asset, head.Entry.InPoint);
@@ -149,17 +219,28 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         catch (Exception ex) when (ex is MediaException or OutputException or IOException or UnauthorizedAccessException)
         {
             if (_disposed || version != _headVersion) return;
-            string reason = ex switch
-            {
-                MediaException media => UiText.Describe(media.Error),
-                OutputException output => UiText.Describe(output.Error),
-                UnauthorizedAccessException => UiText.Describe(MediaError.AccessDenied),
-                _ => UiText.Describe(MediaError.ReadFailed),
-            };
-            Message = UiText.Format("Playlist_MediaError", head.Name, reason);
-            _report(PlaylistIssue.Prepare, reason);
+            ReportMediaError(head, ex);
             AutoAdvance = false;
         }
+    }
+
+    private async Task<MediaAsset> RegisterEntryAsync(PlaylistItem item)
+    {
+        var result = await _register(item.Entry.Path);
+        return result.Asset ?? throw new MediaException(result.Error, result.NativeCode);
+    }
+
+    private void ReportMediaError(PlaylistItem item, Exception ex)
+    {
+        string reason = ex switch
+        {
+            MediaException media => UiText.Describe(media.Error),
+            OutputException output => UiText.Describe(output.Error),
+            UnauthorizedAccessException => UiText.Describe(MediaError.AccessDenied),
+            _ => UiText.Describe(MediaError.ReadFailed),
+        };
+        Message = UiText.Format("Playlist_MediaError", item.Name, reason);
+        _report(PlaylistIssue.Prepare, reason);
     }
 
     private bool MatchesCue(CueStatus cue) => Head is { Asset: not null } head &&

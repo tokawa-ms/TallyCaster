@@ -8,6 +8,17 @@
              xmlns:vm="clr-namespace:TallyCaster.App.ViewModels"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:MainViewModel}">
+    <UserControl.Resources>
+        <ContextMenu x:Key="QueueMenu" Opened="OnQueueMenuOpened">
+            <MenuItem Header="{x:Static res:Strings.Playlist_EditStart}" Click="OnEditStart" />
+        </ContextMenu>
+        <DataTemplate x:Key="ThumbnailCell">
+            <Border Width="64" Height="36" Background="{StaticResource IdleTagBrush}" Margin="0,2">
+                <Image Width="64" Height="36" DataContext="{Binding Thumbnail}" Loaded="OnThumbnailLoaded"
+                       DataContextChanged="OnThumbnailChanged" />
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
     <Grid Grid.IsSharedSizeScope="True">
         <Grid.RowDefinitions>
             <RowDefinition Height="2*" />
@@ -42,10 +53,12 @@
                             <Style TargetType="ListViewItem">
                                 <Setter Property="ToolTip" Value="{Binding Entry.Path}" />
                                 <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+                                <Setter Property="ContextMenu" Value="{StaticResource QueueMenu}" />
                             </Style>
                         </ListView.ItemContainerStyle>
                         <ListView.View>
                             <GridView>
+                                <GridViewColumn Width="80" CellTemplate="{StaticResource ThumbnailCell}" />
                                 <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnName}" Width="240" DisplayMemberBinding="{Binding Name}" />
                                 <GridViewColumn Header="{x:Static res:Strings.Playlist_Start}" Width="95" DisplayMemberBinding="{Binding StartText}" />
                             </GridView>
@@ -80,6 +93,7 @@
                         </ListView.ItemContainerStyle>
                         <ListView.View>
                             <GridView>
+                                <GridViewColumn Width="80" CellTemplate="{StaticResource ThumbnailCell}" />
                                 <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnName}" Width="145" DisplayMemberBinding="{Binding Name}" />
                                 <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnDuration}" Width="58" DisplayMemberBinding="{Binding DurationText}" />
                                 <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnStatus}" Width="200" DisplayMemberBinding="{Binding StatusText}" />

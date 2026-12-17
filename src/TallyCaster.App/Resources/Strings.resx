@@ -43,7 +43,7 @@
     <value>The cued clip is unavailable. {0}</value>
   </data>
   <data name="Log_ReadFailed" xml:space="preserve">
-    <value>Program playback switched to black and silence. {0}</value>
+    <value>The on-air clip could not be read. {0}</value>
   </data>
   <data name="Log_RegistrationFailed" xml:space="preserve">
     <value>Could not register a media file. {0}</value>
@@ -93,11 +93,11 @@
     <comment>{0} = scheme://host</comment>
   </data>
   <data name="Status_HoldingEnd" xml:space="preserve">
-    <value>{0} has ended. Black and silence are being sent on the same connection.</value>
+    <value>{0} has ended. The connection is still open.</value>
     <comment>{0} = clip name</comment>
   </data>
   <data name="Status_HoldingReadFailed" xml:space="preserve">
-    <value>{0} could not be read: {1} Black and silence are being sent on the same connection.</value>
+    <value>{0} could not be read: {1} The connection is still open.</value>
     <comment>{0} = clip name, {1} = reason sentence</comment>
   </data>
   <data name="Status_Stopping" xml:space="preserve">
@@ -225,7 +225,7 @@
     <value>These settings cannot be changed while connecting or streaming. Stop streaming to change them.</value>
   </data>
   <data name="Settings_SaveFailed" xml:space="preserve">
-    <value>The output quality could not be saved. The selection is used until TallyCaster exits.</value>
+    <value>The settings could not be saved. Your selection is used until TallyCaster exits.</value>
   </data>
   <data name="Cue_Header" xml:space="preserve">
     <value>Cue</value>
@@ -302,11 +302,25 @@
     <value>Media pool</value>
   </data>
   <data name="Playlist_Title"><value>Playout queue</value></data>
+  <data name="Show_Save"><value>Save queue and media pool</value></data>
+  <data name="Show_Load"><value>Load queue and media pool</value></data>
+  <data name="Show_SaveHint"><value>Save the media pool and playout queue together.</value></data>
+  <data name="Show_LoadHint"><value>Load the media pool and playout queue while streaming is stopped.</value></data>
+  <data name="Show_Filter"><value>JSON files (*.json)|*.json</value></data>
+  <data name="Show_Replace"><value>Replace the current media pool and playout queue with the contents of this file?</value></data>
+  <data name="Show_SaveError"><value>Could not save the JSON file. Check the destination.</value></data>
+  <data name="Show_LoadError"><value>Could not load the JSON file. Check its location and format.</value></data>
+  <data name="Show_LoadBlocked"><value>Stop streaming before loading a show.</value></data>
   <data name="Playlist_Send"><value>Take first</value></data>
   <data name="Playlist_Auto"><value>Take next when the clip ends</value></data>
   <data name="Playlist_Up"><value>Move up</value></data>
   <data name="Playlist_Down"><value>Move down</value></data>
   <data name="Playlist_Start"><value>Start</value></data>
+  <data name="Playlist_EditStart"><value>Change start position…</value></data>
+  <data name="Playlist_Duration"><value>Clip duration: {0}</value></data>
+  <data name="Playlist_EntryChanged"><value>The entry was changed or taken. The start position was not applied.</value></data>
+  <data name="Action_Cancel"><value>Cancel</value></data>
+  <data name="Thumbnail_Unavailable"><value>Could not load the thumbnail.</value></data>
   <data name="Playlist_Empty"><value>Select a clip in the media pool and choose Add to queue.</value></data>
   <data name="Playlist_MediaError"><value>Could not take {0}. {1}</value></data>
   <data name="Playlist_NotSent"><value>Could not take {0}. It remains first in the queue.</value></data>
@@ -532,4 +546,15 @@
   <data name="Transport_FastForward" xml:space="preserve"><value>Fast-forward 10 s</value></data>
   <data name="Transport_Paused" xml:space="preserve"><value>Paused · sending still picture and silence</value></data>
   <data name="Transport_Failed" xml:space="preserve"><value>{0} failed: {1}</value></data>
+  <data name="Still_Header"><value>Emergency still image</value></data>
+  <data name="Still_Help"><value>Select a JPG, PNG or BMP before streaming. Send still replaces the program picture and mutes the sound until released.</value></data>
+  <data name="Still_Select"><value>Choose image…</value></data>
+  <data name="Still_Filter"><value>Still images (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp</value></data>
+  <data name="Still_LoadFailed"><value>Could not load the image. Select a readable JPG, PNG or BMP.</value></data>
+  <data name="Still_Send"><value>Send still</value></data>
+  <data name="Still_Release"><value>Release still</value></data>
+  <data name="Still_OnAir"><value>Sending still image and silence.</value></data>
+  <data name="Fade_Out"><value>Fade out</value></data>
+  <data name="Fade_In"><value>Fade in</value></data>
+  <data name="Fade_Active"><value>Fade to black is active.</value></data>
 </root>

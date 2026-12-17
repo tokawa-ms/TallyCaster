@@ -1,0 +1,27 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Keep this UpgradeCode across releases. WiX generates a new ProductCode for each MSI. -->
+  <Package Name="TallyCaster" Manufacturer="TallyCaster" Version="$(Version)"
+           UpgradeCode="68F68A27-35FA-41DF-A7F2-A36AA7E9A16C" Scope="perMachine">
+    <MajorUpgrade Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of TallyCaster is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="TallyCaster.exe" SourceFile="$(PublishDir)\TallyCaster.exe" />
+    <Property Id="ARPPRODUCTICON" Value="TallyCaster.exe" />
+
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="TallyCaster" />
+    </StandardDirectory>
+    <Feature Id="Application" Title="TallyCaster" Level="1">
+      <Component Directory="INSTALLFOLDER">
+        <File Id="TallyCasterExe" Source="$(PublishDir)\TallyCaster.exe" KeyPath="yes">
+          <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="TallyCaster" Advertise="yes"
+                    WorkingDirectory="INSTALLFOLDER" Icon="TallyCaster.exe" />
+        </File>
+      </Component>
+      <Files Directory="INSTALLFOLDER" Include="$(PublishDir)\**">
+        <Exclude Files="$(PublishDir)\TallyCaster.exe" />
+      </Files>
+    </Feature>
+  </Package>
+</Wix>

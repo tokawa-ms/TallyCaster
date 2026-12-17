@@ -53,8 +53,13 @@
                 </Border>
                 <TextBlock Grid.Column="2" Text="{Binding StatusDetail}" Foreground="#DBEDEE" TextWrapping="Wrap"
                            VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
-                <Button Grid.Column="3" Content="{x:Static res:Strings.Action_Stop}" Command="{Binding StopCommand}"
-                        Margin="14,0,0,0" />
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <Button Content="{x:Static res:Strings.Show_Save}" Command="{Binding SaveShowCommand}"
+                            ToolTip="{x:Static res:Strings.Show_SaveHint}" />
+                    <Button Content="{x:Static res:Strings.Show_Load}" Command="{Binding LoadShowCommand}"
+                            ToolTipService.ShowOnDisabled="True" ToolTip="{x:Static res:Strings.Show_LoadHint}" />
+                    <Button Content="{x:Static res:Strings.Action_Stop}" Command="{Binding StopCommand}" Margin="6,0,0,0" />
+                </StackPanel>
             </Grid>
         </Border>
 

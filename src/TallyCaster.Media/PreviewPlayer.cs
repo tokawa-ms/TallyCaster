@@ -167,7 +167,7 @@ public sealed class PreviewPlayer : IDisposable
                         try
                         {
                             scaler ??= new MonitorScaler();
-                            reader = OpenReader(asset);
+                            reader = ClipReader.OpenVideo(asset);
                             seek = openAt;
                         }
                         catch (MediaException ex)
@@ -270,18 +270,6 @@ public sealed class PreviewPlayer : IDisposable
             reader?.Dispose();
             scaler?.Dispose();
         }
-    }
-
-    private static ClipReader OpenReader(MediaAsset asset)
-    {
-        MediaEngine.VerifyUnchanged(asset);
-        int started = MediaEngine.EnsureMediaFoundation(out int native);
-        if (started != (int)NativeStatus.Ok)
-        {
-            throw new MediaException(MediaError.MediaFoundationUnavailable, native);
-        }
-
-        return ClipReader.Open(asset, withAudio: false);
     }
 
     private void SetPosition(TimeSpan position) => Interlocked.Exchange(ref _positionTicks, position.Ticks);

@@ -16,7 +16,7 @@ public sealed record BitrateChoice(int Kbps, bool IsDefault)
 
 /// <summary>
 /// The Streaming settings tab: destination (REQ-001) and output quality (REQ-009). Apply only validates; nothing
-/// is sent until Take. The URL and key stay in memory (SEC-001); only the bitrates are saved.
+/// is sent until Take. The URL and key stay in memory (SEC-001).
 /// </summary>
 public sealed class StreamingSettingsViewModel : ObservableObject
 {
@@ -34,8 +34,9 @@ public sealed class StreamingSettingsViewModel : ObservableObject
     private bool _canEdit = true;
     private BitrateChoice _video;
     private BitrateChoice _audio;
+    private string? _stillErrorText;
 
-    public StreamingSettingsViewModel(PlayoutController controller, SettingsStore store, IUserPrompt prompt)
+    public StreamingSettingsViewModel(PlayoutController controller, SettingsStore store, IUserPrompt prompt, string? stillImagePath = null)
     {
         _controller = controller;
         _store = store;
@@ -46,6 +47,9 @@ public sealed class StreamingSettingsViewModel : ObservableObject
         _video = VideoChoices.First(c => c.Kbps == quality.VideoKbps);
         _audio = AudioChoices.First(c => c.Kbps == quality.AudioKbps);
         ApplyCommand = new RelayCommand(Apply, () => _canEdit);
+        SelectStillCommand = new RelayCommand(SelectStill, () => CanEdit);
+        StillImagePath = stillImagePath;
+        if (stillImagePath is not null) LoadStill(stillImagePath);
     }
 
     internal event Action<IngestTargetError>? ValidationFailed;
@@ -57,6 +61,35 @@ public sealed class StreamingSettingsViewModel : ObservableObject
     public IReadOnlyList<BitrateChoice> AudioChoices { get; }
 
     public RelayCommand ApplyCommand { get; }
+
+    public RelayCommand SelectStillCommand { get; }
+    public string? StillImagePath { get; private set; }
+    internal ProgramStill? Still { get; private set; }
+    public string? StillErrorText { get => _stillErrorText; private set => Set(ref _stillErrorText, value); }
+
+    private void SelectStill()
+    {
+        if (_prompt.PickStillImage() is not { } path || !LoadStill(path)) return;
+        StillImagePath = path;
+        OnPropertyChanged(nameof(StillImagePath));
+        SaveSettings();
+    }
+
+    private bool LoadStill(string path)
+    {
+        try
+        {
+            Still = StillImageLoader.Load(path);
+            StillErrorText = null;
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException or
+            NotSupportedException or InvalidDataException or ArgumentException or System.Runtime.InteropServices.COMException)
+        {
+            StillErrorText = UiText.Get("Still_LoadFailed");
+            return false;
+        }
+    }
 
     public string ServerUrl
     {
@@ -107,6 +140,7 @@ public sealed class StreamingSettingsViewModel : ObservableObject
             {
                 OnPropertyChanged(nameof(LockedText));
                 ApplyCommand.NotifyCanExecuteChanged();
+                SelectStillCommand.NotifyCanExecuteChanged();
             }
         }
     }
@@ -218,9 +252,15 @@ public sealed class StreamingSettingsViewModel : ObservableObject
 
         _video = video;
         _audio = audio;
+        SaveSettings();
+        OnQualityChanged();
+    }
+
+    private void SaveSettings()
+    {
         try
         {
-            _store.Save(quality);
+            _store.Save(Quality, StillImagePath);
             SaveErrorText = null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -228,8 +268,6 @@ public sealed class StreamingSettingsViewModel : ObservableObject
             SaveErrorText = UiText.Get("Settings_SaveFailed");
             SaveFailed?.Invoke();
         }
-
-        OnQualityChanged();
     }
 
     private void OnQualityChanged()

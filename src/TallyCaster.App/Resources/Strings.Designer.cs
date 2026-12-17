@@ -112,6 +112,15 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        public static string Action_Cancel {
+            get {
+                return ResourceManager.GetString("Action_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Queue this position first.
         /// </summary>
         public static string Action_CueRecovery {
@@ -409,6 +418,33 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Fade to black is active..
+        /// </summary>
+        public static string Fade_Active {
+            get {
+                return ResourceManager.GetString("Fade_Active", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fade in.
+        /// </summary>
+        public static string Fade_In {
+            get {
+                return ResourceManager.GetString("Fade_In", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fade out.
+        /// </summary>
+        public static string Fade_Out {
+            get {
+                return ResourceManager.GetString("Fade_Out", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MP4 video (*.mp4;*.m4v)|*.mp4;*.m4v|All files (*.*)|*.*.
         /// </summary>
         public static string FileDialog_Filter {
@@ -625,7 +661,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Program playback switched to black and silence. {0}.
+        ///   Looks up a localized string similar to The on-air clip could not be read. {0}.
         /// </summary>
         public static string Log_ReadFailed {
             get {
@@ -985,11 +1021,38 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Clip duration: {0}.
+        /// </summary>
+        public static string Playlist_Duration {
+            get {
+                return ResourceManager.GetString("Playlist_Duration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change start position….
+        /// </summary>
+        public static string Playlist_EditStart {
+            get {
+                return ResourceManager.GetString("Playlist_EditStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Select a clip in the media pool and choose Add to queue..
         /// </summary>
         public static string Playlist_Empty {
             get {
                 return ResourceManager.GetString("Playlist_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The entry was changed or taken. The start position was not applied..
+        /// </summary>
+        public static string Playlist_EntryChanged {
+            get {
+                return ResourceManager.GetString("Playlist_EntryChanged", resourceCulture);
             }
         }
         
@@ -1363,7 +1426,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The output quality could not be saved. The selection is used until TallyCaster exits..
+        ///   Looks up a localized string similar to The settings could not be saved. Your selection is used until TallyCaster exits..
         /// </summary>
         public static string Settings_SaveFailed {
             get {
@@ -1404,6 +1467,87 @@ namespace TallyCaster.App.Resources {
         public static string Settings_VideoBitrate {
             get {
                 return ResourceManager.GetString("Settings_VideoBitrate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to JSON files (*.json)|*.json.
+        /// </summary>
+        public static string Show_Filter {
+            get {
+                return ResourceManager.GetString("Show_Filter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Load queue and media pool.
+        /// </summary>
+        public static string Show_Load {
+            get {
+                return ResourceManager.GetString("Show_Load", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop streaming before loading a show..
+        /// </summary>
+        public static string Show_LoadBlocked {
+            get {
+                return ResourceManager.GetString("Show_LoadBlocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not load the JSON file. Check its location and format..
+        /// </summary>
+        public static string Show_LoadError {
+            get {
+                return ResourceManager.GetString("Show_LoadError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Load the media pool and playout queue while streaming is stopped..
+        /// </summary>
+        public static string Show_LoadHint {
+            get {
+                return ResourceManager.GetString("Show_LoadHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replace the current media pool and playout queue with the contents of this file?.
+        /// </summary>
+        public static string Show_Replace {
+            get {
+                return ResourceManager.GetString("Show_Replace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save queue and media pool.
+        /// </summary>
+        public static string Show_Save {
+            get {
+                return ResourceManager.GetString("Show_Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not save the JSON file. Check the destination..
+        /// </summary>
+        public static string Show_SaveError {
+            get {
+                return ResourceManager.GetString("Show_SaveError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the media pool and playout queue together..
+        /// </summary>
+        public static string Show_SaveHint {
+            get {
+                return ResourceManager.GetString("Show_SaveHint", resourceCulture);
             }
         }
         
@@ -1489,7 +1633,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} has ended. Black and silence are being sent on the same connection..
+        ///   Looks up a localized string similar to {0} has ended. The connection is still open..
         /// </summary>
         public static string Status_HoldingEnd {
             get {
@@ -1498,7 +1642,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} could not be read: {1} Black and silence are being sent on the same connection..
+        ///   Looks up a localized string similar to {0} could not be read: {1} The connection is still open..
         /// </summary>
         public static string Status_HoldingReadFailed {
             get {
@@ -1561,6 +1705,78 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Still images (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp.
+        /// </summary>
+        public static string Still_Filter {
+            get {
+                return ResourceManager.GetString("Still_Filter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Emergency still image.
+        /// </summary>
+        public static string Still_Header {
+            get {
+                return ResourceManager.GetString("Still_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a JPG, PNG or BMP before streaming. Send still replaces the program picture and mutes the sound until released..
+        /// </summary>
+        public static string Still_Help {
+            get {
+                return ResourceManager.GetString("Still_Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not load the image. Select a readable JPG, PNG or BMP..
+        /// </summary>
+        public static string Still_LoadFailed {
+            get {
+                return ResourceManager.GetString("Still_LoadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sending still image and silence..
+        /// </summary>
+        public static string Still_OnAir {
+            get {
+                return ResourceManager.GetString("Still_OnAir", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Release still.
+        /// </summary>
+        public static string Still_Release {
+            get {
+                return ResourceManager.GetString("Still_Release", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose image….
+        /// </summary>
+        public static string Still_Select {
+            get {
+                return ResourceManager.GetString("Still_Select", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send still.
+        /// </summary>
+        public static string Still_Send {
+            get {
+                return ResourceManager.GetString("Still_Send", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Dashboard.
         /// </summary>
         public static string Tab_Dashboard {
@@ -1584,6 +1800,15 @@ namespace TallyCaster.App.Resources {
         public static string Tab_Settings {
             get {
                 return ResourceManager.GetString("Tab_Settings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not load the thumbnail..
+        /// </summary>
+        public static string Thumbnail_Unavailable {
+            get {
+                return ResourceManager.GetString("Thumbnail_Unavailable", resourceCulture);
             }
         }
         

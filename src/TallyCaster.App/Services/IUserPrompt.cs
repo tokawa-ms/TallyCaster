@@ -8,6 +8,17 @@ public interface IUserPrompt
 
     /// <summary>Lets the user choose media files. Returns an empty list when cancelled.</summary>
     IReadOnlyList<string> PickMediaFiles();
+
+    string? PickStillImage();
+
+    /// <summary>Edits the selected occurrence's start, returning null on cancel.</summary>
+    TimeSpan? EditStart(string name, TimeSpan current, TimeSpan duration);
+
+    /// <summary>Chooses a JSON file for both lists. Returns null on cancel.</summary>
+    string? PickShowFile(bool save);
+
+    /// <summary>Displays a localized operation failure.</summary>
+    void ShowError(string message);
 }
 
 /// <summary>Runs work on the UI thread. Events from the controller and the preview arrive on other threads.</summary>

@@ -70,9 +70,18 @@
                     <TextBlock Text="{x:Static res:Strings.Settings_QualityHelp}" Style="{StaticResource Muted}" Margin="0,6,0,0" />
                     <TextBlock Text="{Binding LockedText}" Style="{StaticResource Muted}" Margin="0,8,0,0"
                                Visibility="{Binding LockedText, Converter={StaticResource NotEmptyToVisibility}}" />
-                    <TextBlock Text="{Binding SaveErrorText}" Style="{StaticResource ErrorText}" Margin="0,8,0,0" />
                 </StackPanel>
             </Border>
+            <Border Style="{StaticResource Card}" Padding="18,14" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="{x:Static res:Strings.Still_Header}" Style="{StaticResource CardTitle}" />
+                    <TextBlock Text="{x:Static res:Strings.Still_Help}" Style="{StaticResource Muted}" Margin="0,6" />
+                    <Button Content="{x:Static res:Strings.Still_Select}" Command="{Binding SelectStillCommand}" HorizontalAlignment="Left" />
+                    <TextBlock Text="{Binding StillImagePath}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    <TextBlock Text="{Binding StillErrorText}" Style="{StaticResource ErrorText}" />
+                </StackPanel>
+            </Border>
+            <TextBlock Text="{Binding SaveErrorText}" Style="{StaticResource ErrorText}" Margin="0,8,0,0" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>

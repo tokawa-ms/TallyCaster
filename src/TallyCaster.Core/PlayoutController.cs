@@ -79,6 +79,8 @@ public sealed record PlayoutSnapshot(
     /// <summary>Identifies the successful take across cuts, re-takes of the same file and new sessions.</summary>
     public long ProgramTakeId { get; init; }
 
+    public EmergencyOutput Emergency { get; init; } = EmergencyOutput.Normal;
+
     public bool CanEditSettings => State is ProgramState.Idle or ProgramState.Faulted;
 
     public bool CanEditCue => !IsTaking;
@@ -146,7 +148,8 @@ public sealed class PlayoutController : IAsyncDisposable
             {
                 return new PlayoutSnapshot(
                     _state, _cue, _taking, _target is not null, _quality, _programAsset,
-                    _holdReason, _fault, _faultStage, _recovery) { ProgramTakeId = _programTakeId };
+                    _holdReason, _fault, _faultStage, _recovery)
+                { ProgramTakeId = _programTakeId, Emergency = _session?.Emergency ?? EmergencyOutput.Normal };
             }
         }
     }
@@ -178,6 +181,19 @@ public sealed class PlayoutController : IAsyncDisposable
             _armedTransportId = expectedTakeId;
             return true;
         }
+    }
+
+    public bool TrySetEmergency(EmergencyOutput output)
+    {
+        lock (_gate)
+        {
+            if (_disposed || _state is not (ProgramState.Live or ProgramState.Holding) || _session is null)
+                return false;
+            _session.Emergency = output;
+        }
+
+        Publish();
+        return true;
     }
 
     public void DisarmTransport(long expectedTakeId)

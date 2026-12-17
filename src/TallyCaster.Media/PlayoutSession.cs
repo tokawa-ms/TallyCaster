@@ -36,11 +36,13 @@ internal sealed partial class PlayoutSession : IPlayoutSession
     private volatile ProgramStatus _status;
     private volatile ProgramPosition? _lastSent;
     private volatile OutputException? _closeError;
+    private volatile EmergencyOutput _emergency = EmergencyOutput.Normal;
 
     // Media thread only.
     private byte[] _frame = new byte[NativeMethods.FrameBytes];
     private short[] _pcm = new short[NativeMethods.SamplesPerFrame * NativeMethods.Channels];
     private readonly BitrateMeter _meter = new(NativeMethods.FramesPerSecond);
+    private readonly ProgramFader _fader = new();
     private ClipReader? _reader;
     private MediaAsset? _asset;
     private PendingTake? _inFlight;
@@ -64,6 +66,8 @@ internal sealed partial class PlayoutSession : IPlayoutSession
     public event EventHandler<ProgramEvent>? ProgramEvent;
 
     public ProgramStatus Status => _status;
+
+    public EmergencyOutput Emergency { get => _emergency; set => _emergency = value; }
 
     public ProgramPosition? LastSentPosition => _lastSent;
 
@@ -426,8 +430,9 @@ internal sealed partial class PlayoutSession : IPlayoutSession
     {
         bool keyframe = _forceKeyframe;
         _forceKeyframe = false;
-        _scaler!.Render(_frame, _monitor);
-        int status = _publisher!.Write(_frame, _pcm, n, keyframe, out NativeWriteStats stats, out NativeError error);
+        ReadOnlySpan<byte> picture = _fader.Render(_emergency, _frame, _pcm);
+        _scaler!.Render(picture, _monitor);
+        int status = _publisher!.Write(picture, _pcm, n, keyframe, out NativeWriteStats stats, out NativeError error);
         if (status != (int)NativeStatus.Ok)
         {
             Fail(NativeErrors.OutputFailure(error));
@@ -515,9 +520,7 @@ internal sealed partial class PlayoutSession : IPlayoutSession
 
     private void FillBlack()
     {
-        const int Luma = NativeMethods.ProgramWidth * NativeMethods.ProgramHeight;
-        _frame.AsSpan(0, Luma).Fill(16);
-        _frame.AsSpan(Luma).Fill(128);
+        ProgramFader.FillBlack(_frame);
         Array.Clear(_pcm);
     }
 
@@ -540,7 +543,7 @@ internal sealed partial class PlayoutSession : IPlayoutSession
         }
 
         double dbfs = peak == 0 ? FloorDbfs : Math.Max(FloorDbfs, 20 * Math.Log10(peak / 32768.0));
-        _level = !_paused && _level is double previous && previous - LevelDecayPerFrame > dbfs ? previous - LevelDecayPerFrame : dbfs;
+        _level = !_paused && !_fader.Muted && _level is double previous && previous - LevelDecayPerFrame > dbfs ? previous - LevelDecayPerFrame : dbfs;
     }
 
     private void Raise(ProgramEvent e)
