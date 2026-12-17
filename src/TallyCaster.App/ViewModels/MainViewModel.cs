@@ -40,7 +40,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 
     public MainViewModel(
         PlayoutController controller, SettingsStore store, IUserPrompt prompt, IUiDispatcher ui, MediaServices media,
-        string? stillImagePath = null, string uiLanguage = "ja")
+        string? stillImagePath = null, string? uiLanguage = null)
     {
         _controller = controller;
         _prompt = prompt;

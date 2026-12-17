@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1] - 2026-12-18
+
+### Changed
+
+- When no language is saved, TallyCaster now starts in Japanese if the Windows display language is Japanese and in English otherwise. A saved selection, including one from v0.3.0, takes precedence. Changing the bitrate or still image alone no longer saves a language preference.
+
 ## [0.3.0] - 2026-12-18
 
 ### Added
@@ -11,4 +17,5 @@
 
 - TallyCaster starts in Japanese when no language preference has been saved, including on the first launch after upgrading from 0.2.x. Windows regional settings still control number formatting.
 
+[0.3.1]: https://github.com/tokawa-ms/TallyCaster/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/tokawa-ms/TallyCaster/compare/v0.2.4...v0.3.0

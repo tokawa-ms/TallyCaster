@@ -9,7 +9,7 @@ window.$docsify = {
   subMaxLevel: matchMedia('(max-width: 640px)').matches ? 0 : 2,
   skipLink: english ? 'Skip to content' : '本文へ移動',
   search: {
-    namespace: `tallycaster-${language}-0.3.0`,
+    namespace: `tallycaster-${language}-0.3.1`,
     placeholder: english ? 'Search the guide' : 'ガイド内を検索',
     noData: english ? 'No results found' : '一致する項目がありません',
     depth: 2

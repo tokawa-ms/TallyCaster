@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -21,47 +22,48 @@ public sealed class SettingsStore
 
     public string FilePath { get; }
 
+    /// <summary>Use the Windows display language at startup, not the regional number format.</summary>
+    public static string DefaultUiLanguage => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja" ? "ja" : "en";
+
     public OutputQuality Load() => Load(out _);
 
     public OutputQuality Load(out string? stillImagePath) => Load(out stillImagePath, out _);
 
     public OutputQuality Load(out string? stillImagePath, out string uiLanguage)
     {
-        stillImagePath = null;
-        uiLanguage = "ja";
+        var data = ReadSettings();
+        stillImagePath = data?.StillImagePath;
+        uiLanguage = data?.UiLanguage ?? DefaultUiLanguage;
+        return OutputQuality.TryRestore(data?.VideoBitrateKbps, data?.AudioBitrateKbps, out _);
+    }
+
+    private SettingsData? ReadSettings()
+    {
         try
         {
-            if (!File.Exists(FilePath))
-            {
-                return OutputQuality.Default;
-            }
+            if (!File.Exists(FilePath)) return null;
 
             var data = JsonSerializer.Deserialize<SettingsData>(File.ReadAllText(FilePath), JsonOptions);
-            stillImagePath = data?.StillImagePath;
-            if (data?.UiLanguage == "en") uiLanguage = "en";
-            return OutputQuality.TryRestore(data?.VideoBitrateKbps, data?.AudioBitrateKbps, out _);
+            return data is { UiLanguage: not (null or "ja" or "en") } ? data with { UiLanguage = null } : data;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            return OutputQuality.Default;
+            return null;
         }
     }
 
     public void Save(OutputQuality quality)
     {
-        Load(out string? stillImagePath, out string language);
-        Save(quality, stillImagePath, language);
+        var data = ReadSettings();
+        Save(quality, data?.StillImagePath, data?.UiLanguage);
     }
 
-    public void Save(OutputQuality quality, string? stillImagePath)
-    {
-        Load(out _, out string language);
-        Save(quality, stillImagePath, language);
-    }
+    public void Save(OutputQuality quality, string? stillImagePath) =>
+        Save(quality, stillImagePath, ReadSettings()?.UiLanguage);
 
-    public void Save(OutputQuality quality, string? stillImagePath, string uiLanguage)
+    public void Save(OutputQuality quality, string? stillImagePath, string? uiLanguage)
     {
-        if (uiLanguage is not ("ja" or "en")) throw new ArgumentOutOfRangeException(nameof(uiLanguage));
+        if (uiLanguage is not (null or "ja" or "en")) throw new ArgumentOutOfRangeException(nameof(uiLanguage));
         if (!quality.IsValid)
         {
             throw new ArgumentOutOfRangeException(nameof(quality));
@@ -78,5 +80,5 @@ public sealed class SettingsStore
         [property: JsonPropertyName("videoBitrateKbps")] int? VideoBitrateKbps,
         [property: JsonPropertyName("audioBitrateKbps")] int? AudioBitrateKbps,
         [property: JsonPropertyName("stillImagePath")] string? StillImagePath,
-        [property: JsonPropertyName("uiLanguage")] string? UiLanguage);
+        [property: JsonPropertyName("uiLanguage"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? UiLanguage);
 }

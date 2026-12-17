@@ -63,23 +63,16 @@ public sealed class OutputQualityTests : IDisposable
     }
 
     [Theory]
-    [InlineData("{}")]
-    [InlineData("""{"uiLanguage":"fr"}""")]
-    [InlineData("""{"videoBitrateKbps":1500,"stillImagePath":"still.png"}""")]
-    public void SettingsStore_UsesJapaneseForFirstRunLegacyOrUnsupportedLanguage(string content)
+    [InlineData("en")]
+    [InlineData("ja")]
+    public void SettingsStore_PreservesLanguageAndStillWhenSavingQuality(string language)
     {
         var store = new SettingsStore(SettingsPath);
-        store.Load(out _, out var first);
-        Assert.Equal("ja", first);
-        Directory.CreateDirectory(_directory);
-        File.WriteAllText(SettingsPath, content);
-        var quality = store.Load(out string? still, out var language);
-        Assert.Equal("ja", language);
-        store.Save(quality, still, "en");
+        store.Save(OutputQuality.Default, "still.png", language);
         store.Save(new OutputQuality(1000, 128));
         store.Load(out var restoredStill, out var restoredLanguage);
-        Assert.Equal(still, restoredStill);
-        Assert.Equal("en", restoredLanguage);
+        Assert.Equal("still.png", restoredStill);
+        Assert.Equal(language, restoredLanguage);
     }
 
     [Theory]

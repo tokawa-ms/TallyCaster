@@ -42,9 +42,9 @@ public sealed class StreamingSettingsViewModel : ObservableObject
     private string? _stillErrorText;
 
     public StreamingSettingsViewModel(PlayoutController controller, SettingsStore store, IUserPrompt prompt,
-        string? stillImagePath = null, string uiLanguage = "ja")
+        string? stillImagePath = null, string? uiLanguage = null)
     {
-        _uiLanguage = uiLanguage;
+        _uiLanguage = uiLanguage ?? SettingsStore.DefaultUiLanguage;
         _controller = controller;
         _store = store;
         _prompt = prompt;
@@ -72,7 +72,7 @@ public sealed class StreamingSettingsViewModel : ObservableObject
             if (value is not ("ja" or "en")) throw new ArgumentOutOfRangeException(nameof(value));
             if (!Set(ref _uiLanguage, value)) return;
             LanguageChanged?.Invoke(value);
-            SaveSettings();
+            SaveSettings(languageChanged: true);
         }
     }
 
@@ -283,11 +283,13 @@ public sealed class StreamingSettingsViewModel : ObservableObject
         OnQualityChanged();
     }
 
-    private void SaveSettings()
+    private void SaveSettings(bool languageChanged = false)
     {
         try
         {
-            _store.Save(Quality, StillImagePath, UiLanguage);
+            // Saving a bitrate or still image must not turn the OS default into a language preference.
+            if (languageChanged) _store.Save(Quality, StillImagePath, UiLanguage);
+            else _store.Save(Quality, StillImagePath);
             SaveErrorText = null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
