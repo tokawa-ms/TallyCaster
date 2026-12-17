@@ -12,6 +12,8 @@ tags: [design, windows, csharp, teams, rtmp, media]
 
 ![Status: Planned](https://img.shields.io/badge/status-Planned-blue)
 
+**2026-12-18 追記。** 本書の表示言語とパッケージに関する記述は初期設計時のものです。v0.3.0 では日本語が既定で、アプリ内で英語に切り替えられます。`Strings.resx` が日本語、`Strings.en.resx` が英語で、MSI・ZIP の両方に `en\TallyCaster.resources.dll` を同梱します。現行の手順は[操作ガイド](../docs/README.md)を参照してください。
+
 **2026-12-08 追記。** 実際の Teams 会議で、TallyCaster から RTMP-In への取り込みと会議内での受信を確認した。本書の Teams に関する試験計画（TASK-003、TEST-008）と 6章の測定結果は、設計時点のものである。
 
 ## TallyCaster：Teams RTMP-In 向け Windows 素材送出アプリ

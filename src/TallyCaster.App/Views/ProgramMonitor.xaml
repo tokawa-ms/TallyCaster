@@ -1,9 +1,9 @@
 <UserControl x:Class="TallyCaster.App.Views.ProgramMonitor"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:TallyCaster.App.Localization"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:res="clr-namespace:TallyCaster.App.Resources"
              xmlns:vm="clr-namespace:TallyCaster.App.ViewModels"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:ProgramMonitorViewModel}">
@@ -17,7 +17,7 @@
             </Grid.RowDefinitions>
 
             <DockPanel>
-                <TextBlock Text="{x:Static res:Strings.Program_Header}" Style="{StaticResource CardTitle}" Margin="0,0,12,0" />
+                <TextBlock Text="{loc:Localized Program_Header}" Style="{StaticResource CardTitle}" Margin="0,0,12,0" />
                 <Border HorizontalAlignment="Left" AutomationProperties.LiveSetting="Assertive">
                     <Border.Style>
                         <Style TargetType="Border" BasedOn="{StaticResource Tag}">
@@ -56,21 +56,21 @@
                 </Border.Style>
                 <Grid>
                     <Image Source="{Binding Image}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
-                           AutomationProperties.Name="{x:Static res:Strings.A11y_ProgramVideo}" />
+                           AutomationProperties.Name="{loc:Localized A11y_ProgramVideo}" />
                     <Border Background="#CC000000" Visibility="{Binding OverlayText, Converter={StaticResource NotEmptyToVisibility}}">
                         <TextBlock Text="{Binding OverlayText}" Foreground="White" FontSize="22" FontWeight="SemiBold"
                                    TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <Border Style="{StaticResource MonitorCaption}">
-                        <TextBlock Text="{x:Static res:Strings.Program_LocalTag}" Foreground="White" FontSize="13" />
+                        <TextBlock Text="{loc:Localized Program_LocalTag}" Foreground="White" FontSize="13" />
                     </Border>
                     <Border Style="{StaticResource MonitorCaption}" VerticalAlignment="Bottom"
                             Visibility="{Binding IsHolding, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{x:Static res:Strings.Program_Holding}" Foreground="White" FontSize="13" />
+                        <TextBlock Text="{loc:Localized Program_Holding}" Foreground="White" FontSize="13" />
                     </Border>
                     <Border Style="{StaticResource MonitorCaption}" VerticalAlignment="Bottom"
                             Visibility="{Binding IsPaused, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{x:Static res:Strings.Transport_Paused}" Foreground="White" FontSize="13" />
+                        <TextBlock Text="{loc:Localized Transport_Paused}" Foreground="White" FontSize="13" />
                     </Border>
                 </Grid>
             </Border>
@@ -82,25 +82,25 @@
                 </DockPanel>
                 <TextBlock Text="{Binding DetailText}" Style="{StaticResource Muted}" Margin="0,4,0,0" />
                 <DockPanel Margin="0,6,0,0">
-                    <TextBlock Text="{x:Static res:Strings.Program_AudioLevel}" Style="{StaticResource Muted}" Margin="0,0,10,0"
+                    <TextBlock Text="{loc:Localized Program_AudioLevel}" Style="{StaticResource Muted}" Margin="0,0,10,0"
                                VerticalAlignment="Center" />
                     <ProgressBar Minimum="-60" Maximum="0" Value="{Binding AudioLevel, Mode=OneWay}" Height="10"
                                  Foreground="#357C59" Background="#DCE6DF" BorderThickness="0" Width="320"
                                  HorizontalAlignment="Left" VerticalAlignment="Center"
-                                 AutomationProperties.Name="{x:Static res:Strings.A11y_AudioMeter}" />
+                                 AutomationProperties.Name="{loc:Localized A11y_AudioMeter}" />
                 </DockPanel>
                 <Border Background="{StaticResource WarningBackBrush}" BorderBrush="{StaticResource WarningBorderBrush}"
                         BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,8,0,0"
                         Visibility="{Binding IsAboveTarget, Converter={StaticResource BoolToVisibility}}">
-                    <TextBlock Text="{x:Static res:Strings.Program_AboveTarget}" TextWrapping="Wrap" />
+                    <TextBlock Text="{loc:Localized Program_AboveTarget}" TextWrapping="Wrap" />
                 </Border>
-                <CheckBox Margin="0,8,0,0" Content="{x:Static res:Strings.Transport_Enable}" Style="{StaticResource Switch}"
+                <CheckBox Margin="0,8,0,0" Content="{loc:Localized Transport_Enable}" Style="{StaticResource Switch}"
                           IsEnabled="{Binding CanEnableTransport}" IsChecked="{Binding TransportEnabled, Mode=TwoWay}" />
                 <WrapPanel Margin="0,4,0,0">
-                    <Button Content="{x:Static res:Strings.Transport_Play}" Command="{Binding PlayCommand}" Margin="0,0,4,2" />
-                    <Button Content="{x:Static res:Strings.Transport_Pause}" Command="{Binding PauseCommand}" Margin="0,0,4,2" />
-                    <Button Content="{x:Static res:Strings.Transport_Rewind}" Command="{Binding RewindCommand}" Margin="0,0,4,2" />
-                    <Button Content="{x:Static res:Strings.Transport_FastForward}" Command="{Binding FastForwardCommand}" Margin="0,0,0,2" />
+                    <Button Content="{loc:Localized Transport_Play}" Command="{Binding PlayCommand}" Margin="0,0,4,2" />
+                    <Button Content="{loc:Localized Transport_Pause}" Command="{Binding PauseCommand}" Margin="0,0,4,2" />
+                    <Button Content="{loc:Localized Transport_Rewind}" Command="{Binding RewindCommand}" Margin="0,0,4,2" />
+                    <Button Content="{loc:Localized Transport_FastForward}" Command="{Binding FastForwardCommand}" Margin="0,0,0,2" />
                 </WrapPanel>
                 <WrapPanel Margin="0,4,0,0">
                     <Button Content="{Binding StillAction}" Command="{Binding StillCommand}" Margin="0,0,4,2" />

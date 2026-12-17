@@ -1,0 +1,14 @@
+- [User guide](/)
+- Getting started
+  - [Install or update](install.md)
+  - [Your first stream](first-stream.md)
+- Before the show
+  - [Destination and quality](settings.md)
+  - [Clips and playout queue](queue.md)
+  - [Save and load a show](show.md)
+- On air
+  - [Switch clips and stop](live.md)
+  - [Pause, stills and fades](controls.md)
+- Support
+  - [Troubleshooting and logs](help.md)
+  - [Formats and local data](reference.md)

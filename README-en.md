@@ -1,16 +1,24 @@
 ![TallyCaster](docs/assets/banner.svg)
 
-![Version 0.2.4, Windows 11 x64, .NET 10, RTMP / RTMPS](docs/assets/badges.svg)
+![Version 0.3.0, Windows 11 x64, .NET 10, RTMP / RTMPS](docs/assets/badges.svg)
 
-[日本語](README.md) · English · [Illustrated guide (v0.2.4, Japanese)](docs/README.md)
+[日本語](README.md) · English · [Illustrated guide](https://tokawa-ms.github.io/TallyCaster/en/) · [Download v0.3.0](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.0)
 
 TallyCaster plays local MP4 files into a Microsoft Teams meeting through RTMP-In. An operator can line up an opening announcement, a talk and a break video, each with its own start position. Switching clips keeps the same meeting connection and encoders running. Ingest through RTMP-In and playback inside the meeting have been confirmed in a real Teams meeting.
 
+![The dashboard showing the opening clip on air and the next talk cued at five seconds](docs/en/assets/screens/dashboard.png)
+
 ## Install or update
 
-Run `TallyCaster-0.2.4-win-x64.msi` on Windows 11 x64 with administrator privileges. Launch TallyCaster from the Start menu. To update, stop streaming, close the app, and run the newer MSI. No manual uninstall is needed. Downgrades are blocked.
+Download the MSI or ZIP from **Assets** on the [v0.3.0 release page](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.0). Each download has a matching SHA-256 file. The MSI is unsigned.
 
-For portable use, extract the entire ZIP and run `TallyCaster.exe`. Switching from ZIP to MSI is a first installation, not an upgrade of the extracted folder. Both editions use the same settings and remaining queue for the current Windows user.
+Run `TallyCaster-0.3.0-win-x64.msi` on Windows 11 x64 with administrator privileges. Launch TallyCaster from the Start menu. To update, stop streaming, close the app, and run the newer MSI. No manual uninstall is needed. Downgrades are blocked.
+
+For portable use, extract the entire ZIP and run `TallyCaster.exe`. Switching from ZIP to MSI is a first installation, not an upgrade of the extracted folder. Both editions share the language, bitrates, still image path and remaining queue for the current Windows user. Save a JSON file before closing the app to keep the media pool as well.
+
+## Switch to English
+
+The first launch, including after an upgrade from v0.2.x, is in Japanese regardless of the Windows display language. In the upper right, next to the tabs, choose **English** from **表示言語**. The interface changes immediately without interrupting playback or changing the queue. To switch back, choose **Language → 日本語**. TallyCaster remembers your choice. Numbers still use your Windows regional settings.
 
 ## Run a show
 
@@ -41,7 +49,7 @@ Stop streaming and choose **Load queue and media pool** to replace both lists. I
 
 Playback and automatic takes continue behind the still or blackout. Neither override is cleared by a clip change; releasing it returns to the program at its current position.
 
-The **Logs** tab keeps the latest 300 warnings and errors with timestamps. A bitrate warning includes both the configured and measured rates. Select the lines you need and press `Ctrl+C` to include them in a report. The history is discarded when the app closes.
+The **Logs** tab keeps the latest 300 warnings and errors with timestamps. A bitrate warning includes both the configured and measured rates. Existing entries stay in the language used when they were recorded. Select the lines you need and press `Ctrl+C` to include them in a report. The history is discarded when the app closes.
 
 ## Requirements and build
 
@@ -67,25 +75,25 @@ To package a release, publish a self-contained `win-x64` Release build to `artif
 | --- | --- |
 | Input | Local MP4 with H.264 Baseline, Main or High video up to Level 5.1 (8-bit 4:2:0, SDR) and AAC-LC audio or no audio. |
 | Output | 1280×720 at 30 fps, H.264 video and 48 kHz stereo AAC-LC. Video: 500–3,000 kbps (default 2,000); audio: 96–192 kbps (default 128). |
-| Saved on disk | Under `%LOCALAPPDATA%\TallyCaster`, `settings.json` stores the bitrates and the still image path; `playlist.json` stores the remaining files, their order and start positions. Media files are referenced, not copied. |
+| Saved on disk | Under `%LOCALAPPDATA%\TallyCaster`, `settings.json` stores the display language, bitrates and still image path; `playlist.json` stores the remaining files, their order and start positions. Media files are referenced, not copied. |
 | Connection details | The ingest URL and stream key stay in memory. A plain `rtmp://` destination requires confirmation; TallyCaster never downgrades RTMPS automatically. |
 
 Detailed or fast-moving footage can exceed the selected bitrate. See the [local FLV and loopback RTMP measurements](spikes/PlayoutProbe/README.md) and the [original design notes (Japanese)](plan/design-teams-rtmp-in-1.md).
 
 ## Preview the guide
 
-Read the [Japanese guide](docs/README.md) on GitHub, or use Python 3 to preview it with search and image zoom. Run this command from the repository root, open [the local guide](http://127.0.0.1:8000/), and press `Ctrl+C` to stop the server.
+Read the [English guide](https://tokawa-ms.github.io/TallyCaster/en/) or [Japanese guide](https://tokawa-ms.github.io/TallyCaster/) on GitHub Pages. Use the link at the top right of a chapter to change languages. The Markdown sources are in [docs/en](docs/en/README.md) and [docs](docs/README.md). To preview the guide locally, run this command from the repository root with Python 3, open [the English guide](http://127.0.0.1:8000/en/), and press `Ctrl+C` to stop the server.
 
 ```powershell
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-The `docs` directory includes Docsify and its plugins. If GitHub Pages is available, publish `/docs` from the branch containing the guide. No build is required.
+The `docs` directory includes Docsify and its plugins. GitHub Pages publishes `/docs` from `main`. No build is required.
 
 ## License
 
 TallyCaster's source code is released under the [MIT License](LICENSE). Bundled components such as the FFmpeg libraries remain under their own licenses; the [third-party notices](THIRD-PARTY-NOTICES.md) list them with their terms.
 
-TallyCaster uses libraries from the [FFmpeg project](https://ffmpeg.org/) under the [LGPL version 2.1 or later](licenses/FFmpeg/COPYING.LGPLv2.1). The [v0.2.4 distributions](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.2.4) include the corresponding FFmpeg source at `sources\FFmpeg-n8.1.3.tar.gz` and the build configuration and scripts in `eng\media`, relative to the application directory. Replacement with interface-compatible FFmpeg DLLs is not restricted.
+TallyCaster uses libraries from the [FFmpeg project](https://ffmpeg.org/) under the [LGPL version 2.1 or later](licenses/FFmpeg/COPYING.LGPLv2.1). The [v0.3.0 distributions](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.0) include the corresponding FFmpeg source at `sources\FFmpeg-n8.1.3.tar.gz` and the build configuration and scripts in `eng\media`, relative to the application directory. Replacement with interface-compatible FFmpeg DLLs is not restricted.
 
 The guide includes Docsify and its plugins. See the [Docsify license](docs/vendor/docsify-5.1.0/LICENSE) and [bundled dependency notices](docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md).

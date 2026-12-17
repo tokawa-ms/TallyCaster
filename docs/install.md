@@ -4,12 +4,12 @@ Windows 11 x64 の PC で、インストールして使う **MSI 版**か、フ�
 
 ## ダウンロードする
 
-[GitHub Releases の v0.2.4](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.2.4) を開き、**Assets** から必要なファイルを選びます。リポジトリを閲覧できる GitHub アカウントでサインインしてください。
+[GitHub Releases の v0.3.0](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.0) を開き、**Assets** から必要なファイルを選びます。GitHub へのサインインは不要です。
 
 | ファイル | 用途 |
 | --- | --- |
-| `TallyCaster-0.2.4-win-x64.msi` | Windows Installer でインストール・更新する |
-| `TallyCaster-0.2.4-win-x64.zip` | インストールせずに使う |
+| `TallyCaster-0.3.0-win-x64.msi` | Windows Installer でインストール・更新する |
+| `TallyCaster-0.3.0-win-x64.zip` | インストールせずに使う |
 | 同名の `.sha256` | ダウンロードしたファイルのハッシュ値を照合する。起動用ではありません。 |
 
 どちらも .NET 10 Desktop Runtime を同梱しています。Windows の N エディションでは、あらかじめ Media Feature Pack を追加してください。
@@ -18,7 +18,7 @@ TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 �
 
 ## MSI 版を使う
 
-1. MSI を実行し、管理者権限でインストールします。v0.2.4 の MSI は未署名です。組織でインストールを制限している場合は管理者に確認してください。
+1. MSI を実行し、管理者権限でインストールします。v0.3.0 の MSI は未署名です。組織でインストールを制限している場合は管理者に確認してください。
 2. スタートメニューから **TallyCaster** を起動します。
 3. 起動時の映像・音声処理の確認が終わるまで待ちます。警告が残る場合は [起動時の対処](help.md) を確認します。
 
@@ -28,7 +28,15 @@ TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 �
 
 ZIP を右クリックして **「すべて展開」** を選び、展開先の `TallyCaster.exe` を起動します。EXE だけを別の場所に移さず、同じフォルダーの DLL なども一緒に置いてください。
 
-ZIP 版から MSI 版に移る場合は初回インストールになります。元の展開フォルダーは残ります。同じ Windows ユーザーなら、画質設定や未送出のキューを引き継げます。メディアプールも残すには、先に [JSON に保存](show.md) してください。
+ZIP 版から MSI 版に移る場合は初回インストールになります。元の展開フォルダーは残ります。同じ Windows ユーザーなら、表示言語、画質設定、静止画のパスと未送出のキューを引き継げます。メディアプールも残すには、先に [JSON に保存](show.md) してください。
+
+## 表示言語を変更する
+
+初回起動時と v0.2.x からの更新直後は日本語で表示されます。タブと同じ高さにある右端の **「表示言語」** で **English** を選ぶと、すぐに表示が変わります。日本語に戻すには **Language → 日本語** を選びます。
+
+![タブの右側にある表示言語の選択欄](assets/screens/language.png)
+
+配信中も変更できます。再生位置やキュー、入力した接続情報は変わりません。次回は選択した言語で起動します。ガイド右上の言語リンクは、ガイドだけを切り替えます。
 
 ---
 

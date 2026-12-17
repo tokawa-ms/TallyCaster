@@ -7,9 +7,13 @@ using TallyCaster.Core;
 namespace TallyCaster.App.ViewModels;
 
 /// <summary>A bitrate in a drop-down. The label carries the regional digit grouping and the default marker.</summary>
-public sealed record BitrateChoice(int Kbps, bool IsDefault)
+public sealed class BitrateChoice(int kbps, bool isDefault) : ObservableObject
 {
+    public int Kbps { get; } = kbps;
+    public bool IsDefault { get; } = isDefault;
     public string Label => IsDefault ? UiText.Format("Settings_DefaultChoice", UiText.Kbps(Kbps)) : UiText.Kbps(Kbps);
+
+    internal void RefreshLanguage() => OnPropertyChanged(nameof(Label));
 
     public override string ToString() => Label;
 }
@@ -29,15 +33,18 @@ public sealed class StreamingSettingsViewModel : ObservableObject
     private IngestTarget? _applied;
     private string _appliedUrlText = string.Empty;
     private string _appliedKeyText = string.Empty;
-    private string? _errorText;
+    private IngestTargetError _error;
+    private string _uiLanguage;
     private string? _saveErrorText;
     private bool _canEdit = true;
     private BitrateChoice _video;
     private BitrateChoice _audio;
     private string? _stillErrorText;
 
-    public StreamingSettingsViewModel(PlayoutController controller, SettingsStore store, IUserPrompt prompt, string? stillImagePath = null)
+    public StreamingSettingsViewModel(PlayoutController controller, SettingsStore store, IUserPrompt prompt,
+        string? stillImagePath = null, string uiLanguage = "ja")
     {
+        _uiLanguage = uiLanguage;
         _controller = controller;
         _store = store;
         _prompt = prompt;
@@ -55,6 +62,30 @@ public sealed class StreamingSettingsViewModel : ObservableObject
     internal event Action<IngestTargetError>? ValidationFailed;
     internal event Action? SaveFailed;
     internal event Action? PlaintextApplied;
+    internal event Action<string>? LanguageChanged;
+
+    public string UiLanguage
+    {
+        get => _uiLanguage;
+        set
+        {
+            if (value is not ("ja" or "en")) throw new ArgumentOutOfRangeException(nameof(value));
+            if (!Set(ref _uiLanguage, value)) return;
+            LanguageChanged?.Invoke(value);
+            SaveSettings();
+        }
+    }
+
+    internal void RefreshLanguage()
+    {
+        foreach (var choice in VideoChoices) choice.RefreshLanguage();
+        foreach (var choice in AudioChoices) choice.RefreshLanguage();
+        OnPropertyChanged(nameof(UplinkText));
+        OnPropertyChanged(nameof(AppliedText));
+        OnPropertyChanged(nameof(LockedText));
+        OnPropertyChanged(nameof(ErrorText));
+        if (StillErrorText is not null) StillErrorText = UiText.Get("Still_LoadFailed");
+    }
 
     public IReadOnlyList<BitrateChoice> VideoChoices { get; }
 
@@ -119,11 +150,7 @@ public sealed class StreamingSettingsViewModel : ObservableObject
         && (!string.Equals(_serverUrl, _appliedUrlText, StringComparison.Ordinal)
             || !string.Equals(_streamKey, _appliedKeyText, StringComparison.Ordinal));
 
-    public string? ErrorText
-    {
-        get => _errorText;
-        private set => Set(ref _errorText, value);
-    }
+    public string? ErrorText => _error == IngestTargetError.None ? null : UiText.Describe(_error);
 
     public string? SaveErrorText
     {
@@ -187,7 +214,7 @@ public sealed class StreamingSettingsViewModel : ObservableObject
         IngestTargetError error = IngestTarget.TryCreate(_serverUrl, _streamKey, out IngestTarget? target);
         if (error != IngestTargetError.None || target is null)
         {
-            ErrorText = UiText.Describe(error);
+            Set(ref _error, error, nameof(ErrorText));
             ValidationFailed?.Invoke(error);
             Commit(null);
             return;
@@ -200,7 +227,7 @@ public sealed class StreamingSettingsViewModel : ObservableObject
 
         if (Commit(target))
         {
-            ErrorText = null;
+            Set(ref _error, IngestTargetError.None, nameof(ErrorText));
             if (target.IsPlaintext)
             {
                 PlaintextApplied?.Invoke();
@@ -260,7 +287,7 @@ public sealed class StreamingSettingsViewModel : ObservableObject
     {
         try
         {
-            _store.Save(Quality, StillImagePath);
+            _store.Save(Quality, StillImagePath, UiLanguage);
             SaveErrorText = null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

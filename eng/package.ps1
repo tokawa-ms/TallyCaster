@@ -10,7 +10,7 @@ Set-StrictMode -Version Latest
 $root = Split-Path -Parent $PSScriptRoot
 $version = ([xml](Get-Content -Raw (Join-Path $root 'Directory.Build.props'))).Project.PropertyGroup.Version
 $publish = Join-Path $root "artifacts\release\TallyCaster-$version-win-x64"
-foreach ($file in 'TallyCaster.exe', 'TallyCaster.dll', 'TallyCaster.Media.dll', 'TallyCaster.Core.dll', 'ja\TallyCaster.resources.dll') {
+foreach ($file in 'TallyCaster.exe', 'TallyCaster.dll', 'TallyCaster.Media.dll', 'TallyCaster.Core.dll', 'en\TallyCaster.resources.dll') {
     if ((Get-Item (Join-Path $publish $file)).VersionInfo.FileVersion -ne "$version.0") {
         throw "Wrong version of $file in $publish."
     }
