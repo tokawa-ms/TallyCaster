@@ -1,0 +1,149 @@
+:root {
+  --ink: #152e39;
+  --mint: #63d6c1;
+  --coral: #ff705d;
+  --theme-color: #076b66;
+  --color-text: #28424c;
+  --strong-color: var(--ink);
+  --font-family: "Yu Gothic Medium", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --font-family-mono: "Cascadia Mono", Consolas, monospace;
+  --font-weight: 400;
+  --heading-font-weight: 700;
+  --heading-line-height: 1.45;
+  --line-height: 1.85;
+  --content-max-width: 880px;
+  --content-margin-inline: clamp(28px, 5vw, 62px);
+  --link-color: var(--theme-color);
+  --border-color: #d7e2e4;
+  --border-radius: 6px;
+  --blockquote-color: var(--ink);
+  --blockquote-bg: #eef8f6;
+  --blockquote-padding: 1rem 1.25rem;
+  --sidebar-width: min(18rem, 83vw);
+  --sidebar-bg: var(--ink);
+  --sidebar-border-color: #254958;
+  --sidebar-name-color: #fff;
+  --sidebar-name-font-family: Bahnschrift, "Avenir Next", sans-serif;
+  --sidebar-name-font-size: 1.55rem;
+  --sidebar-color: #d7e6ea;
+  --sidebar-link-color: #eaf0f2;
+  --sidebar-link-color-active: var(--mint);
+  --sidebar-link-spacing: .55em;
+  --sidebar-font-size: .94rem;
+  --sidebar-group-spacing: .9rem;
+  --sidebar-toggle-height: 46px;
+  --sidebar-toggle-width: 26px;
+  --sidebar-toggle-alignment: start;
+  --sidebar-toggle-bg: var(--ink);
+  --sidebar-toggle-color: var(--mint);
+}
+
+.sidebar .app-name-link {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  letter-spacing: .01em;
+}
+.sidebar .app-name-link::before {
+  content: "";
+  width: 42px;
+  height: 42px;
+  background: url("assets/tallycaster.svg") center / contain;
+  border: 1px solid #42707c;
+  border-radius: 10px;
+}
+.sidebar .search {
+  --plugin-search-margin: 1rem 1.25rem;
+  --plugin-search-input-bg: #f7fbfc;
+  --plugin-search-input-color: var(--ink);
+  --color-mono-2: #41616c;
+  --color-mono-6: #c2d9dd;
+  --link-underline-color-hover: var(--mint);
+}
+.sidebar-nav .group > p {
+  color: #99c2cb;
+  font-size: .8rem;
+  letter-spacing: .12em;
+}
+.sidebar-nav li > a:hover, .sidebar .search a:hover { color: var(--mint); }
+.sidebar-nav li > a.page-link {
+  padding-inline: .65rem;
+  margin: 0 .75rem 0 -.65rem;
+}
+.sidebar-nav li.active > a.page-link {
+  background: #214854;
+  box-shadow: inset 3px 0 var(--mint);
+}
+.sidebar-nav .section-link { font-size: .87rem; }
+.sidebar-toggle-button span { width: 14px; height: 2px; }
+
+.markdown-section {
+  overflow-wrap: anywhere;
+  padding-bottom: 5rem;
+}
+.markdown-section::before {
+  content: "TALLYCASTER   /   v0.2.4";
+  display: block;
+  color: #34606a;
+  font: 700 .8rem/1.4 var(--font-family-mono);
+  letter-spacing: .09em;
+  padding-left: 1.25rem;
+  background:
+    radial-gradient(circle, var(--coral) 4px, transparent 5px) left center / 10px 10px no-repeat,
+    repeating-linear-gradient(90deg, #93b2b8 0 1px, transparent 1px 10px) right center / 28% 9px no-repeat;
+}
+.markdown-section h1 {
+  font-size: clamp(1.65rem, 4vw, 2.45rem);
+  letter-spacing: -.025em;
+  padding-top: .55rem;
+  margin-bottom: 1rem;
+}
+.markdown-section h1 + p { font-size: 1.08rem; }
+.markdown-section h2 {
+  margin: 2.6rem 0 1rem;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 0;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+}
+.markdown-section a { text-underline-offset: .23em; }
+.markdown-section p > img {
+  display: block;
+  margin: 1.5rem auto;
+  border-radius: var(--border-radius);
+  box-shadow: 0 0 0 1px #c8d9dd, 0 6px 20px #152e3910;
+}
+.markdown-section ol > li::marker {
+  color: var(--theme-color);
+  font-weight: bold;
+}
+.markdown-section li + li { margin-top: .55em; }
+.markdown-section th { background: #eaf0f2; }
+.markdown-section td { vertical-align: top; }
+.markdown-section td:first-child { min-width: 7em; }
+.markdown-section hr + p { text-align: right; }
+
+@media (max-width: 640px) {
+  :root {
+    --sidebar-toggle-width: 46px;
+    --sidebar-toggle-height: 46px;
+    --sidebar-toggle-margin-block: 0;
+    --content-margin-inline: 20px;
+    --scroll-padding-top: 62px;
+  }
+  body.sticky::before {
+    content: "TallyCaster   /   操作ガイド";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-app-nav);
+    background: var(--ink);
+    color: white;
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: var(--sidebar-toggle-height);
+    padding-left: 3.25rem;
+  }
+  .sidebar-toggle { width: var(--sidebar-toggle-width); bottom: auto; }
+  .markdown-section { margin-top: 4.5rem; }
+  .markdown-section table { font-size: .9rem; }
+}
