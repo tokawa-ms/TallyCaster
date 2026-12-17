@@ -2,7 +2,7 @@
 
 ![バージョン 0.2.4、Windows 11 x64、.NET 10、RTMP／RTMPS](docs/assets/badges.svg)
 
-日本語 · [English](README-en.md)
+日本語 · [English](README-en.md) · [画面で見る操作ガイド（v0.2.4）](docs/README.md)
 
 TallyCaster は、手元の MP4 動画を Microsoft Teams 会議の RTMP-In に送出する Windows アプリです。例えば、開会前の案内、本編、休憩映像を番組順に並べ、それぞれ指定した位置から再生できます。素材が切り替わっても会議への接続とエンコーダーは維持されます。実際の Teams 会議で、RTMP-In への取り込みと会議内での受信を確認しています。
 
@@ -72,6 +72,20 @@ dotnet run --project src\TallyCaster.App
 
 動きの激しい素材では実測ビットレートが設定を上回る場合があります。[ローカル FLV・ループバック RTMP の検証記録](spikes/PlayoutProbe/README.md)に測定条件と結果があります。メディア処理の構成は[初期設計書](plan/design-teams-rtmp-in-1.md)を参照してください。
 
+## 操作ガイドのプレビュー
+
+GitHub では [操作ガイド](docs/README.md) から各章を読めます。検索と画像拡大を使うには、Python 3 がある PC でリポジトリのルートから次のコマンドを実行し、[ローカルのガイド](http://127.0.0.1:8000/) を開きます。終了するには `Ctrl+C` を押します。
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Docsify とプラグインは `docs` に同梱しています。GitHub Pages を利用できる場合は、公開元にガイドを含むブランチの `/docs` を指定します。ビルドは不要です。
+
 ## ライセンス
 
 TallyCaster のソースコードは [MIT License](LICENSE) で公開しています。同梱する FFmpeg などのコンポーネントには、それぞれのライセンスが適用されます。対象と条件は[サードパーティ表記](THIRD-PARTY-NOTICES.md)にまとめています。
+
+TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 以降](licenses/FFmpeg/COPYING.LGPLv2.1)で使用しています。[v0.2.4 の配布物](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.2.4)には、アプリのフォルダー内の `sources\FFmpeg-n8.1.3.tar.gz` に対応する FFmpeg のソース、`eng\media` にビルド設定・スクリプトを同梱しています。互換性のある FFmpeg DLL への差し替えは制限していません。
+
+操作ガイドに同梱する Docsify とプラグインについては、[Docsify のライセンス](docs/vendor/docsify-5.1.0/LICENSE)と[内包ライブラリの表記](docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md)を参照してください。

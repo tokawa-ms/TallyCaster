@@ -2,7 +2,7 @@
 
 ![Version 0.2.4, Windows 11 x64, .NET 10, RTMP / RTMPS](docs/assets/badges.svg)
 
-[日本語](README.md) · English
+[日本語](README.md) · English · [Illustrated guide (v0.2.4, Japanese)](docs/README.md)
 
 TallyCaster plays local MP4 files into a Microsoft Teams meeting through RTMP-In. An operator can line up an opening announcement, a talk and a break video, each with its own start position. Switching clips keeps the same meeting connection and encoders running. Ingest through RTMP-In and playback inside the meeting have been confirmed in a real Teams meeting.
 
@@ -72,6 +72,20 @@ To package a release, publish a self-contained `win-x64` Release build to `artif
 
 Detailed or fast-moving footage can exceed the selected bitrate. See the [local FLV and loopback RTMP measurements](spikes/PlayoutProbe/README.md) and the [original design notes (Japanese)](plan/design-teams-rtmp-in-1.md).
 
+## Preview the guide
+
+Read the [Japanese guide](docs/README.md) on GitHub, or use Python 3 to preview it with search and image zoom. Run this command from the repository root, open [the local guide](http://127.0.0.1:8000/), and press `Ctrl+C` to stop the server.
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+The `docs` directory includes Docsify and its plugins. If GitHub Pages is available, publish `/docs` from the branch containing the guide. No build is required.
+
 ## License
 
 TallyCaster's source code is released under the [MIT License](LICENSE). Bundled components such as the FFmpeg libraries remain under their own licenses; the [third-party notices](THIRD-PARTY-NOTICES.md) list them with their terms.
+
+TallyCaster uses libraries from the [FFmpeg project](https://ffmpeg.org/) under the [LGPL version 2.1 or later](licenses/FFmpeg/COPYING.LGPLv2.1). The [v0.2.4 distributions](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.2.4) include the corresponding FFmpeg source at `sources\FFmpeg-n8.1.3.tar.gz` and the build configuration and scripts in `eng\media`, relative to the application directory. Replacement with interface-compatible FFmpeg DLLs is not restricted.
+
+The guide includes Docsify and its plugins. See the [Docsify license](docs/vendor/docsify-5.1.0/LICENSE) and [bundled dependency notices](docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md).
