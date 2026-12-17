@@ -65,3 +65,7 @@ The `docs` directory includes Docsify and its plugins. If GitHub Pages is availa
 ## License
 
 TallyCaster's source code is released under the [MIT License](LICENSE). Bundled components such as the FFmpeg libraries remain under their own licenses; the [third-party notices](THIRD-PARTY-NOTICES.md) list them with their terms.
+
+TallyCaster uses libraries from the [FFmpeg project](https://ffmpeg.org/) under the [LGPL version 2.1 or later](licenses/FFmpeg/COPYING.LGPLv2.1). The [v0.2.4 distributions](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.2.4) include the corresponding FFmpeg source at `sources\FFmpeg-n8.1.3.tar.gz` and the build configuration and scripts in `eng\media`, relative to the application directory. Replacement with interface-compatible FFmpeg DLLs is not restricted.
+
+The guide includes Docsify and its plugins. See the [Docsify license](docs/vendor/docsify-5.1.0/LICENSE) and [bundled dependency notices](docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md).

@@ -14,6 +14,8 @@ Windows 11 x64 の PC で、インストールして使う **MSI 版**か、フ�
 
 どちらも .NET 10 Desktop Runtime を同梱しています。Windows の N エディションでは、あらかじめ Media Feature Pack を追加してください。
 
+TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 以降](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)で使用しています。MSI・ZIP のどちらにも、アプリのフォルダー内に対応するソース `sources\FFmpeg-n8.1.3.tar.gz`、ビルド設定・スクリプト `eng\media`、ライセンス本文 `licenses\FFmpeg` を同梱しています。GitHub が自動生成する「Source code (zip)」ではなく、上記の MSI または ZIP に含まれる FFmpeg のソースを使用してください。
+
 ## MSI 版を使う
 
 1. MSI を実行し、管理者権限でインストールします。v0.2.4 の MSI は未署名です。組織でインストールを制限している場合は管理者に確認してください。

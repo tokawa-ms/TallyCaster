@@ -65,3 +65,7 @@ Docsify とプラグインは `docs` に同梱しています。GitHub Pages を
 ## ライセンス
 
 TallyCaster のソースコードは [MIT License](LICENSE) で公開しています。同梱する FFmpeg などのコンポーネントには、それぞれのライセンスが適用されます。対象と条件は[サードパーティ表記](THIRD-PARTY-NOTICES.md)にまとめています。
+
+TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 以降](licenses/FFmpeg/COPYING.LGPLv2.1)で使用しています。[v0.2.4 の配布物](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.2.4)には、アプリのフォルダー内の `sources\FFmpeg-n8.1.3.tar.gz` に対応する FFmpeg のソース、`eng\media` にビルド設定・スクリプトを同梱しています。互換性のある FFmpeg DLL への差し替えは制限していません。
+
+操作ガイドに同梱する Docsify とプラグインについては、[Docsify のライセンス](docs/vendor/docsify-5.1.0/LICENSE)と[内包ライブラリの表記](docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md)を参照してください。
