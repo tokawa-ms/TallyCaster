@@ -23,7 +23,7 @@ The libraries are built without GPL, nonfree or version 3 components and contain
 
 To rebuild the libraries, run `pwsh -NoProfile -File eng/media/build.ps1`. The script fetches the source above, cross-compiles it with mingw-w64 in WSL, stops if the configuration would include any of the components excluded above, and records the result in the lock file. `-Verify` checks existing DLLs against the lock file. The native bridge (`TallyCaster.MediaBridge.dll`) is compiled against FFmpeg's public headers and links to the DLLs dynamically, so they can be replaced with another build of the same major versions.
 
-The v0.2.4 ZIP and MSI distributions include the corresponding FFmpeg source in `sources/FFmpeg-n8.1.3.tar.gz`, the build scripts and configuration in `eng/media/`, and the license texts in `licenses/FFmpeg/`, relative to the application directory. These files are included in both downloads on the [v0.2.4 release page](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.2.4). GitHub's automatically generated TallyCaster source archives are not a substitute for the FFmpeg source archive.
+The v0.3.0 ZIP and MSI distributions include the corresponding FFmpeg source in `sources/FFmpeg-n8.1.3.tar.gz`, the build scripts and configuration in `eng/media/`, and the license texts in `licenses/FFmpeg/`, relative to the application directory. These files are included in both downloads on the [v0.3.0 release page](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.0). GitHub's automatically generated TallyCaster source archives are not a substitute for the FFmpeg source archive.
 
 ## mingw-w64 runtime and GCC support library
 
