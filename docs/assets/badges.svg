@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="490" height="26" viewBox="0 0 490 26" role="img" aria-label="Version 0.3.0 · Windows 11 x64 · .NET 10 · RTMP / RTMPS">
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="26" viewBox="0 0 490 26" role="img" aria-label="Version 0.3.1 · Windows 11 x64 · .NET 10 · RTMP / RTMPS">
   <g font-family="Segoe UI,Arial,sans-serif" font-size="13" text-anchor="middle">
-    <rect width="105" height="26" rx="5" fill="#245665"/><text x="52" y="18" fill="white">Version 0.3.0</text>
+    <rect width="105" height="26" rx="5" fill="#245665"/><text x="52" y="18" fill="white">Version 0.3.1</text>
     <rect x="113" width="126" height="26" rx="5" fill="#e3eeef"/><text x="176" y="18" fill="#173742">Windows 11 x64</text>
     <rect x="247" width="79" height="26" rx="5" fill="#e3eeef"/><text x="286" y="18" fill="#173742">.NET 10</text>
     <rect x="334" width="147" height="26" rx="5" fill="#dbf2eb"/><text x="407" y="18" fill="#14463b">RTMP / RTMPS</text>

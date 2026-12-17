@@ -79,6 +79,56 @@ public sealed partial class LocalizationTests
         Assert.Equal(expected, UiText.Get("Action_Take"));
     }
 
+    [Theory]
+    [InlineData("ja-JP", "en-US", "ja")]
+    [InlineData("ja", "fr-FR", "ja")]
+    [InlineData("en-US", "ja-JP", "en")]
+    [InlineData("fr-FR", "ja-JP", "en")]
+    [InlineData("zh-CN", "en-US", "en")]
+    public async Task FirstRun_UsesWindowsDisplayLanguageNotRegionalFormat(string display, string format, string expected)
+    {
+        using var scope = CultureScope.Use(format);
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(display);
+        await using var app = new AppHarness();
+
+        app.Store.Load(out _, out string language);
+        Assert.Equal(expected, language);
+        Assert.Equal(expected, app.Settings.UiLanguage);
+        Assert.Equal(format, CultureInfo.CurrentCulture.Name);
+    }
+
+    [Theory]
+    [InlineData("ja-JP", """{"uiLanguage":"en"}""", "en")]
+    [InlineData("en-GB", """{"uiLanguage":"ja"}""", "ja")]
+    [InlineData("de-DE", """{"videoBitrateKbps":1500}""", "en")]
+    [InlineData("ko-KR", """{"uiLanguage":"fr"}""", "en")]
+    [InlineData("fr-FR", "not json", "en")]
+    public async Task Startup_PrefersValidSavedLanguageOtherwiseUsesDisplayLanguage(string display, string json, string expected)
+    {
+        using var scope = CultureScope.Use(display);
+        await using var app = new AppHarness();
+        Directory.CreateDirectory(Path.GetDirectoryName(app.Store.FilePath)!);
+        File.WriteAllText(app.Store.FilePath, json);
+
+        app.Store.Load(out _, out string language);
+
+        Assert.Equal(expected, language);
+    }
+
+    [Fact]
+    public async Task SavingQuality_DoesNotPinTheAutomaticLanguage()
+    {
+        using var scope = CultureScope.Use("ja-JP");
+        await using var app = new AppHarness();
+        app.Settings.SelectedVideo = app.Settings.VideoChoices[0];
+
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("fr-FR");
+        var quality = new SettingsStore(app.Store.FilePath).Load(out _, out string language);
+
+        Assert.Equal("en", language);
+        Assert.Equal(app.Settings.Quality, quality);
+    }
+
     [Fact]
     public async Task LanguageChange_UpdatesDetachedMenuWithoutReopeningWindow()
     {

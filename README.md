@@ -1,8 +1,8 @@
 ![TallyCaster](docs/assets/banner.svg)
 
-![バージョン 0.3.0、Windows 11 x64、.NET 10、RTMP／RTMPS](docs/assets/badges.svg)
+![バージョン 0.3.1、Windows 11 x64、.NET 10、RTMP／RTMPS](docs/assets/badges.svg)
 
-日本語 · [English](README-en.md) · [操作ガイド](https://tokawa-ms.github.io/TallyCaster/) · [ダウンロード（v0.3.0）](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.0)
+日本語 · [English](README-en.md) · [操作ガイド](https://tokawa-ms.github.io/TallyCaster/) · [ダウンロード（v0.3.1）](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.1)
 
 TallyCaster は、手元の MP4 動画を Microsoft Teams 会議の RTMP-In に送出する Windows アプリです。例えば、開会前の案内、本編、休憩映像を番組順に並べ、それぞれ指定した位置から再生できます。素材が切り替わっても会議への接続とエンコーダーは維持されます。実際の Teams 会議で、RTMP-In への取り込みと会議内での受信を確認しています。
 
@@ -10,15 +10,17 @@ TallyCaster は、手元の MP4 動画を Microsoft Teams 会議の RTMP-In に�
 
 ## インストールと更新
 
-[GitHub Releases](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.0) の **Assets** から MSI または ZIP をダウンロードします。各ファイルの SHA-256 も公開しています。MSI は未署名です。
+[GitHub Releases](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.1) の **Assets** から MSI または ZIP をダウンロードします。各ファイルの SHA-256 も公開しています。MSI は未署名です。
 
-Windows 11 x64 で `TallyCaster-0.3.0-win-x64.msi` を実行し、管理者権限でインストールします。スタートメニューから TallyCaster を起動できます。更新時は配信を停止してアプリを閉じ、新しいバージョンの MSI を実行してください。旧版を先に削除する必要はありません。古いバージョンへの上書きはできません。
+Windows 11 x64 で `TallyCaster-0.3.1-win-x64.msi` を実行し、管理者権限でインストールします。スタートメニューから TallyCaster を起動できます。更新時は配信を停止してアプリを閉じ、新しいバージョンの MSI を実行してください。旧版を先に削除する必要はありません。古いバージョンへの上書きはできません。
 
 インストールせずに使う場合は、ZIP をすべて展開して `TallyCaster.exe` を起動します。ZIP 版から MSI 版に移る場合は初回インストールとなり、展開済みのフォルダーは残ります。同じ Windows ユーザーなら、表示言語、画質設定、静止画のパスと未送出のキューを引き継げます。メディアプールも残すには終了前に JSON に保存してください。
 
 ## 表示言語を変更する
 
-初回起動時と v0.2.x からの更新直後は、Windows の表示言語にかかわらず日本語で開きます。タブの右端にある「表示言語」で **English** を選ぶと、すぐに英語に切り替わります。戻すときは **Language → 日本語** を選びます。配信やキューはそのままで、次回も選択した言語で起動します。数値の区切りは Windows の地域設定に従います。
+表示言語が未設定の場合、Windows の表示言語が日本語なら日本語、それ以外なら英語で起動します。v0.3.0 で保存済みの言語がある場合は、更新後もその設定が優先されます。
+
+タブの右端で **「表示言語」→ English** または **Language → 日本語** を選ぶと、配信やキューを維持したまますぐに切り替わります。次回も選択した言語で起動します。数値の区切りは Windows の地域設定に従います。
 
 ## 最初の配信
 
@@ -94,6 +96,6 @@ Docsify とプラグインは `docs` に同梱しています。公開元は `ma
 
 TallyCaster のソースコードは [MIT License](LICENSE) で公開しています。同梱する FFmpeg などのコンポーネントには、それぞれのライセンスが適用されます。対象と条件は[サードパーティ表記](THIRD-PARTY-NOTICES.md)にまとめています。
 
-TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 以降](licenses/FFmpeg/COPYING.LGPLv2.1)で使用しています。[v0.3.0 の配布物](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.0)には、アプリのフォルダー内の `sources\FFmpeg-n8.1.3.tar.gz` に対応する FFmpeg のソース、`eng\media` にビルド設定・スクリプトを同梱しています。互換性のある FFmpeg DLL への差し替えは制限していません。
+TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 以降](licenses/FFmpeg/COPYING.LGPLv2.1)で使用しています。[v0.3.1 の配布物](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.1)には、アプリのフォルダー内の `sources\FFmpeg-n8.1.3.tar.gz` に対応する FFmpeg のソース、`eng\media` にビルド設定・スクリプトを同梱しています。互換性のある FFmpeg DLL への差し替えは制限していません。
 
 操作ガイドに同梱する Docsify とプラグインについては、[Docsify のライセンス](docs/vendor/docsify-5.1.0/LICENSE)と[内包ライブラリの表記](docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md)を参照してください。

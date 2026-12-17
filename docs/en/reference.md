@@ -1,6 +1,6 @@
 # Formats and local data
 
-TallyCaster v0.3.0 sends 720p video at 30 fps regardless of the input resolution or frame rate.
+TallyCaster v0.3.1 sends 720p video at 30 fps regardless of the input resolution or frame rate.
 
 ## Supported input
 
@@ -29,13 +29,13 @@ Enter `%LOCALAPPDATA%\TallyCaster` in the File Explorer address bar to find the 
 
 | File | Contents |
 | --- | --- |
-| `settings.json` | Display language (`uiLanguage`: `ja` or `en`), video and audio bitrates, still image path |
+| `settings.json` | Selected display language (`uiLanguage`: `ja` or `en`, omitted if unset), video and audio bitrates, still image path |
 | `playlist.json` | Remaining queue paths, order and start positions |
 | Named JSON file | The media pool and remaining queue at the time you [saved the show](show.md), in the location you chose |
 
 TallyCaster does not copy the media. The ingest URL and stream key stay in memory and are never written to these files.
 
-Japanese is the default when no display language has been saved. Numbers follow Windows regional settings. Automatic playout starts enabled each time you launch the app.
+If `uiLanguage` is absent or unsupported, TallyCaster checks the Windows display language at startup. It uses Japanese for Japanese Windows and English otherwise. Changing only the bitrate or still image does not lock in a language. Numbers follow Windows regional settings. Automatic playout starts enabled each time you launch the app.
 
 ---
 
