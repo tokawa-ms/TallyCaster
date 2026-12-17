@@ -1,3 +1,5 @@
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using TallyCaster.App.Localization;
 using TallyCaster.App.ViewModels;
 using TallyCaster.Core;
@@ -9,6 +11,58 @@ namespace TallyCaster.Tests.App;
 public sealed class StreamingSettingsViewModelTests
 {
     private readonly MediaAsset _a = TestAssets.Create("A", TimeSpan.FromMinutes(5));
+
+    [Theory]
+    [InlineData(".bmp")]
+    [InlineData(".jpg")]
+    [InlineData(".png")]
+    public async Task ConfiguredStill_IsPreloadedLetterboxedAndRetainedAcrossAutomaticTakes(string extension)
+    {
+        await using var app = new AppHarness();
+        string folder = Directory.CreateDirectory(Path.GetDirectoryName(app.Store.FilePath)!).FullName;
+        string path = Path.Combine(folder, "cover" + extension);
+        var image = BitmapSource.Create(2, 2, 96, 96, PixelFormats.Bgr24, null,
+            new byte[] { 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255 }, 6);
+        BitmapEncoder encoder = extension switch
+        {
+            ".jpg" => new JpegBitmapEncoder(),
+            ".png" => new PngBitmapEncoder(),
+            _ => new BmpBitmapEncoder(),
+        };
+        encoder.Frames.Add(BitmapFrame.Create(image));
+        using (var file = File.Create(path)) encoder.Save(file);
+        app.Prompt.Files.Add(path);
+        app.Settings.SelectStillCommand.Execute(null);
+        Assert.Null(app.Settings.StillErrorText);
+        app.Settings.SelectedVideo = app.Settings.VideoChoices[0];
+        app.Store.Load(out string? saved);
+        Assert.Equal(path, saved);
+        var restored = new StreamingSettingsViewModel(app.Controller, app.Store, app.Prompt, saved);
+        Assert.NotNull(restored.Still);
+        File.Delete(path);
+        app.Settings.SelectStillCommand.Execute(null);
+        Assert.NotNull(app.Settings.StillErrorText);
+
+        var program = app.Main.Program;
+        Assert.False(program.StillCommand.CanExecute(null));
+        await app.GoLiveAsync(_a);
+        await app.Main.Playlist.EnqueueAsync(TestAssets.Create("B", TimeSpan.FromSeconds(30)), TimeSpan.Zero);
+        program.FadeCommand.Execute(null);
+        program.StillCommand.Execute(null);
+        var session = Assert.Single(app.Engine.Sessions);
+        ProgramStill still = Assert.IsType<ProgramStill>(session.Emergency.Still);
+        Assert.Equal(16, still.Pixels.Span[279]);
+        Assert.InRange(still.Pixels.Span[280], (byte)61, (byte)64);
+        Assert.False(program.FadeCommand.CanExecute(null));
+        session.Raise(ProgramEventKind.EndOfMedia);
+        await TestAssets.Eventually(() => app.Main.Playlist.IsEmpty);
+        Assert.Same(still, session.Emergency.Still);
+        program.StillCommand.Execute(null);
+        Assert.Null(session.Emergency.Still);
+        Assert.True(session.Emergency.FadeToBlack);
+        program.FadeCommand.Execute(null);
+        Assert.Equal(EmergencyOutput.Normal, session.Emergency);
+    }
 
     [Fact]
     public async Task Choices_ListReq009ValuesAndMarkTheDefaults()

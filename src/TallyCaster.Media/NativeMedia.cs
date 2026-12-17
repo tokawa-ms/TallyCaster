@@ -115,6 +115,18 @@ internal sealed class ClipReader : IDisposable
 
     public bool WithAudio { get; }
 
+    public static ClipReader OpenVideo(MediaAsset asset)
+    {
+        MediaEngine.VerifyUnchanged(asset);
+        int started = MediaEngine.EnsureMediaFoundation(out int native);
+        if (started != (int)NativeStatus.Ok)
+        {
+            throw new MediaException(MediaError.MediaFoundationUnavailable, native);
+        }
+
+        return Open(asset, withAudio: false);
+    }
+
     /// <summary>Opens the clip. Throws <see cref="MediaException"/>.</summary>
     public static ClipReader Open(MediaAsset asset, bool withAudio)
     {
@@ -173,14 +185,16 @@ internal sealed class ClipReader : IDisposable
     public void Dispose() => _handle.Dispose();
 }
 
-/// <summary>Converts program frames to the 640×360 BGRA monitor format.</summary>
+/// <summary>Converts program frames to BGRA for monitors and thumbnails.</summary>
 internal sealed class MonitorScaler : IDisposable
 {
     private readonly ScalerHandle _handle;
 
-    public MonitorScaler()
+    public MonitorScaler() : this(MonitorFrameSlot.Width, MonitorFrameSlot.Height) { }
+
+    private MonitorScaler(int width, int height)
     {
-        int status = NativeMethods.tcm_scaler_create(MonitorFrameSlot.Width, MonitorFrameSlot.Height, out _handle);
+        int status = NativeMethods.tcm_scaler_create(width, height, out _handle);
         if (status != (int)NativeStatus.Ok)
         {
             _handle.Dispose();
@@ -188,16 +202,29 @@ internal sealed class MonitorScaler : IDisposable
         }
     }
 
-    public unsafe void Render(byte[] nv12, MonitorFrameSlot slot)
+    public void Render(ReadOnlySpan<byte> nv12, MonitorFrameSlot slot)
     {
-        byte[] target = slot.WriteBuffer;
+        Scale(nv12, slot.WriteBuffer, MonitorFrameSlot.Stride);
+        slot.Publish();
+    }
+
+    public static byte[] Thumbnail(ReadOnlySpan<byte> nv12)
+    {
+        using var scaler = new MonitorScaler(MediaEngine.ThumbnailWidth, MediaEngine.ThumbnailHeight);
+        const int stride = MediaEngine.ThumbnailWidth * 4;
+        byte[] pixels = new byte[stride * MediaEngine.ThumbnailHeight];
+        int status = scaler.Scale(nv12, pixels, stride);
+        if (status != (int)NativeStatus.Ok) throw NativeErrors.MediaFailure(status, 0);
+        return pixels;
+    }
+
+    private unsafe int Scale(ReadOnlySpan<byte> nv12, byte[] target, int stride)
+    {
         fixed (byte* source = nv12)
         fixed (byte* bgra = target)
         {
-            _ = NativeMethods.tcm_scaler_to_bgra(_handle, source, bgra, MonitorFrameSlot.Stride);
+            return NativeMethods.tcm_scaler_to_bgra(_handle, source, bgra, stride);
         }
-
-        slot.Publish();
     }
 
     public void Dispose() => _handle.Dispose();
@@ -273,7 +300,7 @@ internal sealed class Publisher : IDisposable
         }
     }
 
-    public unsafe int Write(byte[] nv12, short[] pcm, long frameIndex, bool forceKeyframe, out NativeWriteStats stats, out NativeError error)
+    public unsafe int Write(ReadOnlySpan<byte> nv12, short[] pcm, long frameIndex, bool forceKeyframe, out NativeWriteStats stats, out NativeError error)
     {
         fixed (byte* frame = nv12)
         fixed (short* audio = pcm)

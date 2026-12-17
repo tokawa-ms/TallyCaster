@@ -1,3 +1,5 @@
+using System.IO;
+using System.Text.Json;
 using TallyCaster.App.Localization;
 using TallyCaster.App.Mvvm;
 using TallyCaster.App.Services;
@@ -38,7 +40,8 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
     private string? _recoveryText;
 
     public MainViewModel(
-        PlayoutController controller, SettingsStore store, IUserPrompt prompt, IUiDispatcher ui, MediaServices media)
+        PlayoutController controller, SettingsStore store, IUserPrompt prompt, IUiDispatcher ui, MediaServices media,
+        string? stillImagePath = null)
     {
         _controller = controller;
         _prompt = prompt;
@@ -48,13 +51,16 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         _programSurface = media.ProgramMonitor is null ? null : new FrameSurface(media.ProgramMonitor);
         FrameSurface? previewSurface = media.Preview is null ? null : new FrameSurface(media.Preview.Frames);
 
-        Settings = new StreamingSettingsViewModel(controller, store, prompt);
-        Program = new ProgramMonitorViewModel(controller) { Image = _programSurface?.Bitmap };
+        Settings = new StreamingSettingsViewModel(controller, store, prompt, stillImagePath);
+        Thumbnails = new ThumbnailCache(media.Register);
+        Program = new ProgramMonitorViewModel(controller, () => Settings.Still) { Image = _programSurface?.Bitmap };
         Playlist = new PlaylistViewModel(controller,
             new PlaylistStore(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(store.FilePath)!, "playlist.json")),
-            media.Register, () => IsEngineReady, Logs.PlaylistFailed);
+            media.Register, () => IsEngineReady, Logs.PlaylistFailed, prompt);
         Cue = new CueViewModel(Playlist, media.Preview, previewSurface, ui);
         Pool = new MediaPoolViewModel(media.Register, prompt, asset => Playlist.EnqueueAsync(asset, TimeSpan.Zero));
+        SaveShowCommand = new AsyncRelayCommand(SaveShowAsync);
+        LoadShowCommand = new AsyncRelayCommand(LoadShowAsync, CanLoadShow);
         StopCommand = new AsyncRelayCommand(StopAsync, () => _snapshot.CanStop);
         CueRecoveryCommand = new AsyncRelayCommand(CueRecoveryAsync, () => RecoveryCandidate is not null);
 
@@ -78,7 +84,13 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 
     public MediaPoolViewModel Pool { get; }
 
+    internal ThumbnailCache Thumbnails { get; }
+
     public PlaylistViewModel Playlist { get; }
+
+    public AsyncRelayCommand SaveShowCommand { get; }
+
+    public AsyncRelayCommand LoadShowCommand { get; }
 
     public AsyncRelayCommand StopCommand { get; }
 
@@ -121,6 +133,48 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 
     private ProgramPosition? RecoveryCandidate =>
         _snapshot.State == ProgramState.Faulted ? _snapshot.RecoveryCandidate : null;
+
+    private async Task SaveShowAsync()
+    {
+        if (_prompt.PickShowFile(save: true) is not { } path || _disposed) return;
+        var show = new ShowFile(ShowFile.CurrentVersion, Pool.Items.Select(i => i.Path).ToArray(),
+            Playlist.Items.Select(i => i.Entry).ToArray());
+        try
+        {
+            await show.SaveAsync(path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            if (!_disposed) _prompt.ShowError(UiText.Get("Show_SaveError"));
+        }
+    }
+
+    private bool CanLoadShow() => !_disposed && _controller.Snapshot is { CanEditSettings: true, IsTaking: false };
+
+    private async Task LoadShowAsync()
+    {
+        if (_prompt.PickShowFile(save: false) is not { } path) return;
+        ShowFile show;
+        try
+        {
+            show = await ShowFile.LoadAsync(path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
+        {
+            if (!_disposed) _prompt.ShowError(UiText.Get("Show_LoadError"));
+            return;
+        }
+
+        if (_disposed) return;
+        if ((!Pool.IsEmpty || !Playlist.IsEmpty) && !_prompt.Confirm(UiText.Get("Show_Replace"))) return;
+        if (!CanLoadShow() || !Playlist.CanEdit)
+        {
+            if (!_disposed) _prompt.ShowError(UiText.Get("Show_LoadBlocked"));
+            return;
+        }
+
+        await Task.WhenAll(Playlist.ReplaceAsync(show.Playlist), Pool.ReplaceAsync(show.MediaPool));
+    }
 
     /// <summary>Runs the startup check (CON-004). Registration and preview work even when sending is blocked.</summary>
     public async Task InitializeAsync()
@@ -227,6 +281,10 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
             ProgramState.Faulted => UiText.Format("Status_Faulted", UiText.Describe(s.Fault)),
             _ => string.Empty,
         };
+        if (s.IsOnAir && s.Emergency.Still is not null)
+            StatusDetail += " " + UiText.Get("Still_OnAir");
+        else if (s.IsOnAir && s.Emergency.FadeToBlack)
+            StatusDetail += " " + UiText.Get("Fade_Active");
 
         RecoveryText = RecoveryCandidate is { } candidate
             ? UiText.Format("Status_Recovery", candidate.Asset.Name, TimeFormat.MinutesSeconds(candidate.Position))
@@ -236,6 +294,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         OnPropertyChanged(nameof(State));
         StopCommand.NotifyCanExecuteChanged();
         CueRecoveryCommand.NotifyCanExecuteChanged();
+        LoadShowCommand.NotifyCanExecuteChanged();
         Playlist.Update();
     }
 

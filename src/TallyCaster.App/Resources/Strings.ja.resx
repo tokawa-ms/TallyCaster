@@ -42,7 +42,7 @@
     <value>待機中の素材を送出できません。{0}</value>
   </data>
   <data name="Log_ReadFailed" xml:space="preserve">
-    <value>素材を読み取れないため、黒画面と無音の送出に切り替えました。{0}</value>
+    <value>配信中の素材を読み取れませんでした。{0}</value>
   </data>
   <data name="Log_RegistrationFailed" xml:space="preserve">
     <value>素材プールにファイルを登録できませんでした。{0}</value>
@@ -87,10 +87,10 @@
     <value>{0} へ送出しています。</value>
   </data>
   <data name="Status_HoldingEnd" xml:space="preserve">
-    <value>{0} が終わりました。同じ接続で黒画面と無音を送出しています。</value>
+    <value>{0} が終わりました。接続は維持されています。</value>
   </data>
   <data name="Status_HoldingReadFailed" xml:space="preserve">
-    <value>{0} を読み取れませんでした。{1} 同じ接続で黒画面と無音を送出しています。</value>
+    <value>{0} を読み取れませんでした。{1} 接続は維持されています。</value>
   </data>
   <data name="Status_Stopping" xml:space="preserve">
     <value>接続を閉じています…</value>
@@ -210,7 +210,7 @@
     <value>接続中と配信中は変更できません。変更するには配信を停止してください。</value>
   </data>
   <data name="Settings_SaveFailed" xml:space="preserve">
-    <value>送出品質を保存できませんでした。選んだ値は TallyCaster を終了するまで使われます。</value>
+    <value>設定を保存できませんでした。選んだ内容は TallyCaster を終了するまで使われます。</value>
   </data>
   <data name="Cue_Header" xml:space="preserve">
     <value>素材プレビュー</value>
@@ -279,11 +279,25 @@
     <value>メディアプール</value>
   </data>
   <data name="Playlist_Title"><value>送出キュー</value></data>
+  <data name="Show_Save"><value>キュー・メディアプール保存</value></data>
+  <data name="Show_Load"><value>キュー・メディアプール読み込み</value></data>
+  <data name="Show_SaveHint"><value>メディアプールと送出キューをまとめて保存します。</value></data>
+  <data name="Show_LoadHint"><value>配信停止中にメディアプールと送出キューを読み込みます。</value></data>
+  <data name="Show_Filter"><value>JSON ファイル (*.json)|*.json</value></data>
+  <data name="Show_Replace"><value>現在のメディアプールと送出キューを、ファイルの内容で置き換えますか？</value></data>
+  <data name="Show_SaveError"><value>JSON ファイルを保存できませんでした。保存先を確認してください。</value></data>
+  <data name="Show_LoadError"><value>JSON ファイルを読み込めませんでした。ファイルの場所と形式を確認してください。</value></data>
+  <data name="Show_LoadBlocked"><value>配信を停止してから読み込んでください。</value></data>
   <data name="Playlist_Send"><value>先頭を送出</value></data>
   <data name="Playlist_Auto"><value>再生終了時に次を自動送出</value></data>
   <data name="Playlist_Up"><value>上へ</value></data>
   <data name="Playlist_Down"><value>下へ</value></data>
   <data name="Playlist_Start"><value>開始位置</value></data>
+  <data name="Playlist_EditStart"><value>開始位置を変更…</value></data>
+  <data name="Playlist_Duration"><value>素材の長さ：{0}</value></data>
+  <data name="Playlist_EntryChanged"><value>対象の項目が変更または送出されたため、開始位置を変更しませんでした。</value></data>
+  <data name="Action_Cancel"><value>キャンセル</value></data>
+  <data name="Thumbnail_Unavailable"><value>サムネイルを取得できませんでした。</value></data>
   <data name="Playlist_Empty"><value>メディアプールで素材を選び、「キューに追加」を押してください。</value></data>
   <data name="Playlist_MediaError"><value>{0} を送出できません。{1}</value></data>
   <data name="Playlist_NotSent"><value>{0} を送出できませんでした。先頭に残しています。</value></data>
@@ -503,4 +517,15 @@
   <data name="Transport_FastForward" xml:space="preserve"><value>10 秒進む</value></data>
   <data name="Transport_Paused" xml:space="preserve"><value>一時停止中 · 静止画と無音を送出</value></data>
   <data name="Transport_Failed" xml:space="preserve"><value>「{0}」に失敗しました: {1}</value></data>
+  <data name="Still_Header"><value>緊急送出用の静止画</value></data>
+  <data name="Still_Help"><value>配信前に JPG・PNG・BMP の画像を選びます。配信画面で「静止画送出」を押すと、解除するまでこの画像と無音を送出します。</value></data>
+  <data name="Still_Select"><value>画像を選択…</value></data>
+  <data name="Still_Filter"><value>静止画 (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp</value></data>
+  <data name="Still_LoadFailed"><value>画像を読み込めませんでした。読み取り可能な JPG・PNG・BMP を選んでください。</value></data>
+  <data name="Still_Send"><value>静止画送出</value></data>
+  <data name="Still_Release"><value>静止画を解除</value></data>
+  <data name="Still_OnAir"><value>静止画と無音を送出中です。</value></data>
+  <data name="Fade_Out"><value>フェードアウト</value></data>
+  <data name="Fade_In"><value>フェードイン</value></data>
+  <data name="Fade_Active"><value>黒画面へのフェードアウトが有効です。</value></data>
 </root>

@@ -15,6 +15,85 @@ public sealed class PlaylistTests
         new(Path.Combine(Path.GetDirectoryName(app.Store.FilePath)!, "playlist.json"));
 
     [Fact]
+    public async Task EditStart_TargetsRestoredDuplicateWithoutChangingCue_AndRefreshesHeadPreview()
+    {
+        await using var app = new AppHarness(savedQueue: [new(_a.Path, TimeSpan.Zero), new(_a.Path, TimeSpan.FromSeconds(2))]);
+        await app.Main.InitializeAsync();
+        var queue = app.Main.Playlist;
+        var first = queue.Items[0];
+        var second = queue.Items[1];
+        queue.Selected = first;
+        var cue = app.Controller.Snapshot.Cue;
+        app.Prompt.OnEditStart = current => current + TimeSpan.FromSeconds(5);
+        await queue.EditStartAsync(second);
+
+        Assert.Equal(cue, app.Controller.Snapshot.Cue);
+        Assert.Equal(TimeSpan.FromSeconds(7), second.Thumbnail.Position);
+        Assert.Equal([0d, 7d], Store(app).Load().Select(e => e.InPoint.TotalSeconds));
+
+        await queue.EditStartAsync(first);
+        Assert.Equal("0:05", app.Main.Cue.InPointText);
+        Assert.Equal("0:05.000", app.Main.Cue.PreviewPositionText);
+        Assert.Equal(TimeSpan.FromSeconds(5), app.Controller.Snapshot.Cue.RequestedIn);
+        Assert.Equal([5d, 7d], Store(app).Load().Select(e => e.InPoint.TotalSeconds));
+    }
+
+    [Fact]
+    public async Task EditStart_MissingRestoredEntryReportsFailureWithoutDisarmingHead()
+    {
+        await using var app = new AppHarness(
+            register: path => Task.FromResult(path == _a.Path
+                ? new RegistrationResult(path, _a, MediaError.None)
+                : new RegistrationResult(path, null, MediaError.FileNotFound)),
+            savedQueue: [new(_a.Path, TimeSpan.Zero), new(_b.Path, TimeSpan.Zero)]);
+        await app.Main.InitializeAsync();
+        var queue = app.Main.Playlist;
+        var cue = app.Controller.Snapshot.Cue;
+        await queue.EditStartAsync(queue.Items[1]);
+        Assert.Equal(cue, app.Controller.Snapshot.Cue);
+        Assert.True(queue.AutoAdvance);
+        Assert.Contains(UiText.Describe(MediaError.FileNotFound), queue.Message);
+    }
+
+    [Fact]
+    public async Task EditStart_DoesNotApplyToReplacementAfterAutoTake()
+    {
+        await using var app = new AppHarness();
+        await app.GoLiveAsync(_a);
+        var queue = app.Main.Playlist;
+        await queue.EnqueueAsync(_b, TimeSpan.Zero);
+        await queue.EnqueueAsync(_b, TimeSpan.Zero);
+        var next = queue.Items[1];
+        app.Prompt.OnEditStart = _ =>
+        {
+            Assert.Single(app.Engine.Sessions).Raise(ProgramEventKind.EndOfMedia);
+            return TimeSpan.FromSeconds(8);
+        };
+
+        await queue.EditStartAsync(queue.Items[0]);
+        Assert.Same(next, Assert.Single(queue.Items));
+        Assert.Equal(TimeSpan.Zero, Assert.Single(Store(app).Load()).InPoint);
+        Assert.Equal(UiText.Get("Playlist_EntryChanged"), queue.Message);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(60)]
+    [InlineData(-1)]
+    public async Task EditStart_CancelOrInvalidTimePreservesOriginal(int? seconds)
+    {
+        await using var app = new AppHarness();
+        await app.Main.InitializeAsync();
+        var queue = app.Main.Playlist;
+        var original = TimeSpan.FromMilliseconds(2450);
+        await queue.EnqueueAsync(_a, original);
+        app.Prompt.OnEditStart = _ => seconds is int s ? TimeSpan.FromSeconds(s) : null;
+        await queue.EditStartAsync(queue.Items[0]);
+        Assert.Equal(original, Assert.Single(Store(app).Load()).InPoint);
+        Assert.Equal(original, app.Controller.Snapshot.Cue.RequestedIn);
+    }
+
+    [Fact]
     public async Task ManualTake_PopsOnlyWhenAcknowledged_AndCuesTheNextClipWhileLive()
     {
         await using var app = new AppHarness();
@@ -61,7 +140,7 @@ public sealed class PlaylistTests
         Assert.Equal([13d, 2d], Store(app).Load().Select(e => e.InPoint.TotalSeconds));
         Assert.Equal(["0:13.000", "0:02.000"], queue.Items.Select(i => i.StartText));
 
-        queue.AutoAdvance = true;
+        Assert.True(queue.AutoAdvance);
         Assert.Empty(app.Engine.Sessions);
         await app.Main.Cue.TakeCommand.ExecuteAsync();
         Assert.Equal(_a, app.Controller.Snapshot.ProgramAsset);
@@ -109,6 +188,7 @@ public sealed class PlaylistTests
         await queue.EnqueueAsync(_b, TimeSpan.Zero);
         await queue.EnqueueAsync(_c, TimeSpan.Zero);
         var session = Assert.Single(app.Engine.Sessions);
+        queue.AutoAdvance = false;
         session.Raise(ProgramEventKind.EndOfMedia);
         queue.AutoAdvance = true;
         Assert.Equal(_b.Name, app.Main.Cue.ClipName);
@@ -178,7 +258,7 @@ public sealed class PlaylistTests
         await queue.SendHeadCommand.ExecuteAsync();
         Assert.Equal(at, Assert.Single(Assert.Single(app.Engine.Sessions).Taken).RequestedIn);
         Assert.Empty(Store(app).Load());
-        Assert.False(queue.AutoAdvance);
+        Assert.True(queue.AutoAdvance);
     }
 
     [Fact]

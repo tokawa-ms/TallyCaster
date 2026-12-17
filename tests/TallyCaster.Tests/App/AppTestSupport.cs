@@ -48,6 +48,17 @@ internal sealed class FakePrompt : IUserPrompt
     }
 
     public IReadOnlyList<string> PickMediaFiles() => Files;
+
+    public string? PickStillImage() => Files.FirstOrDefault();
+
+    public Func<TimeSpan, TimeSpan?>? OnEditStart { get; set; }
+
+    public TimeSpan? EditStart(string name, TimeSpan current, TimeSpan duration) => OnEditStart?.Invoke(current);
+
+    public string? ShowPath { get; set; }
+    public string? Error { get; private set; }
+    public string? PickShowFile(bool save) => ShowPath;
+    public void ShowError(string message) => Error = message;
 }
 
 /// <summary>A main view model over the fake engine, without WPF bitmaps or the native media engine.</summary>

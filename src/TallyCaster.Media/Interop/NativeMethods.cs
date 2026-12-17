@@ -114,8 +114,8 @@ internal static unsafe partial class NativeMethods
     public const string Library = "TallyCaster.MediaBridge";
     public const int AbiVersion = 1;
 
-    public const int ProgramWidth = 1280;
-    public const int ProgramHeight = 720;
+    public const int ProgramWidth = Core.ProgramStill.Width;
+    public const int ProgramHeight = Core.ProgramStill.Height;
     public const int FrameBytes = ProgramWidth * ProgramHeight * 3 / 2;
     public const int FramesPerSecond = 30;
     public const int SampleRate = 48000;

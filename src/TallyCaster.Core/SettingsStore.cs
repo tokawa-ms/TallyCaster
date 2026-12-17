@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace TallyCaster.Core;
 
 /// <summary>
-/// Persists only the output bitrates to <c>%LOCALAPPDATA%\TallyCaster\settings.json</c>.
+/// Persists the output bitrates and optional still image path to <c>%LOCALAPPDATA%\TallyCaster\settings.json</c>.
 /// The server URL and stream key are never written (SEC-001).
 /// </summary>
 public sealed class SettingsStore
@@ -21,8 +21,11 @@ public sealed class SettingsStore
 
     public string FilePath { get; }
 
-    public OutputQuality Load()
+    public OutputQuality Load() => Load(out _);
+
+    public OutputQuality Load(out string? stillImagePath)
     {
+        stillImagePath = null;
         try
         {
             if (!File.Exists(FilePath))
@@ -31,6 +34,7 @@ public sealed class SettingsStore
             }
 
             var data = JsonSerializer.Deserialize<SettingsData>(File.ReadAllText(FilePath), JsonOptions);
+            stillImagePath = data?.StillImagePath;
             return OutputQuality.TryRestore(data?.VideoBitrateKbps, data?.AudioBitrateKbps, out _);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -41,13 +45,19 @@ public sealed class SettingsStore
 
     public void Save(OutputQuality quality)
     {
+        Load(out string? stillImagePath);
+        Save(quality, stillImagePath);
+    }
+
+    public void Save(OutputQuality quality, string? stillImagePath)
+    {
         if (!quality.IsValid)
         {
             throw new ArgumentOutOfRangeException(nameof(quality));
         }
 
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
-        var json = JsonSerializer.Serialize(new SettingsData(quality.VideoKbps, quality.AudioKbps), JsonOptions);
+        var json = JsonSerializer.Serialize(new SettingsData(quality.VideoKbps, quality.AudioKbps, stillImagePath), JsonOptions);
         var temp = FilePath + ".tmp";
         File.WriteAllText(temp, json);
         File.Move(temp, FilePath, overwrite: true);
@@ -55,5 +65,6 @@ public sealed class SettingsStore
 
     private sealed record SettingsData(
         [property: JsonPropertyName("videoBitrateKbps")] int? VideoBitrateKbps,
-        [property: JsonPropertyName("audioBitrateKbps")] int? AudioBitrateKbps);
+        [property: JsonPropertyName("audioBitrateKbps")] int? AudioBitrateKbps,
+        [property: JsonPropertyName("stillImagePath")] string? StillImagePath);
 }

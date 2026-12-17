@@ -39,6 +39,10 @@ public sealed class MediaItemViewModel : ObservableObject
 
     public bool IsAvailable => _asset is not null;
 
+    /// <summary>Skip the opening second when possible, or use the first frame for short clips.</summary>
+    public ThumbnailRequest? Thumbnail => _asset is null ? null :
+        new(Path, _asset, _asset.Duration > TimeSpan.FromSeconds(1) ? TimeSpan.FromSeconds(1) : TimeSpan.Zero);
+
     public string StatusText
     {
         get => _statusText;
@@ -73,6 +77,7 @@ public sealed class MediaItemViewModel : ObservableObject
             ? UiText.Get("Pool_Available")
             : UiText.Format("Pool_Unavailable", UiText.Describe(result.Error));
         OnPropertyChanged(nameof(IsAvailable));
+        OnPropertyChanged(nameof(Thumbnail));
         OnPropertyChanged(nameof(DurationText));
         OnPropertyChanged(nameof(VideoText));
         OnPropertyChanged(nameof(AudioText));
@@ -126,6 +131,13 @@ public sealed class MediaPoolViewModel : ObservableObject
         }
     }
 
+    internal Task ReplaceAsync(IEnumerable<string> paths)
+    {
+        SelectedItem = null;
+        Items.Clear();
+        return AddAsync(paths);
+    }
+
     /// <summary>Adds files in the given order. A path already in the pool is skipped.</summary>
     public async Task AddAsync(IEnumerable<string> paths)
     {
@@ -161,6 +173,7 @@ public sealed class MediaPoolViewModel : ObservableObject
         foreach ((MediaItemViewModel item, Task<RegistrationResult> task) in pending)
         {
             RegistrationResult result = await task;
+            if (!Items.Contains(item)) continue;
             item.Complete(result);
             if (!item.IsAvailable)
             {

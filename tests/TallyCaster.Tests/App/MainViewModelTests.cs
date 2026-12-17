@@ -12,6 +12,83 @@ public sealed class MainViewModelTests
     private readonly MediaAsset _b = TestAssets.Create("B", TimeSpan.FromMinutes(5));
 
     [Fact]
+    public async Task ShowFile_RestoresBothListsAndExactDuplicateCuePointsWithoutSavingDestination()
+    {
+        await using var app = new AppHarness();
+        await app.Main.InitializeAsync();
+        app.Apply();
+        string folder = Path.GetDirectoryName(app.Store.FilePath)!;
+        app.Prompt.ShowPath = Path.Combine(folder, "番組.json");
+        var pool = app.Main.Pool;
+        var queue = app.Main.Playlist;
+        await pool.AddAsync([_b.Path, _a.Path]);
+        TimeSpan start = TimeSpan.FromTicks(12345678);
+        await queue.EnqueueAsync(_a, start);
+        await queue.EnqueueAsync(_a, TimeSpan.FromSeconds(3));
+        await app.Main.SaveShowCommand.ExecuteAsync();
+        string json = await File.ReadAllTextAsync(app.Prompt.ShowPath);
+        Assert.DoesNotContain("ingest.example.test", json);
+        Assert.DoesNotContain("dummy-key", json);
+
+        pool.RemoveCommand.Execute(null);
+        await queue.EnqueueAsync(_b, TimeSpan.Zero, atFront: true);
+        app.Prompt.Answers.Enqueue(false);
+        await app.Main.LoadShowCommand.ExecuteAsync();
+        Assert.Single(pool.Items);
+        Assert.Equal(_b.Name, app.Main.Cue.ClipName);
+
+        await app.Main.LoadShowCommand.ExecuteAsync();
+        Assert.Null(app.Prompt.Error);
+        Assert.Equal([_b.Path, _a.Path], pool.Items.Select(i => i.Path));
+        Assert.All(pool.Items, i => Assert.True(i.IsAvailable));
+        PlaylistEntry[] expected = [new(_a.Path, start), new(_a.Path, TimeSpan.FromSeconds(3))];
+        Assert.Equal(expected, queue.Items.Select(i => i.Entry));
+        Assert.Equal(expected, new PlaylistStore(Path.Combine(folder, "playlist.json")).Load());
+        Assert.Equal(start, app.Controller.Snapshot.Cue.RequestedIn);
+        Assert.Equal(_a.Name, app.Main.Cue.ClipName);
+        Assert.Empty(app.Engine.Sessions);
+    }
+
+    [Theory]
+    [InlineData("{")]
+    [InlineData("""{"version":2,"mediaPool":[],"playlist":[]}""")]
+    [InlineData("""{"version":1,"mediaPool":["relative.mp4"],"playlist":[]}""")]
+    [InlineData("""{"version":1,"mediaPool":[],"playlist":[{"path":"C:\\a.mp4"}]}""")]
+    [InlineData("""{"version":1,"mediaPool":[],"playlist":[{"path":"C:\\a.mp4","inPoint":"-00:00:01"}]}""")]
+    public async Task ShowFile_InvalidDataDoesNotReplaceEitherList(string json)
+    {
+        await using var app = new AppHarness();
+        await app.Main.Pool.AddAsync([_a.Path]);
+        await app.Main.Playlist.EnqueueAsync(_b, TimeSpan.Zero);
+        var cue = app.Controller.Snapshot.Cue;
+        app.Prompt.ShowPath = Path.ChangeExtension(app.Store.FilePath, "show.json");
+        await File.WriteAllTextAsync(app.Prompt.ShowPath, json);
+        await app.Main.LoadShowCommand.ExecuteAsync();
+        Assert.Equal(UiText.Get("Show_LoadError"), app.Prompt.Error);
+        Assert.Equal(_a.Path, Assert.Single(app.Main.Pool.Items).Path);
+        Assert.Equal(_b.Path, Assert.Single(app.Main.Playlist.Items).Entry.Path);
+        Assert.Equal(cue, app.Controller.Snapshot.Cue);
+    }
+
+    [Fact]
+    public async Task ShowFile_LoadIsBlockedWhileLiveAndEmptyShowClearsCueAfterStop()
+    {
+        await using var app = new AppHarness();
+        await app.GoLiveAsync(_a);
+        await app.Main.Playlist.EnqueueAsync(_b, TimeSpan.Zero);
+        app.Prompt.ShowPath = Path.ChangeExtension(app.Store.FilePath, "show.json");
+        await new ShowFile(ShowFile.CurrentVersion, [], []).SaveAsync(app.Prompt.ShowPath);
+        Assert.False(app.Main.LoadShowCommand.CanExecute(null));
+        await app.Main.LoadShowCommand.ExecuteAsync();
+        Assert.Equal(_b.Name, app.Main.Cue.ClipName);
+        await app.Main.StopAsync();
+        await app.Main.LoadShowCommand.ExecuteAsync();
+        Assert.True(app.Main.Playlist.IsEmpty);
+        Assert.False(app.Main.Cue.HasCue);
+        Assert.False(app.Main.Cue.TakeCommand.CanExecute(null));
+    }
+
+    [Fact]
     public async Task FailedStartupCheck_ExplainsAndBlocksTake()
     {
         await using var app = new AppHarness(_ => Task.FromResult(new EngineStatus(EngineHealth.EncoderUnavailable)));

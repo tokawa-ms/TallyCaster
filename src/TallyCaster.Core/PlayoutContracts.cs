@@ -55,6 +55,9 @@ public interface IPlayoutSession : IAsyncDisposable
 
     ProgramStatus Status { get; }
 
+    /// <summary>Session-wide override, sampled once per program frame, including across takes and holds.</summary>
+    EmergencyOutput Emergency { get; set; }
+
     /// <summary>The last clip position written successfully, offered as a recovery point after a fault.</summary>
     ProgramPosition? LastSentPosition { get; }
 

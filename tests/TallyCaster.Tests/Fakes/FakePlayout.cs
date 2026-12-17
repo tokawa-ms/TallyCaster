@@ -113,6 +113,8 @@ internal sealed class FakeSession(OutputQuality quality) : IPlayoutSession
 
     public ProgramStatus Status { get; private set; } = new(null, TimeSpan.Zero, false, null, quality, null, false);
 
+    public EmergencyOutput Emergency { get; set; } = EmergencyOutput.Normal;
+
     public Exception? TransportFailure { get; set; }
 
     public List<ProgramTransport> TransportCalls { get; } = [];

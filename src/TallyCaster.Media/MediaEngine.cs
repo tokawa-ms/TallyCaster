@@ -1,3 +1,4 @@
+using System.Buffers;
 using TallyCaster.Core;
 using TallyCaster.Media.Interop;
 
@@ -63,6 +64,35 @@ public sealed class MediaEngine : IPlayoutEngine
 
     /// <summary>Creates a player for the cue preview with its own reader (REQ-004).</summary>
     public PreviewPlayer CreatePreview() => new();
+
+    /// <summary>Width of a list thumbnail in pixels.</summary>
+    public const int ThumbnailWidth = 64;
+    /// <summary>Height of a list thumbnail in pixels.</summary>
+    public const int ThumbnailHeight = 36;
+
+    /// <summary>Reads one frame with a separate video-only reader, without moving the cue or program.</summary>
+    /// <param name="asset">The registered clip.</param>
+    /// <param name="position">Requested start in clip time.</param>
+    /// <returns>One packed BGRA thumbnail.</returns>
+    public static Task<byte[]> ReadThumbnailAsync(MediaAsset asset, TimeSpan position) => Task.Run(() =>
+    {
+        if (InPoint.Validate(position, asset.Duration) != InPointError.None)
+            throw new MediaException(MediaError.InPointBeyondEnd);
+
+        using var reader = ClipReader.OpenVideo(asset);
+        TimeSpan effective = reader.Seek(position);
+        byte[] frame = ArrayPool<byte>.Shared.Rent(NativeMethods.FrameBytes);
+        try
+        {
+            int status = reader.Pull(effective, frame, null, out _, out int native);
+            if (status != (int)NativeStatus.Ok) throw NativeErrors.MediaFailure(status, native);
+            return MonitorScaler.Thumbnail(frame);
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(frame);
+        }
+    });
 
     /// <summary>A session that writes the program to a local FLV file (probes and self-test).</summary>
     internal PlayoutSession CreateFileSession(string flvPath, OutputQuality quality) =>
@@ -298,7 +328,7 @@ public sealed class MediaEngine : IPlayoutEngine
         }
     }
 
-    internal static bool IsNetworkPath(string path)
+    public static bool IsNetworkPath(string path)
     {
         if (path.StartsWith(@"\\?\UNC\", StringComparison.OrdinalIgnoreCase))
         {

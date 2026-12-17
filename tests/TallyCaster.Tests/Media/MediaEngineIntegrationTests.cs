@@ -1,5 +1,7 @@
 using TallyCaster.Core;
 using TallyCaster.Media;
+using TallyCaster.App.Services;
+using TallyCaster.App.ViewModels;
 
 namespace TallyCaster.Tests.Media;
 
@@ -47,6 +49,28 @@ public sealed class MediaEngineIntegrationTests : IDisposable
         AudioTrackInfo audio = asset.Audio!.Value;
         Assert.Equal(48000, audio.SampleRate);
         Assert.Equal(2, audio.Channels);
+    }
+
+    [NativeFact]
+    public async Task Thumbnails_ShareShortClipFrameAndRefreshAfterStartChanges()
+    {
+        var engine = new MediaEngine();
+        var result = await engine.RegisterAsync(CopyClip());
+        var pool = new MediaItemViewModel(result.Path);
+        pool.Complete(result);
+        var item = new PlaylistItem(new(result.Path, TimeSpan.Zero));
+        var cache = new ThumbnailCache(path => engine.RegisterAsync(path));
+        var first = await cache.GetAsync(pool.Thumbnail!);
+        Assert.Equal((64, 36), (first.PixelWidth, first.PixelHeight));
+        Assert.Same(first, await cache.GetAsync(item.Thumbnail));
+
+        item.SetStart(TimeSpan.FromSeconds(0.4));
+        var later = await cache.GetAsync(item.Thumbnail);
+        var pixels = new byte[64 * 36 * 4];
+        later.CopyPixels(pixels, 64 * 4, 0);
+        Assert.NotSame(first, later);
+        Assert.Contains(pixels, b => b is > 0 and < 255);
+        Assert.Equal(0, engine.ProgramMonitor.Sequence);
     }
 
     [NativeFact]
