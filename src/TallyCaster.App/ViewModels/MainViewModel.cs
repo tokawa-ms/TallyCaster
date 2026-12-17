@@ -36,12 +36,11 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
     private bool _disposed;
     private string _stateName = string.Empty;
     private string _statusDetail = string.Empty;
-    private string? _engineText = UiText.Get("Engine_Checking");
     private string? _recoveryText;
 
     public MainViewModel(
         PlayoutController controller, SettingsStore store, IUserPrompt prompt, IUiDispatcher ui, MediaServices media,
-        string? stillImagePath = null)
+        string? stillImagePath = null, string uiLanguage = "ja")
     {
         _controller = controller;
         _prompt = prompt;
@@ -51,7 +50,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         _programSurface = media.ProgramMonitor is null ? null : new FrameSurface(media.ProgramMonitor);
         FrameSurface? previewSurface = media.Preview is null ? null : new FrameSurface(media.Preview.Frames);
 
-        Settings = new StreamingSettingsViewModel(controller, store, prompt, stillImagePath);
+        Settings = new StreamingSettingsViewModel(controller, store, prompt, stillImagePath, uiLanguage);
         Thumbnails = new ThumbnailCache(media.Register);
         Program = new ProgramMonitorViewModel(controller, () => Settings.Still) { Image = _programSurface?.Bitmap };
         Playlist = new PlaylistViewModel(controller,
@@ -118,11 +117,12 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
     public bool IsEngineReady => _engine?.IsReady == true;
 
     /// <summary>Shown while the startup check runs and when it fails; null when sending is possible.</summary>
-    public string? EngineText
+    public string? EngineText => _engine switch
     {
-        get => _engineText;
-        private set => Set(ref _engineText, value);
-    }
+        null => UiText.Get("Engine_Checking"),
+        { IsReady: true } => null,
+        _ => UiText.Format("Engine_Blocked", UiText.Describe(_engine.Health)),
+    };
 
     /// <summary>"Last position sent: B.mp4 at 2:41". This is what was handed to the network, not what viewers saw.</summary>
     public string? RecoveryText
@@ -196,7 +196,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
             Logs.EngineFailed(status.Health);
         }
 
-        EngineText = status.IsReady ? null : UiText.Format("Engine_Blocked", UiText.Describe(status.Health));
+        OnPropertyChanged(nameof(EngineText));
         OnPropertyChanged(nameof(IsEngineReady));
         Playlist.Update();
         await restorePreview;
@@ -258,6 +258,17 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
                 Refresh();
             }
         });
+    }
+
+    internal void RefreshLanguage()
+    {
+        OnPropertyChanged(nameof(EngineText));
+        Settings.RefreshLanguage();
+        foreach (var item in Pool.Items) item.RefreshLanguage();
+        Playlist.RefreshLanguage();
+        Cue.RefreshLanguage();
+        Program.RefreshLanguage();
+        Refresh();
     }
 
     private void Refresh()

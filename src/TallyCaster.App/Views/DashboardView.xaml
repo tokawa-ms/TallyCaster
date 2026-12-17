@@ -1,16 +1,16 @@
 <UserControl x:Class="TallyCaster.App.Views.DashboardView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:TallyCaster.App.Localization"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:res="clr-namespace:TallyCaster.App.Resources"
              xmlns:views="clr-namespace:TallyCaster.App.Views"
              xmlns:vm="clr-namespace:TallyCaster.App.ViewModels"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:MainViewModel}">
     <UserControl.Resources>
         <ContextMenu x:Key="QueueMenu" Opened="OnQueueMenuOpened">
-            <MenuItem Header="{x:Static res:Strings.Playlist_EditStart}" Click="OnEditStart" />
+            <MenuItem Header="{loc:Localized Playlist_EditStart}" Click="OnEditStart" />
         </ContextMenu>
         <DataTemplate x:Key="ThumbnailCell">
             <Border Width="64" Height="36" Background="{StaticResource IdleTagBrush}" Margin="0,2">
@@ -35,20 +35,20 @@
         <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,12,6,0" DataContext="{Binding Playlist}">
             <DockPanel>
                 <DockPanel DockPanel.Dock="Top">
-                    <TextBlock Text="{x:Static res:Strings.Playlist_Title}" Style="{StaticResource CardTitle}" />
-                    <CheckBox Content="{x:Static res:Strings.Playlist_Auto}" IsChecked="{Binding AutoAdvance}" Style="{StaticResource Switch}"
+                    <TextBlock Text="{loc:Localized Playlist_Title}" Style="{StaticResource CardTitle}" />
+                    <CheckBox Content="{loc:Localized Playlist_Auto}" IsChecked="{Binding AutoAdvance}" Style="{StaticResource Switch}"
                               HorizontalAlignment="Right" VerticalAlignment="Center" />
                 </DockPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,6,0,6">
-                    <Button Content="{x:Static res:Strings.Playlist_Up}" Command="{Binding UpCommand}" />
-                    <Button Content="{x:Static res:Strings.Playlist_Down}" Command="{Binding DownCommand}" />
-                    <Button Content="{x:Static res:Strings.Action_Remove}" Command="{Binding RemoveCommand}" />
-                    <Button Content="{x:Static res:Strings.Playlist_Send}" Command="{Binding SendHeadCommand}" Style="{StaticResource AccentButton}" />
+                    <Button Content="{loc:Localized Playlist_Up}" Command="{Binding UpCommand}" />
+                    <Button Content="{loc:Localized Playlist_Down}" Command="{Binding DownCommand}" />
+                    <Button Content="{loc:Localized Action_Remove}" Command="{Binding RemoveCommand}" />
+                    <Button Content="{loc:Localized Playlist_Send}" Command="{Binding SendHeadCommand}" Style="{StaticResource AccentButton}" />
                 </WrapPanel>
                 <TextBlock DockPanel.Dock="Bottom" Text="{Binding Message}" Style="{StaticResource ErrorText}" />
                 <Grid>
                     <ListView ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" SelectionMode="Single"
-                              AutomationProperties.Name="{x:Static res:Strings.Playlist_Title}">
+                              AutomationProperties.Name="{loc:Localized Playlist_Title}">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
                                 <Setter Property="ToolTip" Value="{Binding Entry.Path}" />
@@ -59,12 +59,12 @@
                         <ListView.View>
                             <GridView>
                                 <GridViewColumn Width="80" CellTemplate="{StaticResource ThumbnailCell}" />
-                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnName}" Width="240" DisplayMemberBinding="{Binding Name}" />
-                                <GridViewColumn Header="{x:Static res:Strings.Playlist_Start}" Width="95" DisplayMemberBinding="{Binding StartText}" />
+                                <GridViewColumn Header="{loc:Localized Pool_ColumnName}" Width="240" DisplayMemberBinding="{Binding Name}" />
+                                <GridViewColumn Header="{loc:Localized Playlist_Start}" Width="95" DisplayMemberBinding="{Binding StartText}" />
                             </GridView>
                         </ListView.View>
                     </ListView>
-                    <TextBlock Text="{x:Static res:Strings.Playlist_Empty}" Style="{StaticResource Muted}" Margin="12,24,12,0"
+                    <TextBlock Text="{loc:Localized Playlist_Empty}" Style="{StaticResource Muted}" Margin="12,24,12,0"
                                TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
                                Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
                 </Grid>
@@ -73,18 +73,18 @@
         <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Margin="6,12,0,0" DataContext="{Binding Pool}">
             <DockPanel>
                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                    <TextBlock Text="{x:Static res:Strings.Pool_Header}" Style="{StaticResource CardTitle}" />
+                    <TextBlock Text="{loc:Localized Pool_Header}" Style="{StaticResource CardTitle}" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                        <Button Content="{x:Static res:Strings.Action_AddFiles}" Command="{Binding AddFilesCommand}" />
-                        <Button Content="{x:Static res:Strings.Action_Remove}" Command="{Binding RemoveCommand}" />
-                        <Button Content="{x:Static res:Strings.Action_Enqueue}" Command="{Binding EnqueueCommand}"
+                        <Button Content="{loc:Localized Action_AddFiles}" Command="{Binding AddFilesCommand}" />
+                        <Button Content="{loc:Localized Action_Remove}" Command="{Binding RemoveCommand}" />
+                        <Button Content="{loc:Localized Action_Enqueue}" Command="{Binding EnqueueCommand}"
                                 Style="{StaticResource AccentButton}" Margin="0" />
                     </StackPanel>
                 </DockPanel>
                 <Grid>
                     <ListView x:Name="PoolList" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}"
                               SelectionMode="Single" AllowDrop="True"
-                              AutomationProperties.Name="{x:Static res:Strings.Pool_Header}"
+                              AutomationProperties.Name="{loc:Localized Pool_Header}"
                               DragOver="OnPoolDragOver" Drop="OnPoolDrop" MouseDoubleClick="OnPoolDoubleClick">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
@@ -94,15 +94,15 @@
                         <ListView.View>
                             <GridView>
                                 <GridViewColumn Width="80" CellTemplate="{StaticResource ThumbnailCell}" />
-                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnName}" Width="145" DisplayMemberBinding="{Binding Name}" />
-                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnDuration}" Width="58" DisplayMemberBinding="{Binding DurationText}" />
-                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnStatus}" Width="200" DisplayMemberBinding="{Binding StatusText}" />
-                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnVideo}" Width="300" DisplayMemberBinding="{Binding VideoText}" />
-                                <GridViewColumn Header="{x:Static res:Strings.Pool_ColumnAudio}" Width="170" DisplayMemberBinding="{Binding AudioText}" />
+                                <GridViewColumn Header="{loc:Localized Pool_ColumnName}" Width="145" DisplayMemberBinding="{Binding Name}" />
+                                <GridViewColumn Header="{loc:Localized Pool_ColumnDuration}" Width="76" DisplayMemberBinding="{Binding DurationText}" />
+                                <GridViewColumn Header="{loc:Localized Pool_ColumnStatus}" Width="200" DisplayMemberBinding="{Binding StatusText}" />
+                                <GridViewColumn Header="{loc:Localized Pool_ColumnVideo}" Width="300" DisplayMemberBinding="{Binding VideoText}" />
+                                <GridViewColumn Header="{loc:Localized Pool_ColumnAudio}" Width="170" DisplayMemberBinding="{Binding AudioText}" />
                             </GridView>
                         </ListView.View>
                     </ListView>
-                    <TextBlock Text="{x:Static res:Strings.Pool_DropHint}" Style="{StaticResource Muted}" Margin="12,24,12,0" TextAlignment="Center"
+                    <TextBlock Text="{loc:Localized Pool_DropHint}" Style="{StaticResource Muted}" Margin="12,24,12,0" TextAlignment="Center"
                                HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
                                Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
                 </Grid>

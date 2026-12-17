@@ -7,7 +7,7 @@ namespace TallyCaster.App.Localization;
 
 /// <summary>
 /// Looks up UI text by stable key (PAT-002). The resource manager resolves the UI culture, then its parent
-/// (ja-JP → ja), then the neutral English dictionary, so a key missing from a translation shows in English.
+/// (en-US → en), then the neutral Japanese dictionary.
 /// Numbers use <see cref="CultureInfo.CurrentCulture"/>; file names, URLs and m:ss times are passed in untranslated.
 /// </summary>
 public static class UiText

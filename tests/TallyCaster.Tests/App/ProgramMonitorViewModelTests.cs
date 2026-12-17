@@ -42,7 +42,7 @@ public sealed class ProgramMonitorViewModelTests
         Assert.Equal(UiText.Get("Status_OnAir"), vm.TallyText);
         Assert.Equal("A.mp4", vm.ClipName);
         Assert.Equal("0:05 · 0:55 left", vm.PositionText);
-        Assert.Equal("720p · 30 fps · 2,000 / 128 kbps · video measured 2,058 kbps", vm.DetailText);
+        Assert.Equal("720p · 30 fps · 2,000 / 128 kbps · video bitrate: 2,058 kbps", vm.DetailText);
         Assert.True(vm.IsAboveTarget);
         Assert.Equal(-12, vm.AudioLevel);
     }

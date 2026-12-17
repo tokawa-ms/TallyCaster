@@ -17,26 +17,34 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        // REQ-008: the UI language follows the Windows display language, read once before any window or view
-        // model exists. The regional format (CurrentCulture) is used only for numbers.
-        CultureInfo ui = CultureInfo.CurrentUICulture;
-        CultureInfo.DefaultThreadCurrentUICulture = ui;
-        Strings.Culture = ui;
-        FrameworkElement.LanguageProperty.OverrideMetadata(
-            typeof(FrameworkElement), new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(ui.IetfLanguageTag)));
+        SettingsStore store = new();
+        var quality = store.Load(out string? stillImagePath, out string language);
+        ApplyLanguage(language);
 
         DispatcherUnhandledException += OnUnhandledException;
 
         MediaEngine engine = new();
-        SettingsStore store = new();
-        PlayoutController controller = new(engine, store.Load(out string? stillImagePath));
-        MainWindow window = new();
+        PlayoutController controller = new(engine, quality);
+        MainWindow window = new() { Language = XmlLanguage.GetLanguage(language) };
         MainViewModel viewModel = new(
-            controller, store, new DialogPrompt(window), new WpfDispatcher(Dispatcher), MediaServices.From(engine), stillImagePath);
+            controller, store, new DialogPrompt(window), new WpfDispatcher(Dispatcher), MediaServices.From(engine), stillImagePath, language);
+        viewModel.Settings.LanguageChanged += code =>
+        {
+            ApplyLanguage(code);
+            window.Language = XmlLanguage.GetLanguage(code);
+            viewModel.RefreshLanguage();
+        };
         window.Attach(viewModel);
         MainWindow = window;
         window.Show();
         _ = viewModel.InitializeAsync();
+    }
+
+    internal static void ApplyLanguage(string language)
+    {
+        var culture = CultureInfo.GetCultureInfo(language);
+        CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = Strings.Culture = culture;
+        LocalizedExtension.Refresh();
     }
 
     private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)

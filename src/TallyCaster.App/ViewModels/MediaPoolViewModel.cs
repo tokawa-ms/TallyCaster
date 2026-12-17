@@ -13,7 +13,7 @@ public sealed class MediaItemViewModel : ObservableObject
 {
     private MediaAsset? _asset;
     private bool _isChecking = true;
-    private string _statusText = UiText.Get("Pool_Checking");
+    private MediaError _error;
 
     public MediaItemViewModel(string path)
     {
@@ -43,11 +43,9 @@ public sealed class MediaItemViewModel : ObservableObject
     public ThumbnailRequest? Thumbnail => _asset is null ? null :
         new(Path, _asset, _asset.Duration > TimeSpan.FromSeconds(1) ? TimeSpan.FromSeconds(1) : TimeSpan.Zero);
 
-    public string StatusText
-    {
-        get => _statusText;
-        private set => Set(ref _statusText, value);
-    }
+    public string StatusText => IsChecking ? UiText.Get("Pool_Checking")
+        : IsAvailable ? UiText.Get("Pool_Available")
+        : UiText.Format("Pool_Unavailable", UiText.Describe(_error));
 
     public string DurationText => _asset is null ? string.Empty : TimeFormat.MinutesSeconds(_asset.Duration);
 
@@ -72,13 +70,17 @@ public sealed class MediaItemViewModel : ObservableObject
     public void Complete(RegistrationResult result)
     {
         Asset = result.Asset;
+        _error = result.Error;
         IsChecking = false;
-        StatusText = result.Asset is not null
-            ? UiText.Get("Pool_Available")
-            : UiText.Format("Pool_Unavailable", UiText.Describe(result.Error));
         OnPropertyChanged(nameof(IsAvailable));
         OnPropertyChanged(nameof(Thumbnail));
         OnPropertyChanged(nameof(DurationText));
+        RefreshLanguage();
+    }
+
+    internal void RefreshLanguage()
+    {
+        OnPropertyChanged(nameof(StatusText));
         OnPropertyChanged(nameof(VideoText));
         OnPropertyChanged(nameof(AudioText));
     }

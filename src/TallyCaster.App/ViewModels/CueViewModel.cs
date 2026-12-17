@@ -34,6 +34,7 @@ public sealed class CueViewModel : ObservableObject, IDisposable
     private CueState _state = CueState.Empty;
     private string _inPointText = string.Empty;
     private string? _inPointErrorText;
+    private InPointError _inPointError;
     private double _previewSeconds;
     private double _durationSeconds = 1;
     private string _previewPositionText = TimeFormat.WithMilliseconds(TimeSpan.Zero);
@@ -148,6 +149,16 @@ public sealed class CueViewModel : ObservableObject, IDisposable
     }
 
     public string PlayPauseText => UiText.Get(_isPlaying ? "Action_Pause" : "Action_Play");
+
+    internal void RefreshLanguage()
+    {
+        OnPropertyChanged(nameof(PlayPauseText));
+        if (InPointErrorText is not null && _previewAsset is not null)
+            InPointErrorText = UiText.Describe(_inPointError, _previewAsset.Duration);
+        if (PreviewErrorText is not null && _preview?.State is { Error: not MediaError.None } state)
+            PreviewErrorText = UiText.Format("Cue_PreviewError", UiText.Describe(state.Error));
+        if (MessageText is not null) MessageText = UiText.Get("Cue_Busy");
+    }
 
     public string? PreviewErrorText
     {
@@ -379,6 +390,7 @@ public sealed class CueViewModel : ObservableObject, IDisposable
 
     private void RejectInPoint(InPointError error, TimeSpan duration)
     {
+        _inPointError = error;
         InPointErrorText = UiText.Describe(error, duration);
         InPointRejected?.Invoke(error, duration);
     }

@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace TallyCaster.Core;
 
 /// <summary>
-/// Persists the output bitrates and optional still image path to <c>%LOCALAPPDATA%\TallyCaster\settings.json</c>.
+/// Persists the output bitrates, optional still image path and display language to <c>%LOCALAPPDATA%\TallyCaster\settings.json</c>.
 /// The server URL and stream key are never written (SEC-001).
 /// </summary>
 public sealed class SettingsStore
@@ -23,9 +23,12 @@ public sealed class SettingsStore
 
     public OutputQuality Load() => Load(out _);
 
-    public OutputQuality Load(out string? stillImagePath)
+    public OutputQuality Load(out string? stillImagePath) => Load(out stillImagePath, out _);
+
+    public OutputQuality Load(out string? stillImagePath, out string uiLanguage)
     {
         stillImagePath = null;
+        uiLanguage = "ja";
         try
         {
             if (!File.Exists(FilePath))
@@ -35,6 +38,7 @@ public sealed class SettingsStore
 
             var data = JsonSerializer.Deserialize<SettingsData>(File.ReadAllText(FilePath), JsonOptions);
             stillImagePath = data?.StillImagePath;
+            if (data?.UiLanguage == "en") uiLanguage = "en";
             return OutputQuality.TryRestore(data?.VideoBitrateKbps, data?.AudioBitrateKbps, out _);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -45,19 +49,26 @@ public sealed class SettingsStore
 
     public void Save(OutputQuality quality)
     {
-        Load(out string? stillImagePath);
-        Save(quality, stillImagePath);
+        Load(out string? stillImagePath, out string language);
+        Save(quality, stillImagePath, language);
     }
 
     public void Save(OutputQuality quality, string? stillImagePath)
     {
+        Load(out _, out string language);
+        Save(quality, stillImagePath, language);
+    }
+
+    public void Save(OutputQuality quality, string? stillImagePath, string uiLanguage)
+    {
+        if (uiLanguage is not ("ja" or "en")) throw new ArgumentOutOfRangeException(nameof(uiLanguage));
         if (!quality.IsValid)
         {
             throw new ArgumentOutOfRangeException(nameof(quality));
         }
 
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
-        var json = JsonSerializer.Serialize(new SettingsData(quality.VideoKbps, quality.AudioKbps, stillImagePath), JsonOptions);
+        var json = JsonSerializer.Serialize(new SettingsData(quality.VideoKbps, quality.AudioKbps, stillImagePath, uiLanguage), JsonOptions);
         var temp = FilePath + ".tmp";
         File.WriteAllText(temp, json);
         File.Move(temp, FilePath, overwrite: true);
@@ -66,5 +77,6 @@ public sealed class SettingsStore
     private sealed record SettingsData(
         [property: JsonPropertyName("videoBitrateKbps")] int? VideoBitrateKbps,
         [property: JsonPropertyName("audioBitrateKbps")] int? AudioBitrateKbps,
-        [property: JsonPropertyName("stillImagePath")] string? StillImagePath);
+        [property: JsonPropertyName("stillImagePath")] string? StillImagePath,
+        [property: JsonPropertyName("uiLanguage")] string? UiLanguage);
 }

@@ -33,7 +33,7 @@ public sealed class DialogPrompt(Window owner) : IUserPrompt
 
     public TimeSpan? EditStart(string name, TimeSpan current, TimeSpan duration)
     {
-        var dialog = new EditStartDialog(name, current, duration) { Owner = owner };
+        var dialog = new EditStartDialog(name, current, duration) { Owner = owner, Language = owner.Language };
         return dialog.ShowDialog() == true ? dialog.Start : null;
     }
 

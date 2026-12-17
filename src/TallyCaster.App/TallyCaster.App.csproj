@@ -6,7 +6,7 @@
     <UseWPF>true</UseWPF>
     <RootNamespace>TallyCaster.App</RootNamespace>
     <AssemblyName>TallyCaster</AssemblyName>
-    <NeutralLanguage>en</NeutralLanguage>
+    <NeutralLanguage>ja</NeutralLanguage>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\tallycaster.ico</ApplicationIcon>
   </PropertyGroup>
@@ -18,10 +18,7 @@
     <InternalsVisibleTo Include="TallyCaster.Tests" />
   </ItemGroup>
 
-  <!-- Strings.resx (English) is the neutral dictionary in TallyCaster.dll; Strings.<lang>.resx become
-       satellites such as ja\TallyCaster.resources.dll (PAT-001). Strings.Designer.cs is regenerated from
-       the English file before XAML compilation, so a key used in code or XAML ({x:Static res:Strings.Key})
-       but missing from Strings.resx fails the build. -->
+  <!-- Japanese is embedded in TallyCaster.dll. Strings.en.resx builds the English satellite. -->
   <ItemGroup>
     <Compile Update="Resources\Strings.Designer.cs" DependentUpon="Strings.resx" AutoGen="true" DesignTime="true" />
   </ItemGroup>

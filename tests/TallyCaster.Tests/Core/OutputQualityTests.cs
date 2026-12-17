@@ -47,7 +47,7 @@ public sealed class OutputQualityTests : IDisposable
     }
 
     [Fact]
-    public void SettingsStore_RoundTripsOnlyBitrates()
+    public void SettingsStore_RoundTripsBitratesWithoutConnectionDetails()
     {
         var store = new SettingsStore(SettingsPath);
         Assert.Equal(OutputQuality.Default, store.Load());
@@ -60,6 +60,26 @@ public sealed class OutputQualityTests : IDisposable
         Assert.Contains("\"audioBitrateKbps\": 192", json, StringComparison.Ordinal);
         Assert.DoesNotContain("rtmp", json, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("key", json, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Theory]
+    [InlineData("{}")]
+    [InlineData("""{"uiLanguage":"fr"}""")]
+    [InlineData("""{"videoBitrateKbps":1500,"stillImagePath":"still.png"}""")]
+    public void SettingsStore_UsesJapaneseForFirstRunLegacyOrUnsupportedLanguage(string content)
+    {
+        var store = new SettingsStore(SettingsPath);
+        store.Load(out _, out var first);
+        Assert.Equal("ja", first);
+        Directory.CreateDirectory(_directory);
+        File.WriteAllText(SettingsPath, content);
+        var quality = store.Load(out string? still, out var language);
+        Assert.Equal("ja", language);
+        store.Save(quality, still, "en");
+        store.Save(new OutputQuality(1000, 128));
+        store.Load(out var restoredStill, out var restoredLanguage);
+        Assert.Equal(still, restoredStill);
+        Assert.Equal("en", restoredLanguage);
     }
 
     [Theory]

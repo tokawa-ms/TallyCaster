@@ -38,7 +38,7 @@ public partial class DashboardView : UserControl
         catch (Exception ex) when (ex is MediaException or OutputException or System.IO.IOException or UnauthorizedAccessException)
         {
             if (request.Equals(image.DataContext))
-                image.ToolTip = UiText.Get("Thumbnail_Unavailable");
+                image.SetBinding(ToolTipProperty, new LocalizedExtension("Thumbnail_Unavailable"));
         }
     }
 

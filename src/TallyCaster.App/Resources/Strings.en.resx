@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Title" xml:space="preserve">
+    <value>TallyCaster</value>
+    <comment>Product name. Not translated (CON-007).</comment>
+  </data>
+  <data name="Language_Label"><value>Language</value></data>
+  <data name="Language_Japanese"><value>日本語</value></data>
+  <data name="Language_English"><value>English</value></data>
+  <data name="Tab_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Tab_Settings" xml:space="preserve">
+    <value>Streaming settings</value>
+  </data>
+  <data name="Tab_Logs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Log_Header" xml:space="preserve">
+    <value>Session warnings and errors</value>
+  </data>
+  <data name="Log_Help" xml:space="preserve">
+    <value>Recent entries are kept only until you close the app. Select text and press Ctrl+C to copy. Ctrl+A selects the entire log.</value>
+  </data>
+  <data name="Log_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Log_Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Log_PlaylistPrepareFailed"><value>Could not prepare the first item in the playout queue. {0}</value></data>
+  <data name="Log_Unexpected"><value>An unexpected application error occurred.</value></data>
+  <data name="Log_CueFailed" xml:space="preserve">
+    <value>The cued clip is unavailable. {0}</value>
+  </data>
+  <data name="Log_ReadFailed" xml:space="preserve">
+    <value>The on-air clip could not be read. {0}</value>
+  </data>
+  <data name="Log_RegistrationFailed" xml:space="preserve">
+    <value>Could not register a media file. {0}</value>
+  </data>
+  <data name="Log_SettingsInvalid" xml:space="preserve">
+    <value>Streaming settings were not applied. {0}</value>
+  </data>
+  <data name="State_Idle" xml:space="preserve">
+    <value>Not connected</value>
+  </data>
+  <data name="State_Connecting" xml:space="preserve">
+    <value>Connecting</value>
+  </data>
+  <data name="State_Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="State_Holding" xml:space="preserve">
+    <value>Sending standby picture</value>
+  </data>
+  <data name="State_Stopping" xml:space="preserve">
+    <value>Stopping</value>
+  </data>
+  <data name="State_Faulted" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="Status_OnAir" xml:space="preserve">
+    <value>● ON AIR</value>
+    <comment>Tally label. Same text in every language.</comment>
+  </data>
+  <data name="Status_Disconnected" xml:space="preserve">
+    <value>Disconnected</value>
+    <comment>Shown over the last program frame after a fault.</comment>
+  </data>
+  <data name="Status_NoTarget" xml:space="preserve">
+    <value>Enter the server ingest URL and stream key in Streaming settings, then press Apply.</value>
+  </data>
+  <data name="Status_ReadyToSend" xml:space="preserve">
+    <value>Press Take to connect to {0} and start sending.</value>
+    <comment>{0} = scheme://host</comment>
+  </data>
+  <data name="Status_Connecting" xml:space="preserve">
+    <value>Connecting to {0}…</value>
+    <comment>{0} = scheme://host</comment>
+  </data>
+  <data name="Status_Live" xml:space="preserve">
+    <value>Sending to {0}.</value>
+    <comment>{0} = scheme://host</comment>
+  </data>
+  <data name="Status_HoldingEnd" xml:space="preserve">
+    <value>{0} has ended. The connection is still open.</value>
+    <comment>{0} = clip name</comment>
+  </data>
+  <data name="Status_HoldingReadFailed" xml:space="preserve">
+    <value>{0} could not be read: {1} The connection is still open.</value>
+    <comment>{0} = clip name, {1} = reason sentence</comment>
+  </data>
+  <data name="Status_Stopping" xml:space="preserve">
+    <value>Closing the connection…</value>
+  </data>
+  <data name="Status_Faulted" xml:space="preserve">
+    <value>Sending stopped. {0} Check the network and the settings, then press Take to connect again.</value>
+    <comment>{0} = reason sentence</comment>
+  </data>
+  <data name="Status_Recovery" xml:space="preserve">
+    <value>Last position sent: {0} at {1}</value>
+    <comment>{0} = clip name, {1} = m:ss.fff</comment>
+  </data>
+  <data name="Action_CueRecovery" xml:space="preserve">
+    <value>Queue this position first</value>
+  </data>
+  <data name="Engine_Checking" xml:space="preserve">
+    <value>Checking Media Foundation and the encoders…</value>
+  </data>
+  <data name="Engine_Blocked" xml:space="preserve">
+    <value>Sending is disabled. {0}</value>
+    <comment>{0} = EngineHealth_* sentence</comment>
+  </data>
+  <data name="EngineHealth_Ready" xml:space="preserve">
+    <value>Media Foundation and the encoders are available.</value>
+  </data>
+  <data name="EngineHealth_RuntimeUnavailable" xml:space="preserve">
+    <value>The bundled FFmpeg runtime could not be loaded. Reinstall TallyCaster.</value>
+  </data>
+  <data name="EngineHealth_MediaFoundationUnavailable" xml:space="preserve">
+    <value>Media Foundation is not available on this PC. On Windows N editions, install the Media Feature Pack.</value>
+  </data>
+  <data name="EngineHealth_EncoderUnavailable" xml:space="preserve">
+    <value>The Windows H.264 or AAC encoder is not available.</value>
+  </data>
+  <data name="EngineHealth_SelfTestFailed" xml:space="preserve">
+    <value>The startup decode and encode test failed.</value>
+  </data>
+  <data name="Action_Stop" xml:space="preserve">
+    <value>Stop streaming</value>
+  </data>
+  <data name="Action_Take" xml:space="preserve">
+    <value>Take</value>
+  </data>
+  <data name="Action_Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Action_Enqueue" xml:space="preserve">
+    <value>Add to queue</value>
+  </data>
+  <data name="Action_SetInPointHere" xml:space="preserve">
+    <value>Start from this position</value>
+  </data>
+  <data name="Action_SetInPoint" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="Action_Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="Action_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Action_AddFiles" xml:space="preserve">
+    <value>Add files…</value>
+  </data>
+  <data name="Action_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Confirm_Stop" xml:space="preserve">
+    <value>Stop streaming? Participants will no longer receive the picture and sound.</value>
+  </data>
+  <data name="Confirm_ExitWhileLive" xml:space="preserve">
+    <value>TallyCaster is streaming. Stop streaming and exit?</value>
+  </data>
+  <data name="Confirm_Plaintext" xml:space="preserve">
+    <value>The server ingest URL uses unencrypted RTMP ({0}). The stream key, picture and sound will be sent without encryption. Use this URL?</value>
+    <comment>{0} = rtmp://host</comment>
+  </data>
+  <data name="Settings_DestinationHeader" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="Settings_ServerUrl" xml:space="preserve">
+    <value>Server ingest URL</value>
+  </data>
+  <data name="Settings_StreamKey" xml:space="preserve">
+    <value>Stream key</value>
+  </data>
+  <data name="Settings_DestinationHelp" xml:space="preserve">
+    <value>Paste the two values that Teams shows for the meeting. Apply only checks the input; nothing is sent until you press Take. The URL and key are kept in memory and are not saved.</value>
+  </data>
+  <data name="Settings_Applied" xml:space="preserve">
+    <value>Applied: {0}</value>
+    <comment>{0} = scheme://host</comment>
+  </data>
+  <data name="Settings_NotApplied" xml:space="preserve">
+    <value>Not applied</value>
+  </data>
+  <data name="Settings_Edited" xml:space="preserve">
+    <value>Edited. Press Apply to use the new values.</value>
+  </data>
+  <data name="Settings_PlaintextApplied" xml:space="preserve">
+    <value>Unencrypted RTMP</value>
+  </data>
+  <data name="Settings_QualityHeader" xml:space="preserve">
+    <value>Output quality</value>
+  </data>
+  <data name="Settings_VideoBitrate" xml:space="preserve">
+    <value>Video (H.264, CBR)</value>
+  </data>
+  <data name="Settings_AudioBitrate" xml:space="preserve">
+    <value>Audio (AAC-LC, 48 kHz stereo)</value>
+  </data>
+  <data name="Settings_DefaultChoice" xml:space="preserve">
+    <value>{0} (default)</value>
+    <comment>{0} = bitrate such as 2,000 kbps</comment>
+  </data>
+  <data name="Settings_Uplink" xml:space="preserve">
+    <value>Upload bandwidth needed: {0} or more (twice the total bitrate).</value>
+    <comment>{0} = bitrate such as 4,256 kbps</comment>
+  </data>
+  <data name="Settings_QualityHelp" xml:space="preserve">
+    <value>The selected values are used from the next session started with Take. Settings of 1,000 kbps or less suit slides and footage with little motion; with detailed or fast-moving footage the encoder can exceed the selected value.</value>
+  </data>
+  <data name="Settings_Locked" xml:space="preserve">
+    <value>These settings cannot be changed while connecting or streaming. Stop streaming to change them.</value>
+  </data>
+  <data name="Settings_SaveFailed" xml:space="preserve">
+    <value>The settings could not be saved. Your selection is used until TallyCaster exits.</value>
+  </data>
+  <data name="Cue_Header" xml:space="preserve">
+    <value>Cue</value>
+  </data>
+  <data name="Cue_Empty" xml:space="preserve">
+    <value>The first clip in the playout queue appears here.</value>
+  </data>
+  <data name="Cue_PreviewTag" xml:space="preserve">
+    <value>Preview, not on air</value>
+  </data>
+  <data name="Cue_Preparing" xml:space="preserve">
+    <value>Preparing from {0}…</value>
+    <comment>{0} = m:ss.fff</comment>
+  </data>
+  <data name="Cue_Ready" xml:space="preserve">
+    <value>Ready to send from {0}</value>
+    <comment>{0} = m:ss.fff</comment>
+  </data>
+  <data name="Cue_Invalid" xml:space="preserve">
+    <value>Cannot be sent. {0}</value>
+    <comment>{0} = reason sentence</comment>
+  </data>
+  <data name="Cue_InPoint" xml:space="preserve">
+    <value>Start position (m:ss)</value>
+  </data>
+  <data name="Cue_PreviewError" xml:space="preserve">
+    <value>Preview unavailable. {0}</value>
+    <comment>{0} = reason sentence</comment>
+  </data>
+  <data name="Cue_TakeMediaFailed" xml:space="preserve">
+    <value>The cued clip could not be sent. {0}</value>
+    <comment>{0} = reason sentence</comment>
+  </data>
+  <data name="Cue_TakeOutputFailed" xml:space="preserve">
+    <value>Sending could not start. {0}</value>
+    <comment>{0} = reason sentence</comment>
+  </data>
+  <data name="Cue_TakeCancelled" xml:space="preserve">
+    <value>Sending was cancelled.</value>
+  </data>
+  <data name="Cue_Busy" xml:space="preserve">
+    <value>A take is in progress.</value>
+  </data>
+  <data name="Program_Header" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Program_LocalTag" xml:space="preserve">
+    <value>Local view of the sent picture</value>
+  </data>
+  <data name="Program_NotSending" xml:space="preserve">
+    <value>Not sending</value>
+  </data>
+  <data name="Program_Position" xml:space="preserve">
+    <value>{0} · {1} left</value>
+    <comment>{0} = position m:ss, {1} = remaining m:ss</comment>
+  </data>
+  <data name="Program_Holding" xml:space="preserve">
+    <value>Sending black and silence</value>
+  </data>
+  <data name="Program_Details" xml:space="preserve">
+    <value>720p · 30 fps · {0} / {1} kbps · video bitrate: {2}</value>
+    <comment>{0} = video kbps, {1} = audio kbps, {2} = measured value or Program_Measuring</comment>
+  </data>
+  <data name="Program_Measuring" xml:space="preserve">
+    <value>measuring</value>
+  </data>
+  <data name="Program_AboveTarget" xml:space="preserve">
+    <value>The measured video bitrate is more than 15% above the selected value. The encoder cannot bring this footage down to the setting.</value>
+  </data>
+  <data name="Program_AudioLevel" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Pool_Header" xml:space="preserve">
+    <value>Media pool</value>
+  </data>
+  <data name="Playlist_Title"><value>Playout queue</value></data>
+  <data name="Show_Save"><value>Save queue and media pool</value></data>
+  <data name="Show_Load"><value>Load queue and media pool</value></data>
+  <data name="Show_SaveHint"><value>Save the media pool and playout queue together.</value></data>
+  <data name="Show_LoadHint"><value>Load the media pool and playout queue while streaming is stopped.</value></data>
+  <data name="Show_Filter"><value>JSON files (*.json)|*.json</value></data>
+  <data name="Show_Replace"><value>Replace the current media pool and playout queue with the contents of this file?</value></data>
+  <data name="Show_SaveError"><value>Could not save the JSON file. Check the destination.</value></data>
+  <data name="Show_LoadError"><value>Could not load the JSON file. Check its location and format.</value></data>
+  <data name="Show_LoadBlocked"><value>Stop streaming before loading a show.</value></data>
+  <data name="Playlist_Send"><value>Take first</value></data>
+  <data name="Playlist_Auto"><value>Take next when the clip ends</value></data>
+  <data name="Playlist_Up"><value>Move up</value></data>
+  <data name="Playlist_Down"><value>Move down</value></data>
+  <data name="Playlist_Start"><value>Start</value></data>
+  <data name="Playlist_EditStart"><value>Change start position…</value></data>
+  <data name="Playlist_Duration"><value>Clip duration: {0}</value></data>
+  <data name="Playlist_EntryChanged"><value>The entry was changed or taken. The start position was not applied.</value></data>
+  <data name="Action_Cancel"><value>Cancel</value></data>
+  <data name="Thumbnail_Unavailable"><value>Could not load the thumbnail.</value></data>
+  <data name="Playlist_Empty"><value>Select a clip in the media pool and choose Add to queue.</value></data>
+  <data name="Playlist_MediaError"><value>Could not take {0}. {1}</value></data>
+  <data name="Playlist_NotSent"><value>Could not take {0}. It remains first in the queue.</value></data>
+  <data name="Playlist_LoadError"><value>The saved playout queue could not be loaded.</value></data>
+  <data name="Playlist_SaveError"><value>The playout queue could not be saved. These changes will not survive a restart.</value></data>
+  <data name="Pool_DropHint" xml:space="preserve">
+    <value>Drop MP4 files here or press Add files.</value>
+  </data>
+  <data name="Pool_ColumnName" xml:space="preserve">
+    <value>Clip</value>
+  </data>
+  <data name="Pool_ColumnDuration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Pool_ColumnVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Pool_ColumnAudio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Pool_ColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Pool_Checking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="Pool_Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Pool_Unavailable" xml:space="preserve">
+    <value>Unavailable. {0}</value>
+    <comment>{0} = reason sentence</comment>
+  </data>
+  <data name="Pool_NoAudio" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Pool_VideoFormat" xml:space="preserve">
+    <value>{0}×{1} · {2} fps · {3} {4}</value>
+    <comment>{0} = width, {1} = height, {2} = frame rate, {3} = codec, {4} = profile</comment>
+  </data>
+  <data name="Pool_AudioFormat" xml:space="preserve">
+    <value>{0} · {1} kHz · {2} ch</value>
+    <comment>{0} = codec, {1} = sample rate in kHz, {2} = channels</comment>
+  </data>
+  <data name="FileDialog_Title" xml:space="preserve">
+    <value>Add clips</value>
+  </data>
+  <data name="FileDialog_Filter" xml:space="preserve">
+    <value>MP4 video (*.mp4;*.m4v)|*.mp4;*.m4v|All files (*.*)|*.*</value>
+    <comment>OpenFileDialog filter: label|pattern pairs.</comment>
+  </data>
+  <data name="A11y_PreviewVideo" xml:space="preserve">
+    <value>Cue preview video</value>
+  </data>
+  <data name="A11y_ProgramVideo" xml:space="preserve">
+    <value>Program video sent from this PC</value>
+  </data>
+  <data name="A11y_AudioMeter" xml:space="preserve">
+    <value>Program audio level</value>
+  </data>
+  <data name="A11y_PreviewSlider" xml:space="preserve">
+    <value>Preview position</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>An unexpected error occurred ({0}). If you are streaming, check the program monitor.</value>
+    <comment>{0} = exception type name</comment>
+  </data>
+  <data name="MediaError_None" xml:space="preserve">
+    <value>No error.</value>
+  </data>
+  <data name="MediaError_FileNotFound" xml:space="preserve">
+    <value>The file was not found.</value>
+  </data>
+  <data name="MediaError_AccessDenied" xml:space="preserve">
+    <value>The file could not be opened. Check that you can read it.</value>
+  </data>
+  <data name="MediaError_FileChanged" xml:space="preserve">
+    <value>The file was changed or replaced after it was added. Remove it and add it again.</value>
+  </data>
+  <data name="MediaError_NetworkPathNotSupported" xml:space="preserve">
+    <value>Files in network locations are not supported. Copy the file to this PC.</value>
+  </data>
+  <data name="MediaError_UnsupportedContainer" xml:space="preserve">
+    <value>Only MP4 files are supported.</value>
+  </data>
+  <data name="MediaError_NoVideo" xml:space="preserve">
+    <value>The file has no video track.</value>
+  </data>
+  <data name="MediaError_UnsupportedVideoCodec" xml:space="preserve">
+    <value>The video is not H.264.</value>
+  </data>
+  <data name="MediaError_UnsupportedVideoFormat" xml:space="preserve">
+    <value>This H.264 format is not supported. Use 8-bit 4:2:0, Baseline, Main or High, Level 5.1 or lower.</value>
+  </data>
+  <data name="MediaError_UnsupportedAudioCodec" xml:space="preserve">
+    <value>The audio is not AAC-LC.</value>
+  </data>
+  <data name="MediaError_HdrNotSupported" xml:space="preserve">
+    <value>HDR video is not supported.</value>
+  </data>
+  <data name="MediaError_ProtectedContent" xml:space="preserve">
+    <value>Protected (DRM) content cannot be used.</value>
+  </data>
+  <data name="MediaError_MultipleEdits" xml:space="preserve">
+    <value>MP4 files with more than one edit are not supported.</value>
+  </data>
+  <data name="MediaError_NotSeekable" xml:space="preserve">
+    <value>The file cannot be read from a chosen position.</value>
+  </data>
+  <data name="MediaError_NoFrameAfterInPoint" xml:space="preserve">
+    <value>There is no video frame at or after the start position.</value>
+  </data>
+  <data name="MediaError_InPointBeyondEnd" xml:space="preserve">
+    <value>The start position is at or beyond the end of the clip.</value>
+  </data>
+  <data name="MediaError_DecodeFailed" xml:space="preserve">
+    <value>Windows could not decode the file.</value>
+  </data>
+  <data name="MediaError_ReadFailed" xml:space="preserve">
+    <value>The file could not be read.</value>
+  </data>
+  <data name="MediaError_MediaFoundationUnavailable" xml:space="preserve">
+    <value>Media Foundation is not available on this PC.</value>
+  </data>
+  <data name="MediaError_Unknown" xml:space="preserve">
+    <value>An unknown error occurred while reading the file.</value>
+  </data>
+  <data name="OutputError_None" xml:space="preserve">
+    <value>No error.</value>
+  </data>
+  <data name="OutputError_RuntimeUnavailable" xml:space="preserve">
+    <value>The bundled FFmpeg runtime is not available.</value>
+  </data>
+  <data name="OutputError_EncoderUnavailable" xml:space="preserve">
+    <value>The Windows encoder is not available.</value>
+  </data>
+  <data name="OutputError_EncoderFailed" xml:space="preserve">
+    <value>The encoder stopped with an error.</value>
+  </data>
+  <data name="OutputError_AudioConfigMismatch" xml:space="preserve">
+    <value>The audio encoder did not produce AAC-LC, 48 kHz stereo.</value>
+  </data>
+  <data name="OutputError_HostNotFound" xml:space="preserve">
+    <value>The server name could not be resolved.</value>
+  </data>
+  <data name="OutputError_ConnectFailed" xml:space="preserve">
+    <value>Could not connect to the server.</value>
+  </data>
+  <data name="OutputError_TlsFailed" xml:space="preserve">
+    <value>The secure connection failed because the server certificate could not be verified.</value>
+  </data>
+  <data name="OutputError_PublishRejected" xml:space="preserve">
+    <value>The server rejected the stream. Check the URL and stream key, and that RTMP-In is turned on for the meeting.</value>
+  </data>
+  <data name="OutputError_TimedOut" xml:space="preserve">
+    <value>The server did not respond in time.</value>
+  </data>
+  <data name="OutputError_WriteFailed" xml:space="preserve">
+    <value>Data could not be sent. The connection may have been lost.</value>
+  </data>
+  <data name="OutputError_Cancelled" xml:space="preserve">
+    <value>The operation was cancelled.</value>
+  </data>
+  <data name="OutputError_Unknown" xml:space="preserve">
+    <value>An unknown error occurred in the output.</value>
+  </data>
+  <data name="IngestTargetError_None" xml:space="preserve">
+    <value>No error.</value>
+  </data>
+  <data name="IngestTargetError_ServerUrlEmpty" xml:space="preserve">
+    <value>Enter the server ingest URL.</value>
+  </data>
+  <data name="IngestTargetError_ServerUrlInvalid" xml:space="preserve">
+    <value>The server ingest URL is not valid.</value>
+  </data>
+  <data name="IngestTargetError_UnsupportedScheme" xml:space="preserve">
+    <value>The server ingest URL must start with rtmps:// or rtmp://.</value>
+  </data>
+  <data name="IngestTargetError_MissingHost" xml:space="preserve">
+    <value>The server ingest URL has no server name.</value>
+  </data>
+  <data name="IngestTargetError_UserInfoNotAllowed" xml:space="preserve">
+    <value>The server ingest URL must not contain a user name or password.</value>
+  </data>
+  <data name="IngestTargetError_FragmentNotAllowed" xml:space="preserve">
+    <value>The server ingest URL must not contain #.</value>
+  </data>
+  <data name="IngestTargetError_LineBreakNotAllowed" xml:space="preserve">
+    <value>The URL or the key contains a line break. Paste each value as a single line.</value>
+  </data>
+  <data name="IngestTargetError_StreamKeyEmpty" xml:space="preserve">
+    <value>Enter the stream key.</value>
+  </data>
+  <data name="IngestTargetError_StreamKeyInvalid" xml:space="preserve">
+    <value>The stream key must not contain spaces or control characters.</value>
+  </data>
+  <data name="InPointError_None" xml:space="preserve">
+    <value>No error.</value>
+  </data>
+  <data name="InPointError_Empty" xml:space="preserve">
+    <value>Enter a start position.</value>
+  </data>
+  <data name="InPointError_Format" xml:space="preserve">
+    <value>Enter the start position as m:ss, for example 2:35.</value>
+  </data>
+  <data name="InPointError_SecondsOutOfRange" xml:space="preserve">
+    <value>Seconds must be from 00 to 59.</value>
+  </data>
+  <data name="InPointError_Negative" xml:space="preserve">
+    <value>The start position cannot be negative.</value>
+  </data>
+  <data name="InPointError_AtOrBeyondEnd" xml:space="preserve">
+    <value>The start position must be before the end of the clip ({0}).</value>
+    <comment>{0} = clip duration m:ss</comment>
+  </data>
+  <data name="InPointError_NoFrameAfter" xml:space="preserve">
+    <value>There is no video frame at or after the start position.</value>
+  </data>
+  <data name="Transport_Enable" xml:space="preserve"><value>Enable live controls for this take</value></data>
+  <data name="Transport_Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Transport_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Transport_Rewind" xml:space="preserve"><value>Rewind 10 s</value></data>
+  <data name="Transport_FastForward" xml:space="preserve"><value>Fast-forward 10 s</value></data>
+  <data name="Transport_Paused" xml:space="preserve"><value>Paused · sending still picture and silence</value></data>
+  <data name="Transport_Failed" xml:space="preserve"><value>{0} failed: {1}</value></data>
+  <data name="Still_Header"><value>Emergency still image</value></data>
+  <data name="Still_Help"><value>Select a JPG, PNG or BMP before streaming. Send still replaces the program picture and mutes the sound until released.</value></data>
+  <data name="Still_Select"><value>Choose image…</value></data>
+  <data name="Still_Filter"><value>Still images (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp</value></data>
+  <data name="Still_LoadFailed"><value>Could not load the image. Select a readable JPG, PNG or BMP.</value></data>
+  <data name="Still_Send"><value>Send still</value></data>
+  <data name="Still_Release"><value>Release still</value></data>
+  <data name="Still_OnAir"><value>Sending still image and silence.</value></data>
+  <data name="Fade_Out"><value>Fade out</value></data>
+  <data name="Fade_In"><value>Fade in</value></data>
+  <data name="Fade_Active"><value>Fade to black is active.</value></data>
+</root>

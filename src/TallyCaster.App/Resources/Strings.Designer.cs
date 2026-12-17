@@ -58,7 +58,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Program audio level.
+        ///   Looks up a localized string similar to 番組の音声レベル.
         /// </summary>
         public static string A11y_AudioMeter {
             get {
@@ -67,7 +67,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Preview position.
+        ///   Looks up a localized string similar to 試聴位置.
         /// </summary>
         public static string A11y_PreviewSlider {
             get {
@@ -76,7 +76,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cue preview video.
+        ///   Looks up a localized string similar to 待機素材の試聴映像.
         /// </summary>
         public static string A11y_PreviewVideo {
             get {
@@ -85,7 +85,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Program video sent from this PC.
+        ///   Looks up a localized string similar to この PC から送出している番組映像.
         /// </summary>
         public static string A11y_ProgramVideo {
             get {
@@ -94,7 +94,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add files….
+        ///   Looks up a localized string similar to ファイルを追加….
         /// </summary>
         public static string Action_AddFiles {
             get {
@@ -103,7 +103,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Apply.
+        ///   Looks up a localized string similar to 適用.
         /// </summary>
         public static string Action_Apply {
             get {
@@ -112,7 +112,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cancel.
+        ///   Looks up a localized string similar to キャンセル.
         /// </summary>
         public static string Action_Cancel {
             get {
@@ -121,7 +121,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Queue this position first.
+        ///   Looks up a localized string similar to この位置をキューの先頭へ.
         /// </summary>
         public static string Action_CueRecovery {
             get {
@@ -130,7 +130,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add to queue.
+        ///   Looks up a localized string similar to キューに追加.
         /// </summary>
         public static string Action_Enqueue {
             get {
@@ -139,7 +139,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pause.
+        ///   Looks up a localized string similar to 一時停止.
         /// </summary>
         public static string Action_Pause {
             get {
@@ -148,7 +148,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Play.
+        ///   Looks up a localized string similar to 再生.
         /// </summary>
         public static string Action_Play {
             get {
@@ -157,7 +157,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remove.
+        ///   Looks up a localized string similar to 削除.
         /// </summary>
         public static string Action_Remove {
             get {
@@ -166,7 +166,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Set.
+        ///   Looks up a localized string similar to 設定.
         /// </summary>
         public static string Action_SetInPoint {
             get {
@@ -175,7 +175,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Start from this position.
+        ///   Looks up a localized string similar to この位置を開始点にする.
         /// </summary>
         public static string Action_SetInPointHere {
             get {
@@ -184,7 +184,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Stop streaming.
+        ///   Looks up a localized string similar to 配信停止.
         /// </summary>
         public static string Action_Stop {
             get {
@@ -193,7 +193,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Take.
+        ///   Looks up a localized string similar to 送出.
         /// </summary>
         public static string Action_Take {
             get {
@@ -211,7 +211,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to TallyCaster is streaming. Stop streaming and exit?.
+        ///   Looks up a localized string similar to 配信中です。配信を停止して終了しますか？.
         /// </summary>
         public static string Confirm_ExitWhileLive {
             get {
@@ -220,7 +220,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server ingest URL uses unencrypted RTMP ({0}). The stream key, picture and sound will be sent without encryption. Use this URL?.
+        ///   Looks up a localized string similar to サーバー取り込み URL は暗号化されない RTMP（{0}）です。ストリームのキー、映像、音声が暗号化されずに送信されます。この URL を使用しますか？.
         /// </summary>
         public static string Confirm_Plaintext {
             get {
@@ -229,7 +229,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Stop streaming? Participants will no longer receive the picture and sound..
+        ///   Looks up a localized string similar to 配信を停止しますか？ 参加者に映像と音声が届かなくなります。.
         /// </summary>
         public static string Confirm_Stop {
             get {
@@ -238,7 +238,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A take is in progress..
+        ///   Looks up a localized string similar to 送出の切り替え中です。.
         /// </summary>
         public static string Cue_Busy {
             get {
@@ -247,7 +247,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The first clip in the playout queue appears here..
+        ///   Looks up a localized string similar to 送出キューの先頭の素材がここに表示されます。.
         /// </summary>
         public static string Cue_Empty {
             get {
@@ -256,7 +256,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cue.
+        ///   Looks up a localized string similar to 素材プレビュー.
         /// </summary>
         public static string Cue_Header {
             get {
@@ -265,7 +265,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Start position (m:ss).
+        ///   Looks up a localized string similar to 開始位置（分:秒）.
         /// </summary>
         public static string Cue_InPoint {
             get {
@@ -274,7 +274,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cannot be sent. {0}.
+        ///   Looks up a localized string similar to 送出できません。{0}.
         /// </summary>
         public static string Cue_Invalid {
             get {
@@ -283,7 +283,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Preparing from {0}….
+        ///   Looks up a localized string similar to {0} から準備しています….
         /// </summary>
         public static string Cue_Preparing {
             get {
@@ -292,7 +292,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Preview unavailable. {0}.
+        ///   Looks up a localized string similar to 試聴できません。{0}.
         /// </summary>
         public static string Cue_PreviewError {
             get {
@@ -301,7 +301,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Preview, not on air.
+        ///   Looks up a localized string similar to 試聴（送出されません）.
         /// </summary>
         public static string Cue_PreviewTag {
             get {
@@ -310,7 +310,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ready to send from {0}.
+        ///   Looks up a localized string similar to {0} から送出できます.
         /// </summary>
         public static string Cue_Ready {
             get {
@@ -319,7 +319,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sending was cancelled..
+        ///   Looks up a localized string similar to 送出を取り消しました。.
         /// </summary>
         public static string Cue_TakeCancelled {
             get {
@@ -328,7 +328,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The cued clip could not be sent. {0}.
+        ///   Looks up a localized string similar to 待機中の素材を送出できませんでした。{0}.
         /// </summary>
         public static string Cue_TakeMediaFailed {
             get {
@@ -337,7 +337,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sending could not start. {0}.
+        ///   Looks up a localized string similar to 送出を開始できませんでした。{0}.
         /// </summary>
         public static string Cue_TakeOutputFailed {
             get {
@@ -346,7 +346,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sending is disabled. {0}.
+        ///   Looks up a localized string similar to 送出できません。{0}.
         /// </summary>
         public static string Engine_Blocked {
             get {
@@ -355,7 +355,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Checking Media Foundation and the encoders….
+        ///   Looks up a localized string similar to Media Foundation とエンコーダーを確認しています….
         /// </summary>
         public static string Engine_Checking {
             get {
@@ -364,7 +364,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Windows H.264 or AAC encoder is not available..
+        ///   Looks up a localized string similar to Windows の H.264 または AAC エンコーダーを使用できません。.
         /// </summary>
         public static string EngineHealth_EncoderUnavailable {
             get {
@@ -373,7 +373,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Media Foundation is not available on this PC. On Windows N editions, install the Media Feature Pack..
+        ///   Looks up a localized string similar to この PC では Media Foundation を使用できません。Windows の N エディションでは Media Feature Pack を導入してください。.
         /// </summary>
         public static string EngineHealth_MediaFoundationUnavailable {
             get {
@@ -382,7 +382,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Media Foundation and the encoders are available..
+        ///   Looks up a localized string similar to Media Foundation とエンコーダーを使用できます。.
         /// </summary>
         public static string EngineHealth_Ready {
             get {
@@ -391,7 +391,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The bundled FFmpeg runtime could not be loaded. Reinstall TallyCaster..
+        ///   Looks up a localized string similar to 同梱の FFmpeg ランタイムを読み込めませんでした。TallyCaster を再インストールしてください。.
         /// </summary>
         public static string EngineHealth_RuntimeUnavailable {
             get {
@@ -400,7 +400,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The startup decode and encode test failed..
+        ///   Looks up a localized string similar to 起動時の復号・符号化の確認に失敗しました。.
         /// </summary>
         public static string EngineHealth_SelfTestFailed {
             get {
@@ -409,7 +409,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An unexpected error occurred ({0}). If you are streaming, check the program monitor..
+        ///   Looks up a localized string similar to 予期しないエラーが発生しました（{0}）。配信中の場合は番組モニターを確認してください。.
         /// </summary>
         public static string Error_Unexpected {
             get {
@@ -418,7 +418,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fade to black is active..
+        ///   Looks up a localized string similar to 黒画面へのフェードアウトが有効です。.
         /// </summary>
         public static string Fade_Active {
             get {
@@ -427,7 +427,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fade in.
+        ///   Looks up a localized string similar to フェードイン.
         /// </summary>
         public static string Fade_In {
             get {
@@ -436,7 +436,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fade out.
+        ///   Looks up a localized string similar to フェードアウト.
         /// </summary>
         public static string Fade_Out {
             get {
@@ -445,7 +445,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MP4 video (*.mp4;*.m4v)|*.mp4;*.m4v|All files (*.*)|*.*.
+        ///   Looks up a localized string similar to MP4 動画 (*.mp4;*.m4v)|*.mp4;*.m4v|すべてのファイル (*.*)|*.*.
         /// </summary>
         public static string FileDialog_Filter {
             get {
@@ -454,7 +454,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add clips.
+        ///   Looks up a localized string similar to 素材を追加.
         /// </summary>
         public static string FileDialog_Title {
             get {
@@ -463,7 +463,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server ingest URL must not contain #..
+        ///   Looks up a localized string similar to サーバー取り込み URL に # を含めることはできません。.
         /// </summary>
         public static string IngestTargetError_FragmentNotAllowed {
             get {
@@ -472,7 +472,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The URL or the key contains a line break. Paste each value as a single line..
+        ///   Looks up a localized string similar to URL またはキーに改行が含まれています。それぞれ1行で貼り付けてください。.
         /// </summary>
         public static string IngestTargetError_LineBreakNotAllowed {
             get {
@@ -481,7 +481,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server ingest URL has no server name..
+        ///   Looks up a localized string similar to サーバー取り込み URL にサーバー名がありません。.
         /// </summary>
         public static string IngestTargetError_MissingHost {
             get {
@@ -490,7 +490,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No error..
+        ///   Looks up a localized string similar to エラーはありません。.
         /// </summary>
         public static string IngestTargetError_None {
             get {
@@ -499,7 +499,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter the server ingest URL..
+        ///   Looks up a localized string similar to サーバー取り込み URL を入力してください。.
         /// </summary>
         public static string IngestTargetError_ServerUrlEmpty {
             get {
@@ -508,7 +508,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server ingest URL is not valid..
+        ///   Looks up a localized string similar to サーバー取り込み URL が正しくありません。.
         /// </summary>
         public static string IngestTargetError_ServerUrlInvalid {
             get {
@@ -517,7 +517,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter the stream key..
+        ///   Looks up a localized string similar to ストリームのキーを入力してください。.
         /// </summary>
         public static string IngestTargetError_StreamKeyEmpty {
             get {
@@ -526,7 +526,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The stream key must not contain spaces or control characters..
+        ///   Looks up a localized string similar to ストリームのキーに空白や制御文字を含めることはできません。.
         /// </summary>
         public static string IngestTargetError_StreamKeyInvalid {
             get {
@@ -535,7 +535,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server ingest URL must start with rtmps:// or rtmp://..
+        ///   Looks up a localized string similar to サーバー取り込み URL は rtmps:// または rtmp:// で始まる必要があります。.
         /// </summary>
         public static string IngestTargetError_UnsupportedScheme {
             get {
@@ -544,7 +544,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server ingest URL must not contain a user name or password..
+        ///   Looks up a localized string similar to サーバー取り込み URL にユーザー名やパスワードを含めることはできません。.
         /// </summary>
         public static string IngestTargetError_UserInfoNotAllowed {
             get {
@@ -553,7 +553,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The start position must be before the end of the clip ({0})..
+        ///   Looks up a localized string similar to 開始位置は素材の長さ（{0}）より前にしてください。.
         /// </summary>
         public static string InPointError_AtOrBeyondEnd {
             get {
@@ -562,7 +562,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter a start position..
+        ///   Looks up a localized string similar to 開始位置を入力してください。.
         /// </summary>
         public static string InPointError_Empty {
             get {
@@ -571,7 +571,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter the start position as m:ss, for example 2:35..
+        ///   Looks up a localized string similar to 開始位置は 2:35 のように 分:秒 で入力してください。.
         /// </summary>
         public static string InPointError_Format {
             get {
@@ -580,7 +580,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The start position cannot be negative..
+        ///   Looks up a localized string similar to 開始位置に負の値は指定できません。.
         /// </summary>
         public static string InPointError_Negative {
             get {
@@ -589,7 +589,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to There is no video frame at or after the start position..
+        ///   Looks up a localized string similar to 開始位置以降に映像フレームがありません。.
         /// </summary>
         public static string InPointError_NoFrameAfter {
             get {
@@ -598,7 +598,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No error..
+        ///   Looks up a localized string similar to エラーはありません。.
         /// </summary>
         public static string InPointError_None {
             get {
@@ -607,7 +607,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Seconds must be from 00 to 59..
+        ///   Looks up a localized string similar to 秒は 00～59 で入力してください。.
         /// </summary>
         public static string InPointError_SecondsOutOfRange {
             get {
@@ -616,7 +616,34 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The cued clip is unavailable. {0}.
+        ///   Looks up a localized string similar to English.
+        /// </summary>
+        public static string Language_English {
+            get {
+                return ResourceManager.GetString("Language_English", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 日本語.
+        /// </summary>
+        public static string Language_Japanese {
+            get {
+                return ResourceManager.GetString("Language_Japanese", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 表示言語.
+        /// </summary>
+        public static string Language_Label {
+            get {
+                return ResourceManager.GetString("Language_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 待機中の素材を送出できません。{0}.
         /// </summary>
         public static string Log_CueFailed {
             get {
@@ -625,7 +652,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error.
+        ///   Looks up a localized string similar to エラー.
         /// </summary>
         public static string Log_Error {
             get {
@@ -634,7 +661,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Session warnings and errors.
+        ///   Looks up a localized string similar to このセッションの警告とエラー.
         /// </summary>
         public static string Log_Header {
             get {
@@ -643,7 +670,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Recent entries are kept only until you close the app. Select text and press Ctrl+C to copy. Ctrl+A selects the entire log..
+        ///   Looks up a localized string similar to 最近の記録だけを保持し、アプリを閉じると消去します。テキストを選択して Ctrl+C でコピーできます。Ctrl+A でログ全体を選択できます。.
         /// </summary>
         public static string Log_Help {
             get {
@@ -652,7 +679,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not prepare the first item in the playout queue. {0}.
+        ///   Looks up a localized string similar to 送出キューの先頭を準備できません。{0}.
         /// </summary>
         public static string Log_PlaylistPrepareFailed {
             get {
@@ -661,7 +688,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The on-air clip could not be read. {0}.
+        ///   Looks up a localized string similar to 配信中の素材を読み取れませんでした。{0}.
         /// </summary>
         public static string Log_ReadFailed {
             get {
@@ -670,7 +697,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not register a media file. {0}.
+        ///   Looks up a localized string similar to 素材プールにファイルを登録できませんでした。{0}.
         /// </summary>
         public static string Log_RegistrationFailed {
             get {
@@ -679,7 +706,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Streaming settings were not applied. {0}.
+        ///   Looks up a localized string similar to 配信設定を適用できませんでした。{0}.
         /// </summary>
         public static string Log_SettingsInvalid {
             get {
@@ -688,7 +715,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An unexpected application error occurred..
+        ///   Looks up a localized string similar to アプリの操作中に予期しないエラーが発生しました。.
         /// </summary>
         public static string Log_Unexpected {
             get {
@@ -697,7 +724,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Warning.
+        ///   Looks up a localized string similar to 警告.
         /// </summary>
         public static string Log_Warning {
             get {
@@ -706,7 +733,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The file could not be opened. Check that you can read it..
+        ///   Looks up a localized string similar to ファイルを開けませんでした。読み取り権限を確認してください。.
         /// </summary>
         public static string MediaError_AccessDenied {
             get {
@@ -715,7 +742,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Windows could not decode the file..
+        ///   Looks up a localized string similar to Windows でファイルを復号できませんでした。.
         /// </summary>
         public static string MediaError_DecodeFailed {
             get {
@@ -724,7 +751,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The file was changed or replaced after it was added. Remove it and add it again..
+        ///   Looks up a localized string similar to 追加した後にファイルが変更または置き換えられました。削除してから追加し直してください。.
         /// </summary>
         public static string MediaError_FileChanged {
             get {
@@ -733,7 +760,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The file was not found..
+        ///   Looks up a localized string similar to ファイルが見つかりません。.
         /// </summary>
         public static string MediaError_FileNotFound {
             get {
@@ -742,7 +769,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HDR video is not supported..
+        ///   Looks up a localized string similar to HDR の映像には対応していません。.
         /// </summary>
         public static string MediaError_HdrNotSupported {
             get {
@@ -751,7 +778,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The start position is at or beyond the end of the clip..
+        ///   Looks up a localized string similar to 開始位置が素材の末尾以降です。.
         /// </summary>
         public static string MediaError_InPointBeyondEnd {
             get {
@@ -760,7 +787,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Media Foundation is not available on this PC..
+        ///   Looks up a localized string similar to この PC では Media Foundation を使用できません。.
         /// </summary>
         public static string MediaError_MediaFoundationUnavailable {
             get {
@@ -769,7 +796,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MP4 files with more than one edit are not supported..
+        ///   Looks up a localized string similar to 複数の編集を含む MP4 には対応していません。.
         /// </summary>
         public static string MediaError_MultipleEdits {
             get {
@@ -778,7 +805,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Files in network locations are not supported. Copy the file to this PC..
+        ///   Looks up a localized string similar to ネットワーク上のファイルには対応していません。この PC にコピーしてください。.
         /// </summary>
         public static string MediaError_NetworkPathNotSupported {
             get {
@@ -787,7 +814,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to There is no video frame at or after the start position..
+        ///   Looks up a localized string similar to 開始位置以降に映像フレームがありません。.
         /// </summary>
         public static string MediaError_NoFrameAfterInPoint {
             get {
@@ -796,7 +823,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No error..
+        ///   Looks up a localized string similar to エラーはありません。.
         /// </summary>
         public static string MediaError_None {
             get {
@@ -805,7 +832,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The file cannot be read from a chosen position..
+        ///   Looks up a localized string similar to 位置を指定して読み取れないファイルです。.
         /// </summary>
         public static string MediaError_NotSeekable {
             get {
@@ -814,7 +841,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The file has no video track..
+        ///   Looks up a localized string similar to 映像トラックがありません。.
         /// </summary>
         public static string MediaError_NoVideo {
             get {
@@ -823,7 +850,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Protected (DRM) content cannot be used..
+        ///   Looks up a localized string similar to 保護（DRM）されたコンテンツは使用できません。.
         /// </summary>
         public static string MediaError_ProtectedContent {
             get {
@@ -832,7 +859,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The file could not be read..
+        ///   Looks up a localized string similar to ファイルを読み取れませんでした。.
         /// </summary>
         public static string MediaError_ReadFailed {
             get {
@@ -841,7 +868,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An unknown error occurred while reading the file..
+        ///   Looks up a localized string similar to ファイルの読み取り中に不明なエラーが発生しました。.
         /// </summary>
         public static string MediaError_Unknown {
             get {
@@ -850,7 +877,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The audio is not AAC-LC..
+        ///   Looks up a localized string similar to 音声が AAC-LC ではありません。.
         /// </summary>
         public static string MediaError_UnsupportedAudioCodec {
             get {
@@ -859,7 +886,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Only MP4 files are supported..
+        ///   Looks up a localized string similar to MP4 ファイルにだけ対応しています。.
         /// </summary>
         public static string MediaError_UnsupportedContainer {
             get {
@@ -868,7 +895,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The video is not H.264..
+        ///   Looks up a localized string similar to 映像が H.264 ではありません。.
         /// </summary>
         public static string MediaError_UnsupportedVideoCodec {
             get {
@@ -877,7 +904,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This H.264 format is not supported. Use 8-bit 4:2:0, Baseline, Main or High, Level 5.1 or lower..
+        ///   Looks up a localized string similar to この H.264 の形式には対応していません。8 ビット 4:2:0、Baseline／Main／High、レベル 5.1 以下の素材を使用してください。.
         /// </summary>
         public static string MediaError_UnsupportedVideoFormat {
             get {
@@ -886,7 +913,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The audio encoder did not produce AAC-LC, 48 kHz stereo..
+        ///   Looks up a localized string similar to 音声エンコーダーが AAC-LC・48 kHz・ステレオを出力しませんでした。.
         /// </summary>
         public static string OutputError_AudioConfigMismatch {
             get {
@@ -895,7 +922,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The operation was cancelled..
+        ///   Looks up a localized string similar to 操作を取り消しました。.
         /// </summary>
         public static string OutputError_Cancelled {
             get {
@@ -904,7 +931,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not connect to the server..
+        ///   Looks up a localized string similar to サーバーに接続できませんでした。.
         /// </summary>
         public static string OutputError_ConnectFailed {
             get {
@@ -913,7 +940,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The encoder stopped with an error..
+        ///   Looks up a localized string similar to エンコーダーがエラーで停止しました。.
         /// </summary>
         public static string OutputError_EncoderFailed {
             get {
@@ -922,7 +949,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Windows encoder is not available..
+        ///   Looks up a localized string similar to Windows のエンコーダーを使用できません。.
         /// </summary>
         public static string OutputError_EncoderUnavailable {
             get {
@@ -931,7 +958,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server name could not be resolved..
+        ///   Looks up a localized string similar to サーバー名を解決できませんでした。.
         /// </summary>
         public static string OutputError_HostNotFound {
             get {
@@ -940,7 +967,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No error..
+        ///   Looks up a localized string similar to エラーはありません。.
         /// </summary>
         public static string OutputError_None {
             get {
@@ -949,7 +976,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server rejected the stream. Check the URL and stream key, and that RTMP-In is turned on for the meeting..
+        ///   Looks up a localized string similar to サーバーがストリームを拒否しました。URL とストリームのキー、および会議で RTMP-In が有効になっているかを確認してください。.
         /// </summary>
         public static string OutputError_PublishRejected {
             get {
@@ -958,7 +985,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The bundled FFmpeg runtime is not available..
+        ///   Looks up a localized string similar to 同梱の FFmpeg ランタイムを使用できません。.
         /// </summary>
         public static string OutputError_RuntimeUnavailable {
             get {
@@ -967,7 +994,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server did not respond in time..
+        ///   Looks up a localized string similar to サーバーが時間内に応答しませんでした。.
         /// </summary>
         public static string OutputError_TimedOut {
             get {
@@ -976,7 +1003,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The secure connection failed because the server certificate could not be verified..
+        ///   Looks up a localized string similar to サーバー証明書を検証できなかったため、安全な接続に失敗しました。.
         /// </summary>
         public static string OutputError_TlsFailed {
             get {
@@ -985,7 +1012,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An unknown error occurred in the output..
+        ///   Looks up a localized string similar to 送出中に不明なエラーが発生しました。.
         /// </summary>
         public static string OutputError_Unknown {
             get {
@@ -994,7 +1021,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Data could not be sent. The connection may have been lost..
+        ///   Looks up a localized string similar to データを送信できませんでした。接続が切れた可能性があります。.
         /// </summary>
         public static string OutputError_WriteFailed {
             get {
@@ -1003,7 +1030,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Take next when the clip ends.
+        ///   Looks up a localized string similar to 再生終了時に次を自動送出.
         /// </summary>
         public static string Playlist_Auto {
             get {
@@ -1012,7 +1039,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Move down.
+        ///   Looks up a localized string similar to 下へ.
         /// </summary>
         public static string Playlist_Down {
             get {
@@ -1021,7 +1048,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Clip duration: {0}.
+        ///   Looks up a localized string similar to 素材の長さ：{0}.
         /// </summary>
         public static string Playlist_Duration {
             get {
@@ -1030,7 +1057,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Change start position….
+        ///   Looks up a localized string similar to 開始位置を変更….
         /// </summary>
         public static string Playlist_EditStart {
             get {
@@ -1039,7 +1066,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select a clip in the media pool and choose Add to queue..
+        ///   Looks up a localized string similar to メディアプールで素材を選び、「キューに追加」を押してください。.
         /// </summary>
         public static string Playlist_Empty {
             get {
@@ -1048,7 +1075,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The entry was changed or taken. The start position was not applied..
+        ///   Looks up a localized string similar to 対象の項目が変更または送出されたため、開始位置を変更しませんでした。.
         /// </summary>
         public static string Playlist_EntryChanged {
             get {
@@ -1057,7 +1084,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The saved playout queue could not be loaded..
+        ///   Looks up a localized string similar to 保存した送出キューを読み込めませんでした。.
         /// </summary>
         public static string Playlist_LoadError {
             get {
@@ -1066,7 +1093,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not take {0}. {1}.
+        ///   Looks up a localized string similar to {0} を送出できません。{1}.
         /// </summary>
         public static string Playlist_MediaError {
             get {
@@ -1075,7 +1102,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not take {0}. It remains first in the queue..
+        ///   Looks up a localized string similar to {0} を送出できませんでした。先頭に残しています。.
         /// </summary>
         public static string Playlist_NotSent {
             get {
@@ -1084,7 +1111,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The playout queue could not be saved. These changes will not survive a restart..
+        ///   Looks up a localized string similar to 送出キューを保存できませんでした。今回の変更は再起動後に復元できません。.
         /// </summary>
         public static string Playlist_SaveError {
             get {
@@ -1093,7 +1120,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Take first.
+        ///   Looks up a localized string similar to 先頭を送出.
         /// </summary>
         public static string Playlist_Send {
             get {
@@ -1102,7 +1129,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Start.
+        ///   Looks up a localized string similar to 開始位置.
         /// </summary>
         public static string Playlist_Start {
             get {
@@ -1111,7 +1138,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Playout queue.
+        ///   Looks up a localized string similar to 送出キュー.
         /// </summary>
         public static string Playlist_Title {
             get {
@@ -1120,7 +1147,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Move up.
+        ///   Looks up a localized string similar to 上へ.
         /// </summary>
         public static string Playlist_Up {
             get {
@@ -1138,7 +1165,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Available.
+        ///   Looks up a localized string similar to 使用可.
         /// </summary>
         public static string Pool_Available {
             get {
@@ -1147,7 +1174,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Checking….
+        ///   Looks up a localized string similar to 確認中….
         /// </summary>
         public static string Pool_Checking {
             get {
@@ -1156,7 +1183,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Audio.
+        ///   Looks up a localized string similar to 音声.
         /// </summary>
         public static string Pool_ColumnAudio {
             get {
@@ -1165,7 +1192,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Duration.
+        ///   Looks up a localized string similar to 尺.
         /// </summary>
         public static string Pool_ColumnDuration {
             get {
@@ -1174,7 +1201,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Clip.
+        ///   Looks up a localized string similar to 素材名.
         /// </summary>
         public static string Pool_ColumnName {
             get {
@@ -1183,7 +1210,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Status.
+        ///   Looks up a localized string similar to 状態.
         /// </summary>
         public static string Pool_ColumnStatus {
             get {
@@ -1192,7 +1219,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Video.
+        ///   Looks up a localized string similar to 映像.
         /// </summary>
         public static string Pool_ColumnVideo {
             get {
@@ -1201,7 +1228,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Drop MP4 files here or press Add files..
+        ///   Looks up a localized string similar to MP4 ファイルをここにドロップするか、「ファイルを追加」を押してください。.
         /// </summary>
         public static string Pool_DropHint {
             get {
@@ -1210,7 +1237,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Media pool.
+        ///   Looks up a localized string similar to メディアプール.
         /// </summary>
         public static string Pool_Header {
             get {
@@ -1219,7 +1246,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to None.
+        ///   Looks up a localized string similar to なし.
         /// </summary>
         public static string Pool_NoAudio {
             get {
@@ -1228,7 +1255,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unavailable. {0}.
+        ///   Looks up a localized string similar to 使用不可。{0}.
         /// </summary>
         public static string Pool_Unavailable {
             get {
@@ -1246,7 +1273,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The measured video bitrate is more than 15% above the selected value. The encoder cannot bring this footage down to the setting..
+        ///   Looks up a localized string similar to 映像の実測値が設定値を15%超えています。この素材では、エンコーダーが設定値まで下げきれていません。.
         /// </summary>
         public static string Program_AboveTarget {
             get {
@@ -1255,7 +1282,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Audio.
+        ///   Looks up a localized string similar to 音声.
         /// </summary>
         public static string Program_AudioLevel {
             get {
@@ -1264,7 +1291,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 720p · 30 fps · {0} / {1} kbps · video measured {2}.
+        ///   Looks up a localized string similar to 720p · 30 fps · {0} / {1} kbps · 映像実測 {2}.
         /// </summary>
         public static string Program_Details {
             get {
@@ -1273,7 +1300,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Program.
+        ///   Looks up a localized string similar to 配信中.
         /// </summary>
         public static string Program_Header {
             get {
@@ -1282,7 +1309,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sending black and silence.
+        ///   Looks up a localized string similar to 黒画面と無音を送出中.
         /// </summary>
         public static string Program_Holding {
             get {
@@ -1291,7 +1318,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Local view of the sent picture.
+        ///   Looks up a localized string similar to ローカル送出映像.
         /// </summary>
         public static string Program_LocalTag {
             get {
@@ -1300,7 +1327,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to measuring.
+        ///   Looks up a localized string similar to 計測中.
         /// </summary>
         public static string Program_Measuring {
             get {
@@ -1309,7 +1336,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Not sending.
+        ///   Looks up a localized string similar to 送出していません.
         /// </summary>
         public static string Program_NotSending {
             get {
@@ -1318,7 +1345,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} · {1} left.
+        ///   Looks up a localized string similar to {0} · 残り {1}.
         /// </summary>
         public static string Program_Position {
             get {
@@ -1327,7 +1354,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Applied: {0}.
+        ///   Looks up a localized string similar to 適用済み: {0}.
         /// </summary>
         public static string Settings_Applied {
             get {
@@ -1336,7 +1363,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Audio (AAC-LC, 48 kHz stereo).
+        ///   Looks up a localized string similar to 音声（AAC-LC、48 kHz・ステレオ）.
         /// </summary>
         public static string Settings_AudioBitrate {
             get {
@@ -1345,7 +1372,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} (default).
+        ///   Looks up a localized string similar to {0}（既定）.
         /// </summary>
         public static string Settings_DefaultChoice {
             get {
@@ -1354,7 +1381,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Destination.
+        ///   Looks up a localized string similar to 送出先.
         /// </summary>
         public static string Settings_DestinationHeader {
             get {
@@ -1363,7 +1390,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Paste the two values that Teams shows for the meeting. Apply only checks the input; nothing is sent until you press Take. The URL and key are kept in memory and are not saved..
+        ///   Looks up a localized string similar to Teams の会議で表示される2つの値を貼り付けてください。「適用」は入力を検査するだけで、「送出」を押すまで何も送信しません。URL とキーはメモリー上にだけ保持し、保存しません。.
         /// </summary>
         public static string Settings_DestinationHelp {
             get {
@@ -1372,7 +1399,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Edited. Press Apply to use the new values..
+        ///   Looks up a localized string similar to 変更があります。「適用」を押すと新しい値を使います。.
         /// </summary>
         public static string Settings_Edited {
             get {
@@ -1381,7 +1408,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to These settings cannot be changed while connecting or streaming. Stop streaming to change them..
+        ///   Looks up a localized string similar to 接続中と配信中は変更できません。変更するには配信を停止してください。.
         /// </summary>
         public static string Settings_Locked {
             get {
@@ -1390,7 +1417,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Not applied.
+        ///   Looks up a localized string similar to 未適用.
         /// </summary>
         public static string Settings_NotApplied {
             get {
@@ -1399,7 +1426,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unencrypted RTMP.
+        ///   Looks up a localized string similar to 暗号化なしの RTMP.
         /// </summary>
         public static string Settings_PlaintextApplied {
             get {
@@ -1408,7 +1435,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Output quality.
+        ///   Looks up a localized string similar to 送出品質.
         /// </summary>
         public static string Settings_QualityHeader {
             get {
@@ -1417,7 +1444,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The selected values are used from the next session started with Take. Settings of 1,000 kbps or less suit slides and footage with little motion; with detailed or fast-moving footage the encoder can exceed the selected value..
+        ///   Looks up a localized string similar to 選んだ値は、次に「送出」で始めるセッションから使われます。1,000 kbps 以下はスライドや動きの少ない素材向けです。細かい模様や動きの多い素材では、実際の値が設定を上回ることがあります。.
         /// </summary>
         public static string Settings_QualityHelp {
             get {
@@ -1426,7 +1453,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The settings could not be saved. Your selection is used until TallyCaster exits..
+        ///   Looks up a localized string similar to 設定を保存できませんでした。選んだ内容は TallyCaster を終了するまで使われます。.
         /// </summary>
         public static string Settings_SaveFailed {
             get {
@@ -1435,7 +1462,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Server ingest URL.
+        ///   Looks up a localized string similar to サーバー取り込み URL.
         /// </summary>
         public static string Settings_ServerUrl {
             get {
@@ -1444,7 +1471,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Stream key.
+        ///   Looks up a localized string similar to ストリームのキー.
         /// </summary>
         public static string Settings_StreamKey {
             get {
@@ -1453,7 +1480,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Upload bandwidth needed: {0} or more (twice the total bitrate)..
+        ///   Looks up a localized string similar to 必要な上り帯域の目安: {0} 以上（合計ビットレートの2倍）.
         /// </summary>
         public static string Settings_Uplink {
             get {
@@ -1462,7 +1489,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Video (H.264, CBR).
+        ///   Looks up a localized string similar to 映像（H.264、CBR）.
         /// </summary>
         public static string Settings_VideoBitrate {
             get {
@@ -1471,7 +1498,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to JSON files (*.json)|*.json.
+        ///   Looks up a localized string similar to JSON ファイル (*.json)|*.json.
         /// </summary>
         public static string Show_Filter {
             get {
@@ -1480,7 +1507,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Load queue and media pool.
+        ///   Looks up a localized string similar to キュー・メディアプール読み込み.
         /// </summary>
         public static string Show_Load {
             get {
@@ -1489,7 +1516,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Stop streaming before loading a show..
+        ///   Looks up a localized string similar to 配信を停止してから読み込んでください。.
         /// </summary>
         public static string Show_LoadBlocked {
             get {
@@ -1498,7 +1525,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not load the JSON file. Check its location and format..
+        ///   Looks up a localized string similar to JSON ファイルを読み込めませんでした。ファイルの場所と形式を確認してください。.
         /// </summary>
         public static string Show_LoadError {
             get {
@@ -1507,7 +1534,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Load the media pool and playout queue while streaming is stopped..
+        ///   Looks up a localized string similar to 配信停止中にメディアプールと送出キューを読み込みます。.
         /// </summary>
         public static string Show_LoadHint {
             get {
@@ -1516,7 +1543,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Replace the current media pool and playout queue with the contents of this file?.
+        ///   Looks up a localized string similar to 現在のメディアプールと送出キューを、ファイルの内容で置き換えますか？.
         /// </summary>
         public static string Show_Replace {
             get {
@@ -1525,7 +1552,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Save queue and media pool.
+        ///   Looks up a localized string similar to キュー・メディアプール保存.
         /// </summary>
         public static string Show_Save {
             get {
@@ -1534,7 +1561,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not save the JSON file. Check the destination..
+        ///   Looks up a localized string similar to JSON ファイルを保存できませんでした。保存先を確認してください。.
         /// </summary>
         public static string Show_SaveError {
             get {
@@ -1543,7 +1570,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Save the media pool and playout queue together..
+        ///   Looks up a localized string similar to メディアプールと送出キューをまとめて保存します。.
         /// </summary>
         public static string Show_SaveHint {
             get {
@@ -1552,7 +1579,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Connecting.
+        ///   Looks up a localized string similar to 接続中.
         /// </summary>
         public static string State_Connecting {
             get {
@@ -1561,7 +1588,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Disconnected.
+        ///   Looks up a localized string similar to 切断.
         /// </summary>
         public static string State_Faulted {
             get {
@@ -1570,7 +1597,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sending standby picture.
+        ///   Looks up a localized string similar to 待機映像を送出中.
         /// </summary>
         public static string State_Holding {
             get {
@@ -1579,7 +1606,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Not connected.
+        ///   Looks up a localized string similar to 未接続.
         /// </summary>
         public static string State_Idle {
             get {
@@ -1588,7 +1615,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Live.
+        ///   Looks up a localized string similar to 送出中.
         /// </summary>
         public static string State_Live {
             get {
@@ -1597,7 +1624,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Stopping.
+        ///   Looks up a localized string similar to 停止中.
         /// </summary>
         public static string State_Stopping {
             get {
@@ -1606,7 +1633,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Connecting to {0}….
+        ///   Looks up a localized string similar to {0} に接続しています….
         /// </summary>
         public static string Status_Connecting {
             get {
@@ -1615,7 +1642,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Disconnected.
+        ///   Looks up a localized string similar to 切断.
         /// </summary>
         public static string Status_Disconnected {
             get {
@@ -1624,7 +1651,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sending stopped. {0} Check the network and the settings, then press Take to connect again..
+        ///   Looks up a localized string similar to 送出が止まりました。{0} 回線と設定を確認し、「送出」で接続し直してください。.
         /// </summary>
         public static string Status_Faulted {
             get {
@@ -1633,7 +1660,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} has ended. The connection is still open..
+        ///   Looks up a localized string similar to {0} が終わりました。接続は維持されています。.
         /// </summary>
         public static string Status_HoldingEnd {
             get {
@@ -1642,7 +1669,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} could not be read: {1} The connection is still open..
+        ///   Looks up a localized string similar to {0} を読み取れませんでした。{1} 接続は維持されています。.
         /// </summary>
         public static string Status_HoldingReadFailed {
             get {
@@ -1651,7 +1678,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sending to {0}..
+        ///   Looks up a localized string similar to {0} へ送出しています。.
         /// </summary>
         public static string Status_Live {
             get {
@@ -1660,7 +1687,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter the server ingest URL and stream key in Streaming settings, then press Apply..
+        ///   Looks up a localized string similar to 「配信設定」でサーバー取り込み URL とストリームのキーを入力し、「適用」を押してください。.
         /// </summary>
         public static string Status_NoTarget {
             get {
@@ -1678,7 +1705,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Press Take to connect to {0} and start sending..
+        ///   Looks up a localized string similar to 「送出」を押すと {0} に接続して送出を始めます。.
         /// </summary>
         public static string Status_ReadyToSend {
             get {
@@ -1687,7 +1714,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Last position sent: {0} at {1}.
+        ///   Looks up a localized string similar to 最後に送信できた位置: {0} の {1}.
         /// </summary>
         public static string Status_Recovery {
             get {
@@ -1696,7 +1723,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Closing the connection….
+        ///   Looks up a localized string similar to 接続を閉じています….
         /// </summary>
         public static string Status_Stopping {
             get {
@@ -1705,7 +1732,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Still images (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp.
+        ///   Looks up a localized string similar to 静止画 (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp.
         /// </summary>
         public static string Still_Filter {
             get {
@@ -1714,7 +1741,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Emergency still image.
+        ///   Looks up a localized string similar to 緊急送出用の静止画.
         /// </summary>
         public static string Still_Header {
             get {
@@ -1723,7 +1750,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select a JPG, PNG or BMP before streaming. Send still replaces the program picture and mutes the sound until released..
+        ///   Looks up a localized string similar to 配信前に JPG・PNG・BMP の画像を選びます。配信画面で「静止画送出」を押すと、解除するまでこの画像と無音を送出します。.
         /// </summary>
         public static string Still_Help {
             get {
@@ -1732,7 +1759,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not load the image. Select a readable JPG, PNG or BMP..
+        ///   Looks up a localized string similar to 画像を読み込めませんでした。読み取り可能な JPG・PNG・BMP を選んでください。.
         /// </summary>
         public static string Still_LoadFailed {
             get {
@@ -1741,7 +1768,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sending still image and silence..
+        ///   Looks up a localized string similar to 静止画と無音を送出中です。.
         /// </summary>
         public static string Still_OnAir {
             get {
@@ -1750,7 +1777,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Release still.
+        ///   Looks up a localized string similar to 静止画を解除.
         /// </summary>
         public static string Still_Release {
             get {
@@ -1759,7 +1786,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Choose image….
+        ///   Looks up a localized string similar to 画像を選択….
         /// </summary>
         public static string Still_Select {
             get {
@@ -1768,7 +1795,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Send still.
+        ///   Looks up a localized string similar to 静止画送出.
         /// </summary>
         public static string Still_Send {
             get {
@@ -1777,7 +1804,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Dashboard.
+        ///   Looks up a localized string similar to ダッシュボード.
         /// </summary>
         public static string Tab_Dashboard {
             get {
@@ -1786,7 +1813,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Logs.
+        ///   Looks up a localized string similar to ログ.
         /// </summary>
         public static string Tab_Logs {
             get {
@@ -1795,7 +1822,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Streaming settings.
+        ///   Looks up a localized string similar to 配信設定.
         /// </summary>
         public static string Tab_Settings {
             get {
@@ -1804,7 +1831,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not load the thumbnail..
+        ///   Looks up a localized string similar to サムネイルを取得できませんでした。.
         /// </summary>
         public static string Thumbnail_Unavailable {
             get {
@@ -1813,7 +1840,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enable live controls for this take.
+        ///   Looks up a localized string similar to 映像コントロール（この素材のみ）.
         /// </summary>
         public static string Transport_Enable {
             get {
@@ -1822,7 +1849,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} failed: {1}.
+        ///   Looks up a localized string similar to 「{0}」に失敗しました: {1}.
         /// </summary>
         public static string Transport_Failed {
             get {
@@ -1831,7 +1858,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fast-forward 10 s.
+        ///   Looks up a localized string similar to 10 秒進む.
         /// </summary>
         public static string Transport_FastForward {
             get {
@@ -1840,7 +1867,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pause.
+        ///   Looks up a localized string similar to 一時停止.
         /// </summary>
         public static string Transport_Pause {
             get {
@@ -1849,7 +1876,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Paused · sending still picture and silence.
+        ///   Looks up a localized string similar to 一時停止中 · 静止画と無音を送出.
         /// </summary>
         public static string Transport_Paused {
             get {
@@ -1858,7 +1885,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Play.
+        ///   Looks up a localized string similar to 再生.
         /// </summary>
         public static string Transport_Play {
             get {
@@ -1867,7 +1894,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Rewind 10 s.
+        ///   Looks up a localized string similar to 10 秒戻る.
         /// </summary>
         public static string Transport_Rewind {
             get {

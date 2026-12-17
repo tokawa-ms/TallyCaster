@@ -46,7 +46,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
     private bool _taking;
     private bool _autoAdvance = true;
     private bool _disposed;
-    private string? _message;
+    private Func<string>? _message;
 
     internal PlaylistViewModel(PlayoutController controller, PlaylistStore store,
         Func<string, Task<RegistrationResult>> register, Func<bool> canSend, Action<PlaylistIssue, string?> report,
@@ -69,7 +69,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
         {
-            Message = UiText.Get("Playlist_LoadError");
+            SetMessage(() => UiText.Get("Playlist_LoadError"));
             _report(PlaylistIssue.Load, null);
         }
     }
@@ -80,7 +80,9 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
     public RelayCommand UpCommand { get; }
     public RelayCommand DownCommand { get; }
     public AsyncRelayCommand SendHeadCommand { get; }
-    public string? Message { get => _message; private set => Set(ref _message, value); }
+    public string? Message => _message?.Invoke();
+    private void SetMessage(Func<string>? message) => Set(ref _message, message, nameof(Message));
+    internal void RefreshLanguage() => OnPropertyChanged(nameof(Message));
     internal PlaylistItem? Head => _items.FirstOrDefault();
     internal bool CanEdit => !_disposed && !_taking && _controller.Snapshot.CanEditCue;
 
@@ -107,7 +109,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         _items.Clear();
         foreach (var entry in entries) _items.Add(new(entry));
         Selected = Head;
-        Message = null;
+        SetMessage(null);
         _handledEnd = _controller.Snapshot.HoldReason;
         return QueueChangedAsync();
     }
@@ -117,7 +119,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         ObjectDisposedException.ThrowIf(_disposed, this);
         if (atFront && !CanEdit)
         {
-            Message = UiText.Get("Cue_Busy");
+            SetMessage(() => UiText.Get("Cue_Busy"));
             return Task.CompletedTask;
         }
         if (IsEmpty) _handledEnd = _controller.Snapshot.HoldReason;
@@ -152,18 +154,18 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         if (start is null || start == original.InPoint || _disposed) return;
         if (!_items.Contains(item) || item.Entry != original)
         {
-            Message = UiText.Get("Playlist_EntryChanged");
+            SetMessage(() => UiText.Get("Playlist_EntryChanged"));
             return;
         }
         if (!CanEdit)
         {
-            Message = UiText.Get("Cue_Busy");
+            SetMessage(() => UiText.Get("Cue_Busy"));
             return;
         }
         var error = InPoint.Validate(start.Value, asset.Duration);
         if (error != InPointError.None)
         {
-            Message = UiText.Describe(error, asset.Duration);
+            SetMessage(() => UiText.Describe(error, asset.Duration));
             return;
         }
 
@@ -232,15 +234,15 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
 
     private void ReportMediaError(PlaylistItem item, Exception ex)
     {
-        string reason = ex switch
+        string reasonKey = ex switch
         {
-            MediaException media => UiText.Describe(media.Error),
-            OutputException output => UiText.Describe(output.Error),
-            UnauthorizedAccessException => UiText.Describe(MediaError.AccessDenied),
-            _ => UiText.Describe(MediaError.ReadFailed),
+            MediaException media => "MediaError_" + media.Error,
+            OutputException output => "OutputError_" + output.Error,
+            UnauthorizedAccessException => "MediaError_AccessDenied",
+            _ => "MediaError_ReadFailed",
         };
-        Message = UiText.Format("Playlist_MediaError", item.Name, reason);
-        _report(PlaylistIssue.Prepare, reason);
+        SetMessage(() => UiText.Format("Playlist_MediaError", item.Name, UiText.Get(reasonKey)));
+        _report(PlaylistIssue.Prepare, UiText.Get(reasonKey));
     }
 
     private bool MatchesCue(CueStatus cue) => Head is { Asset: not null } head &&
@@ -289,7 +291,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
             }
             else if (result is TakeResult.MediaFailed or TakeResult.OutputFailed)
             {
-                Message = UiText.Format("Playlist_NotSent", head.Name);
+                SetMessage(() => UiText.Format("Playlist_NotSent", head.Name));
                 AutoAdvance = false;
             }
         }
@@ -319,7 +321,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
 
     private Task QueueChangedAsync()
     {
-        if (Head != _previewHead) Message = null;
+        if (Head != _previewHead) SetMessage(null);
         Save();
         OnPropertyChanged(nameof(IsEmpty));
         Task preparation = PrepareHeadAsync();
@@ -335,7 +337,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Message = UiText.Get("Playlist_SaveError");
+            SetMessage(() => UiText.Get("Playlist_SaveError"));
             _report(PlaylistIssue.Save, null);
         }
     }

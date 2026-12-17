@@ -31,7 +31,7 @@ public sealed class ProgramMonitorViewModel : ObservableObject
     private bool _transportEnabled;
     private bool _transportBusy;
     private bool _isPaused;
-    private string? _transportErrorText;
+    private Func<string>? _transportError;
 
     public ProgramMonitorViewModel() : this(null) { }
 
@@ -94,11 +94,10 @@ public sealed class ProgramMonitorViewModel : ObservableObject
     }
 
     /// <summary>Safe to log: only localized operation captions and error categories, never exception text.</summary>
-    public string? TransportErrorText
-    {
-        get => _transportErrorText;
-        private set => Set(ref _transportErrorText, value);
-    }
+    public string? TransportErrorText => _transportError?.Invoke();
+
+    // Refresh all bindings without reporting the existing transport error as a new log entry.
+    internal void RefreshLanguage() => OnPropertyChanged(string.Empty);
 
     public ImageSource? Image
     {
@@ -151,7 +150,7 @@ public sealed class ProgramMonitorViewModel : ObservableObject
         private set => Set(ref _audioLevel, value);
     }
 
-    /// <summary>"720p · 30 fps · 2,000 / 128 kbps · video measured 2,020 kbps" (REQ-009).</summary>
+    /// <summary>"720p · 30 fps · 2,000 / 128 kbps · video bitrate: 2,020 kbps" (REQ-009).</summary>
     public string DetailText
     {
         get => _detailText;
@@ -231,7 +230,7 @@ public sealed class ProgramMonitorViewModel : ObservableObject
     {
         long id = _transportTakeId;
         _transportBusy = true;
-        TransportErrorText = null;
+        Set(ref _transportError, null, nameof(TransportErrorText));
         NotifyTransportCommands();
         try
         {
@@ -239,13 +238,14 @@ public sealed class ProgramMonitorViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            string reason = ex switch
+            string reasonKey = ex switch
             {
-                MediaException media => UiText.Describe(media.Error),
-                OutputException output => UiText.Describe(output.Error),
-                _ => UiText.Describe(MediaError.Unknown),
+                MediaException media => "MediaError_" + media.Error,
+                OutputException output => "OutputError_" + output.Error,
+                _ => "MediaError_Unknown",
             };
-            TransportErrorText = UiText.Format("Transport_Failed", UiText.Get($"Transport_{operation}"), reason);
+            _transportError = () => UiText.Format("Transport_Failed", UiText.Get($"Transport_{operation}"), UiText.Get(reasonKey));
+            OnPropertyChanged(nameof(TransportErrorText));
         }
         finally
         {
@@ -261,7 +261,7 @@ public sealed class ProgramMonitorViewModel : ObservableObject
             status is { IsHolding: false, Asset: not null } && status.Asset == snapshot.ProgramAsset;
         if (snapshot.ProgramTakeId != _transportTakeId)
         {
-            TransportErrorText = null;
+            Set(ref _transportError, null, nameof(TransportErrorText));
         }
 
         if (snapshot.ProgramTakeId != _transportTakeId || !available)
