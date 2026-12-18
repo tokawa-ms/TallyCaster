@@ -19,6 +19,22 @@
   <data name="Language_Label"><value>Language</value></data>
   <data name="Language_Japanese"><value>日本語</value></data>
   <data name="Language_English"><value>English</value></data>
+  <data name="Schedule_Title"><value>Schedule stream…</value></data>
+  <data name="Schedule_Hint"><value>Apply a destination and prepare the first queued clip before scheduling a start.</value></data>
+  <data name="Schedule_LocalTime"><value>Local start time (24-hour clock)</value></data>
+  <data name="Schedule_Date"><value>Date</value></data>
+  <data name="Schedule_Hour"><value>Hour</value></data>
+  <data name="Schedule_Minute"><value>Minute</value></data>
+  <data name="Schedule_Second"><value>Second</value></data>
+  <data name="Schedule_Help"><value>TallyCaster will connect and send this clip automatically. Keep the app open and the PC awake. Changing the first clip or its start position, reapplying the destination or taking manually cancels the schedule.</value></data>
+  <data name="Schedule_Invalid"><value>Choose a future time. Avoid times skipped or repeated by a daylight saving change.</value></data>
+  <data name="Schedule_Apply"><value>Schedule</value></data>
+  <data name="Schedule_Cancel"><value>Cancel schedule</value></data>
+  <data name="Schedule_Pending"><value>Scheduled to connect to {1} at {0}.</value></data>
+  <data name="Schedule_Unavailable"><value>Could not schedule the stream. Check the time, destination and first queued clip.</value></data>
+  <data name="Schedule_Changed"><value>Playout changed. Schedule cancelled.</value></data>
+  <data name="Schedule_Missed"><value>Start missed by 1 min or more. Cancelled.</value></data>
+  <data name="Schedule_Exit"><value>Cancel the scheduled stream and exit?</value></data>
   <data name="Tab_Dashboard" xml:space="preserve">
     <value>Dashboard</value>
   </data>
@@ -189,7 +205,7 @@
     <value>Stream key</value>
   </data>
   <data name="Settings_DestinationHelp" xml:space="preserve">
-    <value>Paste the two values that Teams shows for the meeting. Apply only checks the input; nothing is sent until you press Take. The URL and key are kept in memory and are not saved.</value>
+    <value>Paste the two values that Teams shows for the meeting. Apply only checks the input. Sending starts on Take or at the scheduled time. The URL and key are kept in memory and are not saved.</value>
   </data>
   <data name="Settings_Applied" xml:space="preserve">
     <value>Applied: {0}</value>

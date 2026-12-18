@@ -8,7 +8,7 @@ Set the destination, output quality and emergency still **before going live**. T
 
 1. Check that the organizer has enabled RTMP-In. Get the **Server ingest URL** and **Stream key** from the same meeting.
 2. In **Streaming settings**, paste each value into its own field. Do not append the key to the URL.
-3. Select **Apply**. Repeat this after editing either field. Applying checks the format. The actual connection starts when you select **Take**.
+3. Select **Apply**. Repeat this after editing either field. Applying checks the format. The connection starts when you select **Take** or at the [scheduled time](live.md).
 
 The URL and key are discarded when you close TallyCaster. Enter them again next time. Keep real values out of screenshots, screen shares and support requests.
 

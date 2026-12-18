@@ -14,6 +14,9 @@ public interface IUserPrompt
     /// <summary>Edits the selected occurrence's start, returning null on cancel.</summary>
     TimeSpan? EditStart(string name, TimeSpan current, TimeSpan duration);
 
+    /// <summary>Chooses a one-time start for the prepared clip and applied host, or null on cancel.</summary>
+    DateTimeOffset? ScheduleStart(string clip, string destination);
+
     /// <summary>Chooses a JSON file for both lists. Returns null on cancel.</summary>
     string? PickShowFile(bool save);
 

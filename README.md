@@ -1,8 +1,8 @@
 ![TallyCaster](docs/assets/banner.svg)
 
-![バージョン 0.3.1、Windows 11 x64、.NET 10、RTMP／RTMPS](docs/assets/badges.svg)
+![バージョン 0.3.2、Windows 11 x64、.NET 10、RTMP／RTMPS](docs/assets/badges.svg)
 
-日本語 · [English](README-en.md) · [操作ガイド](https://tokawa-ms.github.io/TallyCaster/) · [ダウンロード（v0.3.1）](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.1)
+日本語 · [English](README-en.md) · [操作ガイド](https://tokawa-ms.github.io/TallyCaster/) · [ダウンロード（v0.3.2）](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.2)
 
 TallyCaster は、手元の MP4 動画を Microsoft Teams 会議の RTMP-In に送出する Windows アプリです。例えば、開会前の案内、本編、休憩映像を番組順に並べ、それぞれ指定した位置から再生できます。素材が切り替わっても会議への接続とエンコーダーは維持されます。実際の Teams 会議で、RTMP-In への取り込みと会議内での受信を確認しています。
 
@@ -10,9 +10,9 @@ TallyCaster は、手元の MP4 動画を Microsoft Teams 会議の RTMP-In に�
 
 ## インストールと更新
 
-[GitHub Releases](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.1) の **Assets** から MSI または ZIP をダウンロードします。各ファイルの SHA-256 も公開しています。MSI は未署名です。
+[GitHub Releases](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.2) の **Assets** から MSI または ZIP をダウンロードします。各ファイルの SHA-256 も公開しています。MSI は未署名です。
 
-Windows 11 x64 で `TallyCaster-0.3.1-win-x64.msi` を実行し、管理者権限でインストールします。スタートメニューから TallyCaster を起動できます。更新時は配信を停止してアプリを閉じ、新しいバージョンの MSI を実行してください。旧版を先に削除する必要はありません。古いバージョンへの上書きはできません。
+Windows 11 x64 で `TallyCaster-0.3.2-win-x64.msi` を実行し、管理者権限でインストールします。スタートメニューから TallyCaster を起動できます。更新時は配信を停止してアプリを閉じ、新しいバージョンの MSI を実行してください。旧版を先に削除する必要はありません。古いバージョンへの上書きはできません。
 
 インストールせずに使う場合は、ZIP をすべて展開して `TallyCaster.exe` を起動します。ZIP 版から MSI 版に移る場合は初回インストールとなり、展開済みのフォルダーは残ります。同じ Windows ユーザーなら、表示言語、画質設定、静止画のパスと未送出のキューを引き継げます。メディアプールも残すには終了前に JSON に保存してください。
 
@@ -28,9 +28,13 @@ Windows 11 x64 で `TallyCaster-0.3.1-win-x64.msi` を実行し、管理者権�
 2. 右下の「メディアプール」に MP4 をドロップします。素材をダブルクリックするか、選択して「キューに追加」を押すと、左下の「送出キュー」の末尾に入ります。同じファイルを複数回追加することもできます。
 3. キューの先頭が左上の「素材プレビュー」に自動で表示されます。途中から使うときは、映像を見ながら「この位置を開始点にする」を押すか、開始位置を `分:秒` で入力して「設定」を押します。この開始位置はキューのその項目に保存されます。「上へ」「下へ」で先頭を変更すると、プレビューも切り替わります。
 4. プレビューの「送出」またはキューの「先頭を送出」を押します。素材がオンエアになった時点でその項目がキューから外れ、次の素材がプレビューに入ります。接続や送出に失敗した場合、先頭の項目は残ります。
-5. 「再生終了時に次を自動送出」は起動時にオンです。配信中の素材が正常に終わると、次の素材を送出します。手動で切り替える場合はオフにしてください。最初の配信は自動では始まりません。
+5. 「再生終了時に次を自動送出」は起動時にオンです。配信中の素材が正常に終わると、次の素材を送出します。手動で切り替える場合はオフにしてください。
 
 送出キューでは、先頭以外の行も右クリックして「開始位置を変更…」を選び、`分:秒` を入力して「適用」を押せます。同じ動画が複数あっても、変更されるのはその行だけです。左端のサムネイルには、メディアプールでは冒頭付近、送出キューでは各行の開始位置の映像が表示されます。
+
+### 予約配信
+
+手順 4 で「送出」を押す代わりに、画面上部の「予約配信…」を開きます。PC の現地時刻で日付・時・分・秒を選び、「予約する」を押します。指定時刻になると、キューの先頭を送出するための接続を開始します。配信が始まるまでアプリを起動したままにし、PC のスリープを防いでください。開始前は「予約を解除」で取り消せます。[予約が解除される条件](docs/live.md)も確認してください。
 
 ### メディアプールと送出キューの保存・読み込み
 
@@ -96,6 +100,6 @@ Docsify とプラグインは `docs` に同梱しています。公開元は `ma
 
 TallyCaster のソースコードは [MIT License](LICENSE) で公開しています。同梱する FFmpeg などのコンポーネントには、それぞれのライセンスが適用されます。対象と条件は[サードパーティ表記](THIRD-PARTY-NOTICES.md)にまとめています。
 
-TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 以降](licenses/FFmpeg/COPYING.LGPLv2.1)で使用しています。[v0.3.1 の配布物](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.1)には、アプリのフォルダー内の `sources\FFmpeg-n8.1.3.tar.gz` に対応する FFmpeg のソース、`eng\media` にビルド設定・スクリプトを同梱しています。互換性のある FFmpeg DLL への差し替えは制限していません。
+TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 以降](licenses/FFmpeg/COPYING.LGPLv2.1)で使用しています。[v0.3.2 の配布物](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.2)には、アプリのフォルダー内の `sources\FFmpeg-n8.1.3.tar.gz` に対応する FFmpeg のソース、`eng\media` にビルド設定・スクリプトを同梱しています。互換性のある FFmpeg DLL への差し替えは制限していません。
 
 操作ガイドに同梱する Docsify とプラグインについては、[Docsify のライセンス](docs/vendor/docsify-5.1.0/LICENSE)と[内包ライブラリの表記](docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md)を参照してください。

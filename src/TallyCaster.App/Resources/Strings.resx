@@ -18,6 +18,22 @@
   <data name="Language_Label"><value>表示言語</value></data>
   <data name="Language_Japanese"><value>日本語</value></data>
   <data name="Language_English"><value>English</value></data>
+  <data name="Schedule_Title"><value>予約配信…</value></data>
+  <data name="Schedule_Hint"><value>送出先を適用し、キューの先頭が送出できる状態になったら、配信開始日時を予約できます。</value></data>
+  <data name="Schedule_LocalTime"><value>開始日時（PC の現地時刻・24 時間制）</value></data>
+  <data name="Schedule_Date"><value>日付</value></data>
+  <data name="Schedule_Hour"><value>時</value></data>
+  <data name="Schedule_Minute"><value>分</value></data>
+  <data name="Schedule_Second"><value>秒</value></data>
+  <data name="Schedule_Help"><value>指定時刻に自動で接続し、この素材を送出します。アプリを開いたまま、PC がスリープしないようにしてください。先頭の素材や開始位置の変更、送出先の再適用、手動送出で予約は解除されます。</value></data>
+  <data name="Schedule_Invalid"><value>未来の日時を選択してください。夏時間の切り替えで存在しない時刻や重複する時刻は指定できません。</value></data>
+  <data name="Schedule_Apply"><value>予約する</value></data>
+  <data name="Schedule_Cancel"><value>予約を解除</value></data>
+  <data name="Schedule_Pending"><value>予約配信：{0} に {1} への接続を開始します。</value></data>
+  <data name="Schedule_Unavailable"><value>予約できませんでした。開始日時、送出先、キューの先頭を確認してください。</value></data>
+  <data name="Schedule_Changed"><value>送出内容の変更により予約を解除しました。</value></data>
+  <data name="Schedule_Missed"><value>開始時刻を 1 分以上過ぎたため予約を解除しました。</value></data>
+  <data name="Schedule_Exit"><value>予約配信を解除して終了しますか？</value></data>
   <data name="Tab_Dashboard" xml:space="preserve">
     <value>ダッシュボード</value>
   </data>
@@ -177,7 +193,7 @@
     <value>ストリームのキー</value>
   </data>
   <data name="Settings_DestinationHelp" xml:space="preserve">
-    <value>Teams の会議で表示される2つの値を貼り付けてください。「適用」は入力を検査するだけで、「送出」を押すまで何も送信しません。URL とキーはメモリー上にだけ保持し、保存しません。</value>
+    <value>Teams の会議で表示される2つの値を貼り付けてください。「適用」は入力を検査するだけで、手動送出または予約時刻まで送信しません。URL とキーはメモリー上にだけ保持し、保存しません。</value>
   </data>
   <data name="Settings_Applied" xml:space="preserve">
     <value>適用済み: {0}</value>

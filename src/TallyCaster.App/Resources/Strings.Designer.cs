@@ -1354,6 +1354,150 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 予約する.
+        /// </summary>
+        public static string Schedule_Apply {
+            get {
+                return ResourceManager.GetString("Schedule_Apply", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 予約を解除.
+        /// </summary>
+        public static string Schedule_Cancel {
+            get {
+                return ResourceManager.GetString("Schedule_Cancel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 送出内容の変更により予約を解除しました。.
+        /// </summary>
+        public static string Schedule_Changed {
+            get {
+                return ResourceManager.GetString("Schedule_Changed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 日付.
+        /// </summary>
+        public static string Schedule_Date {
+            get {
+                return ResourceManager.GetString("Schedule_Date", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 予約配信を解除して終了しますか？.
+        /// </summary>
+        public static string Schedule_Exit {
+            get {
+                return ResourceManager.GetString("Schedule_Exit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 指定時刻に自動で接続し、この素材を送出します。アプリを開いたまま、PC がスリープしないようにしてください。先頭の素材や開始位置の変更、送出先の再適用、手動送出で予約は解除されます。.
+        /// </summary>
+        public static string Schedule_Help {
+            get {
+                return ResourceManager.GetString("Schedule_Help", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 送出先を適用し、キューの先頭が送出できる状態になったら、配信開始日時を予約できます。.
+        /// </summary>
+        public static string Schedule_Hint {
+            get {
+                return ResourceManager.GetString("Schedule_Hint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 時.
+        /// </summary>
+        public static string Schedule_Hour {
+            get {
+                return ResourceManager.GetString("Schedule_Hour", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 未来の日時を選択してください。夏時間の切り替えで存在しない時刻や重複する時刻は指定できません。.
+        /// </summary>
+        public static string Schedule_Invalid {
+            get {
+                return ResourceManager.GetString("Schedule_Invalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 開始日時（PC の現地時刻・24 時間制）.
+        /// </summary>
+        public static string Schedule_LocalTime {
+            get {
+                return ResourceManager.GetString("Schedule_LocalTime", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 分.
+        /// </summary>
+        public static string Schedule_Minute {
+            get {
+                return ResourceManager.GetString("Schedule_Minute", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 開始時刻を 1 分以上過ぎたため予約を解除しました。.
+        /// </summary>
+        public static string Schedule_Missed {
+            get {
+                return ResourceManager.GetString("Schedule_Missed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 予約配信：{0} に {1} への接続を開始します。.
+        /// </summary>
+        public static string Schedule_Pending {
+            get {
+                return ResourceManager.GetString("Schedule_Pending", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 秒.
+        /// </summary>
+        public static string Schedule_Second {
+            get {
+                return ResourceManager.GetString("Schedule_Second", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 予約配信….
+        /// </summary>
+        public static string Schedule_Title {
+            get {
+                return ResourceManager.GetString("Schedule_Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 予約できませんでした。開始日時、送出先、キューの先頭を確認してください。.
+        /// </summary>
+        public static string Schedule_Unavailable {
+            get {
+                return ResourceManager.GetString("Schedule_Unavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to 適用済み: {0}.
         /// </summary>
         public static string Settings_Applied {
@@ -1390,7 +1534,7 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Teams の会議で表示される2つの値を貼り付けてください。「適用」は入力を検査するだけで、「送出」を押すまで何も送信しません。URL とキーはメモリー上にだけ保持し、保存しません。.
+        ///   Looks up a localized string similar to Teams の会議で表示される2つの値を貼り付けてください。「適用」は入力を検査するだけで、手動送出または予約時刻まで送信しません。URL とキーはメモリー上にだけ保持し、保存しません。.
         /// </summary>
         public static string Settings_DestinationHelp {
             get {
