@@ -8,6 +8,8 @@ namespace TallyCaster.App;
 
 public partial class MainWindow : Window
 {
+    private const double MinStatusWidth = 240;
+
     private readonly DispatcherTimer _timer = new(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(33) };
     private MainViewModel? _viewModel;
     private bool _shuttingDown;
@@ -34,6 +36,24 @@ public partial class MainWindow : Window
             box.ScrollToEnd();
         }
     }
+
+    // On narrow windows the header buttons move to a second row so the status text keeps a readable width.
+    private void OnHeaderSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        bool wrap = HeaderGrid.ActualWidth < OuterWidth(HeaderTitle) + OuterWidth(HeaderTally) + OuterWidth(HeaderActions) + MinStatusWidth;
+        if (Grid.GetRow(HeaderActions) == (wrap ? 1 : 0))
+        {
+            return;
+        }
+
+        Grid.SetRow(HeaderActions, wrap ? 1 : 0);
+        Grid.SetColumn(HeaderActions, wrap ? 0 : 3);
+        Grid.SetColumnSpan(HeaderActions, wrap ? 4 : 1);
+        HeaderActions.HorizontalAlignment = wrap ? HorizontalAlignment.Right : HorizontalAlignment.Stretch;
+        HeaderActions.Margin = new Thickness(14, wrap ? 8 : 0, 0, 0);
+    }
+
+    private static double OuterWidth(FrameworkElement element) => element.ActualWidth + element.Margin.Left + element.Margin.Right;
 
     protected override async void OnClosing(CancelEventArgs e)
     {

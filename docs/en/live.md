@@ -12,13 +12,21 @@ After a successful take, the opening leaves the queue and the talk loads in **Cu
 
 ## Schedule a stream
 
-1. Apply the destination and wait until the first queued clip is ready. Select **Schedule stream…** next to the language selector.
+If you know the start time in advance, you can schedule TallyCaster to take the first clip at that time.
+
+1. Apply the destination and wait until the first queued clip is ready. At the upper right, select **Schedule stream…** next to **Stop streaming**. It is unavailable while streaming.
 2. Check the clip name and destination. Choose the date, hour, minute and second in the PC's local time. For example, for 2:05:30 PM choose `14`, `05` and `30`.
-3. Select **Schedule**. Check the time and destination in the status bar. TallyCaster starts connecting once at that time. Allow for connection and playback delays before the meeting sees the picture.
+3. Select **Schedule**. TallyCaster starts connecting once at that time. Allow for connection and playback delays before the meeting sees the picture.
 
-To change the time, select **Cancel schedule** and schedule again. Changing the first clip or its start position, reapplying the destination or taking manually cancels the schedule. Appending clips does not.
+![The Schedule stream dialog set to take 01_Opening.mp4 at 14:05:30 on 10/12/2026](assets/screens/schedule.png)
 
-Keep the app open and the PC awake. Closing the app clears the schedule. If the start is overdue by a minute or more, for example after sleep, TallyCaster cancels it and logs a warning instead of going on air late. A failed connection is not retried automatically.
+While a stream is scheduled, the status bar shows the start time and destination, and **Schedule stream…** changes to **Cancel schedule**.
+
+![The status bar with the scheduled time and destination, Cancel schedule and an unavailable Stop streaming button](assets/screens/scheduled.png)
+
+To change the time, select **Cancel schedule** and schedule again. Changing the first clip or its start position, or reapplying the destination, cancels the schedule and shows the reason below the status bar. Taking manually also cancels it, without a notice. Appending clips does not.
+
+Keep the app open and the PC awake. Closing the app clears the schedule. If the start is overdue by a minute or more, for example after sleep, TallyCaster cancels it and logs a warning instead of going on air late. A failed connection is not retried automatically. See [if a scheduled stream did not start](help.md).
 
 ## Choose automatic or manual takes
 
@@ -39,7 +47,7 @@ An active still stays on screen when a clip ends. See [how to release a still or
 
 Select **Stop streaming** at the upper right from any tab. Confirm and wait for **Not connected**.
 
-![Stop streaming is available while Load queue and media pool is disabled](assets/screens/stop.png)
+![While streaming, Stop streaming is available, but loading a show and scheduling are disabled](assets/screens/stop.png)
 
 > A black picture does not mean the stream has stopped. Neither the end of the last clip nor a fade to black closes the connection.
 

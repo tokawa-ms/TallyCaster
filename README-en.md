@@ -1,8 +1,8 @@
 ![TallyCaster](docs/assets/banner.svg)
 
-![Version 0.3.2, Windows 11 x64, .NET 10, RTMP / RTMPS](docs/assets/badges.svg)
+![Version 0.3.3, Windows 11 x64, .NET 10, RTMP / RTMPS](docs/assets/badges.svg)
 
-[日本語](README.md) · English · [Illustrated guide](https://tokawa-ms.github.io/TallyCaster/en/) · [Download v0.3.2](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.2)
+[日本語](README.md) · English · [Illustrated guide](https://tokawa-ms.github.io/TallyCaster/en/) · [Download v0.3.3](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.3)
 
 TallyCaster plays local MP4 files into a Microsoft Teams meeting through RTMP-In. An operator can line up an opening announcement, a talk and a break video, each with its own start position. Switching clips keeps the same meeting connection and encoders running. Ingest through RTMP-In and playback inside the meeting have been confirmed in a real Teams meeting.
 
@@ -10,9 +10,9 @@ TallyCaster plays local MP4 files into a Microsoft Teams meeting through RTMP-In
 
 ## Install or update
 
-Download the MSI or ZIP from **Assets** on the [v0.3.2 release page](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.2). Each download has a matching SHA-256 file. The MSI is unsigned.
+Download the MSI or ZIP from **Assets** on the [v0.3.3 release page](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.3). Each download has a matching SHA-256 file. The MSI is unsigned.
 
-Run `TallyCaster-0.3.2-win-x64.msi` on Windows 11 x64 with administrator privileges. Launch TallyCaster from the Start menu. To update, stop streaming, close the app, and run the newer MSI. No manual uninstall is needed. Downgrades are blocked.
+Run `TallyCaster-0.3.3-win-x64.msi` on Windows 11 x64 with administrator privileges. Launch TallyCaster from the Start menu. To update, stop streaming, close the app, and run the newer MSI. No manual uninstall is needed. Downgrades are blocked.
 
 For portable use, extract the entire ZIP and run `TallyCaster.exe`. Switching from ZIP to MSI is a first installation, not an upgrade of the extracted folder. Both editions share the language, bitrates, still image path and remaining queue for the current Windows user. Save a JSON file before closing the app to keep the media pool as well.
 
@@ -34,7 +34,7 @@ Right-click any queue entry, choose **Change start position…**, enter `m:ss`, 
 
 ### Schedule a stream
 
-Instead of **Take** in step 4, select **Schedule stream…** at the top of the window. Choose the local date, hour, minute and second, then select **Schedule**. TallyCaster starts connecting at that time to send the first queued clip. Keep the app open and the PC awake. Select **Cancel schedule** to disarm it before it starts. See [when a schedule is cancelled](docs/en/live.md).
+Instead of **Take** in step 4, select **Schedule stream…** next to **Stop streaming** at the upper right. Choose the local date, hour, minute and second, then select **Schedule**. TallyCaster starts connecting at that time to send the first queued clip. Keep the app open and the PC awake. Select **Cancel schedule** to disarm it before it starts. See [when a schedule is cancelled](docs/en/live.md).
 
 ### Save and load a show
 
@@ -100,6 +100,6 @@ The `docs` directory includes Docsify and its plugins. GitHub Pages publishes `/
 
 TallyCaster's source code is released under the [MIT License](LICENSE). Bundled components such as the FFmpeg libraries remain under their own licenses; the [third-party notices](THIRD-PARTY-NOTICES.md) list them with their terms.
 
-TallyCaster uses libraries from the [FFmpeg project](https://ffmpeg.org/) under the [LGPL version 2.1 or later](licenses/FFmpeg/COPYING.LGPLv2.1). The [v0.3.2 distributions](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.2) include the corresponding FFmpeg source at `sources\FFmpeg-n8.1.3.tar.gz` and the build configuration and scripts in `eng\media`, relative to the application directory. Replacement with interface-compatible FFmpeg DLLs is not restricted.
+TallyCaster uses libraries from the [FFmpeg project](https://ffmpeg.org/) under the [LGPL version 2.1 or later](licenses/FFmpeg/COPYING.LGPLv2.1). The [v0.3.3 distributions](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.3) include the corresponding FFmpeg source at `sources\FFmpeg-n8.1.3.tar.gz` and the build configuration and scripts in `eng\media`, relative to the application directory. Replacement with interface-compatible FFmpeg DLLs is not restricted.
 
 The guide includes Docsify and its plugins. See the [Docsify license](docs/vendor/docsify-5.1.0/LICENSE) and [bundled dependency notices](docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md).

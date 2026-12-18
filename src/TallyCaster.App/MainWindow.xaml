@@ -17,17 +17,21 @@
     <DockPanel>
         <!-- Common status bar (REQ-007): streaming can be checked and stopped from any tab. -->
         <Border DockPanel.Dock="Top" Background="{StaticResource HeaderBrush}" Padding="16,8">
-            <Grid>
+            <Grid x:Name="HeaderGrid" SizeChanged="OnHeaderSizeChanged">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="{loc:Localized App_Title}" Foreground="White" FontSize="20" FontWeight="SemiBold"
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="HeaderTitle" Text="{loc:Localized App_Title}" Foreground="White" FontSize="20" FontWeight="SemiBold"
                            VerticalAlignment="Center" Margin="0,0,20,0" />
-                <Border Grid.Column="1" Margin="0,0,14,0" CornerRadius="4" Padding="10,2" VerticalAlignment="Center"
-                        AutomationProperties.LiveSetting="Assertive">
+                <Border x:Name="HeaderTally" Grid.Column="1" Margin="0,0,14,0" CornerRadius="4" Padding="10,2" VerticalAlignment="Center"
+                        AutomationProperties.LiveSetting="Assertive" SizeChanged="OnHeaderSizeChanged">
                     <Border.Style>
                         <Style TargetType="Border">
                             <Setter Property="Background" Value="{StaticResource IdleTagBrush}" />
@@ -53,12 +57,18 @@
                 </Border>
                 <TextBlock Grid.Column="2" Text="{Binding StatusDetail}" Foreground="#DBEDEE" TextWrapping="Wrap"
                            VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
-                <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                <StackPanel x:Name="HeaderActions" Grid.Column="3" Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center"
+                            SizeChanged="OnHeaderSizeChanged">
                     <Button Content="{loc:Localized Show_Save}" Command="{Binding SaveShowCommand}"
                             ToolTip="{loc:Localized Show_SaveHint}" />
                     <Button Content="{loc:Localized Show_Load}" Command="{Binding LoadShowCommand}"
                             ToolTipService.ShowOnDisabled="True" ToolTip="{loc:Localized Show_LoadHint}" />
-                    <Button Content="{loc:Localized Action_Stop}" Command="{Binding StopCommand}" Margin="6,0,0,0" />
+                    <Button Content="{loc:Localized Schedule_Title}" Command="{Binding ScheduleCommand}" Margin="6,0,8,0"
+                            ToolTipService.ShowOnDisabled="True" ToolTip="{loc:Localized Schedule_Hint}"
+                            Visibility="{Binding IsScheduled, Converter={StaticResource FalseToVisibility}}" />
+                    <Button Content="{loc:Localized Schedule_Cancel}" Command="{Binding CancelScheduleCommand}" Margin="6,0,8,0"
+                            Visibility="{Binding IsScheduled, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Content="{loc:Localized Action_Stop}" Command="{Binding StopCommand}" Margin="0" />
                 </StackPanel>
             </Grid>
         </Border>
@@ -76,6 +86,12 @@
                 <TextBlock Text="{Binding RecoveryText}" VerticalAlignment="Center" Margin="0,0,12,0" />
                 <Button Content="{loc:Localized Action_CueRecovery}" Command="{Binding CueRecoveryCommand}" />
             </StackPanel>
+        </Border>
+
+        <Border DockPanel.Dock="Top" Background="{StaticResource WarningBackBrush}" BorderBrush="{StaticResource WarningBorderBrush}"
+                BorderThickness="0,0,0,1" Padding="16,6"
+                Visibility="{Binding ScheduleNotice, Converter={StaticResource NotEmptyToVisibility}}">
+            <TextBlock Text="{Binding ScheduleNotice}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
         </Border>
 
         <Grid>
@@ -100,13 +116,6 @@
                 </TabItem>
             </TabControl>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,12,0">
-                <TextBlock Text="{Binding ScheduleNotice}" Style="{StaticResource ErrorText}" Margin="0,0,8,0"
-                           VerticalAlignment="Center" AutomationProperties.LiveSetting="Assertive" />
-                <Button Content="{loc:Localized Schedule_Title}" Command="{Binding ScheduleCommand}"
-                        ToolTipService.ShowOnDisabled="True" ToolTip="{loc:Localized Schedule_Hint}"
-                        Visibility="{Binding IsScheduled, Converter={StaticResource FalseToVisibility}}" />
-                <Button Content="{loc:Localized Schedule_Cancel}" Command="{Binding CancelScheduleCommand}"
-                        Visibility="{Binding IsScheduled, Converter={StaticResource BoolToVisibility}}" />
                 <Label Content="{loc:Localized Language_Label}" Target="{Binding ElementName=LanguageSelector}"
                        VerticalAlignment="Center" Padding="0,0,8,0" />
                 <ComboBox x:Name="LanguageSelector" MinWidth="116" SelectedValuePath="Tag"
