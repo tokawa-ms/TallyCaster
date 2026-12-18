@@ -37,6 +37,12 @@ public sealed class DialogPrompt(Window owner) : IUserPrompt
         return dialog.ShowDialog() == true ? dialog.Start : null;
     }
 
+    public DateTimeOffset? ScheduleStart(string clip, string destination)
+    {
+        var dialog = new ScheduleDialog(clip, destination) { Owner = owner, Language = owner.Language };
+        return dialog.ShowDialog() == true ? dialog.Start : null;
+    }
+
     public string? PickShowFile(bool save)
     {
         FileDialog dialog = save ? new SaveFileDialog() : new OpenFileDialog { CheckFileExists = true };

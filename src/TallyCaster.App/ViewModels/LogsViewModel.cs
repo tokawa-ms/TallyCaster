@@ -53,6 +53,8 @@ public sealed class LogsViewModel : ObservableObject
 
     internal void PlaintextApplied() => Warning(UiText.Get("Settings_PlaintextApplied"));
 
+    internal void ScheduleCancelled(string notice) => Warning(notice);
+
     internal void OnProgramChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (sender is not ProgramMonitorViewModel program)

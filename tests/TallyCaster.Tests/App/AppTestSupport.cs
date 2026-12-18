@@ -55,6 +55,9 @@ internal sealed class FakePrompt : IUserPrompt
 
     public TimeSpan? EditStart(string name, TimeSpan current, TimeSpan duration) => OnEditStart?.Invoke(current);
 
+    public DateTimeOffset? ScheduledTime { get; set; }
+    public DateTimeOffset? ScheduleStart(string clip, string destination) => ScheduledTime;
+
     public string? ShowPath { get; set; }
     public string? Error { get; private set; }
     public string? PickShowFile(bool save) => ShowPath;
@@ -68,7 +71,7 @@ internal sealed class AppHarness : IAsyncDisposable
 
     public AppHarness(Func<CancellationToken, Task<EngineStatus>>? check = null,
         Func<string, Task<RegistrationResult>>? register = null, IUiDispatcher? dispatcher = null,
-        IEnumerable<PlaylistEntry>? savedQueue = null)
+        IEnumerable<PlaylistEntry>? savedQueue = null, TimeProvider? clock = null)
     {
         Store = new SettingsStore(Path.Combine(_directory, "settings.json"));
         if (savedQueue is not null) new PlaylistStore(Path.Combine(_directory, "playlist.json")).Save(savedQueue);
@@ -78,7 +81,7 @@ internal sealed class AppHarness : IAsyncDisposable
             register ?? (path => Task.FromResult(new RegistrationResult(path, TestAssets.Create(Path.GetFileNameWithoutExtension(path), TimeSpan.FromMinutes(1)), MediaError.None))),
             null,
             null);
-        Main = new MainViewModel(Controller, Store, Prompt, dispatcher ?? InlineDispatcher.Instance, media);
+        Main = new MainViewModel(Controller, Store, Prompt, dispatcher ?? InlineDispatcher.Instance, media, clock: clock);
     }
 
     public FakeEngine Engine { get; } = new();

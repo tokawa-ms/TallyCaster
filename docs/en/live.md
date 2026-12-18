@@ -4,11 +4,21 @@
 
 ## Take the first clip
 
-Check the destination, clip name and start time in **Cue**, and the running order below. Select **Take** on the opening signal. The first take is always manual.
+Check the destination, clip name and start time in **Cue**, and the running order below. Select **Take** on the opening signal, or schedule the start if you know the time in advance.
 
 ![Opening on air in Program while the talk is cued at five seconds](assets/screens/dashboard.png)
 
 After a successful take, the opening leaves the queue and the talk loads in **Cue**. If the connection or take fails, the first entry stays in place. Check the status bar and [Logs](help.md).
+
+## Schedule a stream
+
+1. Apply the destination and wait until the first queued clip is ready. Select **Schedule stream…** next to the language selector.
+2. Check the clip name and destination. Choose the date, hour, minute and second in the PC's local time. For example, for 2:05:30 PM choose `14`, `05` and `30`.
+3. Select **Schedule**. Check the time and destination in the status bar. TallyCaster starts connecting once at that time. Allow for connection and playback delays before the meeting sees the picture.
+
+To change the time, select **Cancel schedule** and schedule again. Changing the first clip or its start position, reapplying the destination or taking manually cancels the schedule. Appending clips does not.
+
+Keep the app open and the PC awake. Closing the app clears the schedule. If the start is overdue by a minute or more, for example after sleep, TallyCaster cancels it and logs a warning instead of going on air late. A failed connection is not retried automatically.
 
 ## Choose automatic or manual takes
 

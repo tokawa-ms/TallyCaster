@@ -1,6 +1,6 @@
 # Formats and local data
 
-TallyCaster v0.3.1 sends 720p video at 30 fps regardless of the input resolution or frame rate.
+TallyCaster v0.3.2 sends 720p video at 30 fps regardless of the input resolution or frame rate.
 
 ## Supported input
 

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using System.Text.Json;
 using TallyCaster.App.Localization;
@@ -30,6 +31,12 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
     private readonly IUiDispatcher _ui;
     private readonly MediaServices _media;
     private readonly FrameSurface? _programSurface;
+    private readonly TimeProvider _clock;
+
+    private sealed record ScheduledStart(DateTimeOffset At, long CueRevision, IngestTarget Target);
+    private ScheduledStart? _scheduled;
+    private string? _scheduleNoticeKey;
+    private bool _confirmingClose;
 
     private PlayoutSnapshot _snapshot;
     private EngineStatus? _engine;
@@ -40,12 +47,13 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 
     public MainViewModel(
         PlayoutController controller, SettingsStore store, IUserPrompt prompt, IUiDispatcher ui, MediaServices media,
-        string? stillImagePath = null, string? uiLanguage = null)
+        string? stillImagePath = null, string? uiLanguage = null, TimeProvider? clock = null)
     {
         _controller = controller;
         _prompt = prompt;
         _ui = ui;
         _media = media;
+        _clock = clock ?? TimeProvider.System;
         _snapshot = controller.Snapshot;
         _programSurface = media.ProgramMonitor is null ? null : new FrameSurface(media.ProgramMonitor);
         FrameSurface? previewSurface = media.Preview is null ? null : new FrameSurface(media.Preview.Frames);
@@ -60,6 +68,9 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         Pool = new MediaPoolViewModel(media.Register, prompt, asset => Playlist.EnqueueAsync(asset, TimeSpan.Zero));
         SaveShowCommand = new AsyncRelayCommand(SaveShowAsync);
         LoadShowCommand = new AsyncRelayCommand(LoadShowAsync, CanLoadShow);
+        ScheduleCommand = new(Schedule, () => !IsScheduled && CanStart());
+        CancelScheduleCommand = new(() => SetSchedule(null), () => IsScheduled);
+        Playlist.SendHeadCommand.CanExecuteChanged += (_, _) => ScheduleCommand.NotifyCanExecuteChanged();
         StopCommand = new AsyncRelayCommand(StopAsync, () => _snapshot.CanStop);
         CueRecoveryCommand = new AsyncRelayCommand(CueRecoveryAsync, () => RecoveryCandidate is not null);
 
@@ -91,6 +102,18 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 
     public AsyncRelayCommand LoadShowCommand { get; }
 
+    /// <summary>Schedules the prepared queue head for a single connection attempt.</summary>
+    public RelayCommand ScheduleCommand { get; }
+
+    /// <summary>Disarms a pending start without changing the queue.</summary>
+    public RelayCommand CancelScheduleCommand { get; }
+
+    /// <summary>Whether the current session has a pending start.</summary>
+    public bool IsScheduled => _scheduled is not null;
+
+    /// <summary>Explains why a pending start was cancelled automatically.</summary>
+    public string? ScheduleNotice => _scheduleNoticeKey is null ? null : UiText.Get(_scheduleNoticeKey);
+
     public AsyncRelayCommand StopCommand { get; }
 
     public AsyncRelayCommand CueRecoveryCommand { get; }
@@ -109,7 +132,11 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 
     public string StatusDetail
     {
-        get => _statusDetail;
+        get => _scheduled is { } start
+            ? UiText.Format("Schedule_Pending",
+                TimeZoneInfo.ConvertTime(start.At, _clock.LocalTimeZone).ToString("yyyy-MM-dd HH:mm:ss zzz", CultureInfo.InvariantCulture),
+                start.Target.ToString())
+            : _statusDetail;
         private set => Set(ref _statusDetail, value);
     }
 
@@ -133,6 +160,63 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
 
     private ProgramPosition? RecoveryCandidate =>
         _snapshot.State == ProgramState.Faulted ? _snapshot.RecoveryCandidate : null;
+
+    private bool CanStart() => !_disposed && _controller.Snapshot.CanEditSettings &&
+        Settings.IsApplied && Playlist.SendHeadCommand.CanExecute(null);
+
+    private void Schedule()
+    {
+        var cue = _controller.Snapshot.Cue;
+        if (Settings.AppliedTarget is not { } target || cue.Asset is not { } clip ||
+            _prompt.ScheduleStart(clip.Name, target.ToString()) is not { } at) return;
+
+        var start = new ScheduledStart(at, cue.Revision, target);
+        if (!MatchesStart(start) || at <= _clock.GetUtcNow())
+        {
+            _prompt.ShowError(UiText.Get("Schedule_Unavailable"));
+            return;
+        }
+
+        SetSchedule(start);
+    }
+
+    private bool MatchesStart(ScheduledStart start) => CanStart() &&
+        _controller.Snapshot.Cue.Revision == start.CueRevision && Settings.AppliedTarget == start.Target;
+
+    private void SetSchedule(ScheduledStart? start, string? noticeKey = null)
+    {
+        _scheduled = start;
+        _scheduleNoticeKey = noticeKey;
+        OnPropertyChanged(nameof(IsScheduled));
+        OnPropertyChanged(nameof(ScheduleNotice));
+        OnPropertyChanged(nameof(StatusDetail));
+        ScheduleCommand.NotifyCanExecuteChanged();
+        CancelScheduleCommand.NotifyCanExecuteChanged();
+        if (ScheduleNotice is { } notice) Logs.ScheduleCancelled(notice);
+    }
+
+    private void CheckSchedule()
+    {
+        if (_confirmingClose || _scheduled is not { } start) return;
+        var now = _clock.GetUtcNow();
+        if (now < start.At) return;
+
+        // Do not go on air unexpectedly after a long sleep or a clock jump.
+        if (now - start.At >= TimeSpan.FromMinutes(1))
+        {
+            SetSchedule(null, "Schedule_Missed");
+            return;
+        }
+        if (!MatchesStart(start))
+        {
+            SetSchedule(null, "Schedule_Changed");
+            return;
+        }
+
+        // Disarm before Take: it can publish controller changes synchronously.
+        SetSchedule(null);
+        Playlist.SendHeadCommand.Execute(null);
+    }
 
     private async Task SaveShowAsync()
     {
@@ -213,6 +297,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         _programSurface?.Update();
         Cue.Tick();
         Program.Update(_snapshot, _controller.ProgramStatus);
+        CheckSchedule();
     }
 
     /// <summary>Stops on an orderly path after confirmation; the cue is kept (REQ-007).</summary>
@@ -226,8 +311,24 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         await _controller.StopAsync();
     }
 
-    /// <summary>Asks before closing while connecting or streaming. Returns false to keep the window open.</summary>
-    public bool ConfirmClose() => !_controller.Snapshot.CanStop || _prompt.Confirm(UiText.Get("Confirm_ExitWhileLive"));
+    /// <summary>Asks before cancelling a reservation or stopping an active stream.</summary>
+    public bool ConfirmClose()
+    {
+        if (!IsScheduled) return !_controller.Snapshot.CanStop || _prompt.Confirm(UiText.Get("Confirm_ExitWhileLive"));
+
+        // The modal prompt continues pumping timer ticks.
+        _confirmingClose = true;
+        try
+        {
+            if (!_prompt.Confirm(UiText.Get("Schedule_Exit"))) return false;
+            SetSchedule(null);
+            return true;
+        }
+        finally
+        {
+            _confirmingClose = false;
+        }
+    }
 
     public async ValueTask DisposeAsync()
     {
@@ -237,6 +338,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         }
 
         _disposed = true;
+        if (IsScheduled) SetSchedule(null);
         Playlist.Dispose();
         _controller.Changed -= OnControllerChanged;
         await _controller.DisposeAsync();
@@ -263,6 +365,8 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
     internal void RefreshLanguage()
     {
         OnPropertyChanged(nameof(EngineText));
+        OnPropertyChanged(nameof(ScheduleNotice));
+        OnPropertyChanged(nameof(StatusDetail));
         Settings.RefreshLanguage();
         foreach (var item in Pool.Items) item.RefreshLanguage();
         Playlist.RefreshLanguage();
@@ -275,6 +379,11 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
     {
         _snapshot = _controller.Snapshot;
         PlayoutSnapshot s = _snapshot;
+        if (!s.CanEditSettings && (IsScheduled || ScheduleNotice is not null))
+            SetSchedule(null);
+        else if (_scheduled is { } start && !MatchesStart(start))
+            SetSchedule(null, "Schedule_Changed");
+
         Settings.Update(s);
         Cue.Update(s);
         Program.Update(s, _controller.ProgramStatus);

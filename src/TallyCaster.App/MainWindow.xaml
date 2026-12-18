@@ -100,6 +100,13 @@
                 </TabItem>
             </TabControl>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,12,0">
+                <TextBlock Text="{Binding ScheduleNotice}" Style="{StaticResource ErrorText}" Margin="0,0,8,0"
+                           VerticalAlignment="Center" AutomationProperties.LiveSetting="Assertive" />
+                <Button Content="{loc:Localized Schedule_Title}" Command="{Binding ScheduleCommand}"
+                        ToolTipService.ShowOnDisabled="True" ToolTip="{loc:Localized Schedule_Hint}"
+                        Visibility="{Binding IsScheduled, Converter={StaticResource FalseToVisibility}}" />
+                <Button Content="{loc:Localized Schedule_Cancel}" Command="{Binding CancelScheduleCommand}"
+                        Visibility="{Binding IsScheduled, Converter={StaticResource BoolToVisibility}}" />
                 <Label Content="{loc:Localized Language_Label}" Target="{Binding ElementName=LanguageSelector}"
                        VerticalAlignment="Center" Padding="0,0,8,0" />
                 <ComboBox x:Name="LanguageSelector" MinWidth="116" SelectedValuePath="Tag"
