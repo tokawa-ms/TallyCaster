@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.4] - 2026-12-19
+
+### Added
+
+- While TallyCaster is open, Windows no longer puts the PC to sleep or turns off the display because of idle timeouts, so a stream or a scheduled start is not interrupted. Normal power settings apply again after you exit. Sleep that you choose, a closed laptop lid and the screen saver still follow Windows settings. If Windows rejects the request, **Logs** shows a warning.
+
 ## [0.3.3] - 2026-12-18
 
 ### Changed
@@ -32,6 +38,7 @@
 
 - TallyCaster starts in Japanese when no language preference has been saved, including on the first launch after upgrading from 0.2.x. Windows regional settings still control number formatting.
 
+[0.3.4]: https://github.com/tokawa-ms/TallyCaster/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/tokawa-ms/TallyCaster/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/tokawa-ms/TallyCaster/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/tokawa-ms/TallyCaster/compare/v0.3.0...v0.3.1

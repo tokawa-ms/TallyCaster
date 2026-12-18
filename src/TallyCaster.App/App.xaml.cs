@@ -13,9 +13,14 @@ namespace TallyCaster.App;
 
 public partial class App : Application
 {
+    private KeepAwake? _keepAwake;
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        // Hold the request on the UI thread for the whole session so a scheduled start is not missed.
+        _keepAwake = new KeepAwake();
 
         SettingsStore store = new();
         var quality = store.Load(out string? stillImagePath, out string language);
@@ -37,7 +42,18 @@ public partial class App : Application
         window.Attach(viewModel);
         MainWindow = window;
         window.Show();
+        if (!_keepAwake.IsActive)
+        {
+            viewModel.Logs.KeepAwakeUnavailable();
+        }
+
         _ = viewModel.InitializeAsync();
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _keepAwake?.Dispose();
+        base.OnExit(e);
     }
 
     internal static void ApplyLanguage(string language)

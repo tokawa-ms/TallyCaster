@@ -26,7 +26,7 @@ While a stream is scheduled, the status bar shows the start time and destination
 
 To change the time, select **Cancel schedule** and schedule again. Changing the first clip or its start position, or reapplying the destination, cancels the schedule and shows the reason below the status bar. Taking manually also cancels it, without a notice. Appending clips does not.
 
-Keep the app open and the PC awake. Closing the app clears the schedule. If the start is overdue by a minute or more, for example after sleep, TallyCaster cancels it and logs a warning instead of going on air late. A failed connection is not retried automatically. See [if a scheduled stream did not start](help.md).
+Keep the app open. Closing the app clears the schedule. While TallyCaster is open, the PC does not sleep or turn off the display on its own. Choosing **Sleep** from the Start menu or closing a laptop lid still puts it to sleep, and the schedule cannot start. If the start is overdue by a minute or more, for example after sleep, TallyCaster cancels it and logs a warning instead of going on air late. A failed connection is not retried automatically. See [if a scheduled stream did not start](help.md).
 
 ## Choose automatic or manual takes
 

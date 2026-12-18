@@ -30,6 +30,6 @@ In this example the meeting receives “Starting shortly” from **Program**. �
 - [Resume after a disconnect](help.md)
 - [Check supported formats and saved settings](reference.md)
 
-This guide covers v0.3.3 in English. The screenshots were captured locally using a fictional event and destination. Click or tap a screenshot to enlarge it.
+This guide covers v0.3.4 in English. The screenshots were captured locally using a fictional event and destination. Click or tap a screenshot to enlarge it.
 
 See the [Docsify dependency notices](https://github.com/tokawa-ms/TallyCaster/blob/main/docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md) for the libraries used to display, search and zoom the guide.

@@ -15,7 +15,7 @@ Check the connection status at the top of the window and the picture in **Progra
 If TallyCaster cancels a schedule, a notice below the status bar explains why, and **Logs** records it.
 
 - **Playout changed. Schedule cancelled.** You changed the first clip or its start position, or reapplied the destination, after scheduling. Check the queue and schedule again.
-- **Start missed by 1 min or more. Cancelled.** The PC was asleep or busy at the start time. TallyCaster does not go on air late. Select **Take** yourself if you still want to start.
+- **Start missed by 1 min or more. Cancelled.** The PC was asleep or busy at the start time. TallyCaster prevents automatic sleep while it is open, but not sleep that you choose or a closed laptop lid. It does not go on air late. Select **Take** yourself if you still want to start.
 - **The connection failed.** The status bar and **Logs** show the reason. TallyCaster does not retry automatically. Check the connection and destination, then select **Take**.
 - **No notice.** Closing the app clears the schedule. Schedule the stream again.
 
