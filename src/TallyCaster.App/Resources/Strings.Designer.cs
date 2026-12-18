@@ -677,6 +677,15 @@ namespace TallyCaster.App.Resources {
                 return ResourceManager.GetString("Log_Help", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to PC の自動スリープと画面の消灯を防げませんでした。予約配信を使う場合は、Windows の電源設定でスリープと画面の電源オフを「なし」にしてください。.
+        /// </summary>
+        public static string Log_KeepAwakeUnavailable {
+            get {
+                return ResourceManager.GetString("Log_KeepAwakeUnavailable", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to 送出キューの先頭を準備できません。{0}.
@@ -1399,7 +1408,7 @@ namespace TallyCaster.App.Resources {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to 指定時刻に自動で接続し、この素材を送出します。アプリを開いたまま、PC がスリープしないようにしてください。先頭の素材や開始位置の変更、送出先の再適用、手動送出で予約は解除されます。.
+        ///   Looks up a localized string similar to 指定時刻に自動で接続し、この素材を送出します。起動中は PC の自動スリープを防ぎますが、手動でスリープすると開始できません。先頭の素材や開始位置の変更、送出先の再適用、手動送出で予約は解除されます。.
         /// </summary>
         public static string Schedule_Help {
             get {

@@ -26,7 +26,7 @@
   <data name="Schedule_Hour"><value>Hour</value></data>
   <data name="Schedule_Minute"><value>Minute</value></data>
   <data name="Schedule_Second"><value>Second</value></data>
-  <data name="Schedule_Help"><value>TallyCaster will connect and send this clip automatically. Keep the app open and the PC awake. Changing the first clip or its start position, reapplying the destination or taking manually cancels the schedule.</value></data>
+  <data name="Schedule_Help"><value>TallyCaster will connect and send this clip automatically. It prevents automatic sleep while open, but cannot start if you put the PC to sleep. Changing the first clip or its start position, reapplying the destination or taking manually cancels the schedule.</value></data>
   <data name="Schedule_Invalid"><value>Choose a future time. Avoid times skipped or repeated by a daylight saving change.</value></data>
   <data name="Schedule_Apply"><value>Schedule</value></data>
   <data name="Schedule_Cancel"><value>Cancel schedule</value></data>
@@ -58,6 +58,7 @@
   </data>
   <data name="Log_PlaylistPrepareFailed"><value>Could not prepare the first item in the playout queue. {0}</value></data>
   <data name="Log_Unexpected"><value>An unexpected application error occurred.</value></data>
+  <data name="Log_KeepAwakeUnavailable"><value>Could not keep the PC awake and the display on. Before scheduling a stream, set sleep and screen timeout to Never in Windows power settings.</value></data>
   <data name="Log_CueFailed" xml:space="preserve">
     <value>The cued clip is unavailable. {0}</value>
   </data>

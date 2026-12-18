@@ -55,6 +55,8 @@ public sealed class LogsViewModel : ObservableObject
 
     internal void ScheduleCancelled(string notice) => Warning(notice);
 
+    internal void KeepAwakeUnavailable() => Warning(UiText.Get("Log_KeepAwakeUnavailable"));
+
     internal void OnProgramChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (sender is not ProgramMonitorViewModel program)
