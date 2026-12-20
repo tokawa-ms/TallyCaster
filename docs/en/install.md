@@ -4,19 +4,19 @@ On Windows 11 x64, choose the MSI for a Start menu installation or the ZIP for a
 
 ## Download the app
 
-Open [TallyCaster v0.3.4 on GitHub Releases](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.4) and expand **Assets**. You do not need to sign in.
+Open [TallyCaster v0.3.5 on GitHub Releases](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.5) and expand **Assets**. You do not need to sign in.
 
 | File | Use |
 | --- | --- |
-| `TallyCaster-0.3.4-win-x64.msi` | Install or upgrade with Windows Installer. |
-| `TallyCaster-0.3.4-win-x64.zip` | Run from an extracted folder. |
+| `TallyCaster-0.3.5-win-x64.msi` | Install or upgrade with Windows Installer. |
+| `TallyCaster-0.3.5-win-x64.zip` | Run from an extracted folder. |
 | Matching `.sha256` file | Compare the SHA-256 hash of the download. This is not an installer. |
 
 Both packages include the corresponding source for the [FFmpeg](https://ffmpeg.org/) libraries under the [LGPL 2.1 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). Look for `sources\FFmpeg-n8.1.3.tar.gz`, the build scripts and configuration in `eng\media`, and license texts in `licenses\FFmpeg` in the app folder. GitHub's automatic **Source code** archives do not include this FFmpeg archive.
 
 ## Install or upgrade with the MSI
 
-1. Run the MSI with administrator privileges. The v0.3.4 MSI is unsigned. If your organization restricts software installation, contact your administrator.
+1. Run the MSI with administrator privileges. The v0.3.5 MSI is unsigned. If your organization restricts software installation, contact your administrator.
 2. Launch **TallyCaster** from the Start menu.
 3. Wait for the startup media check. If a warning remains, see [Troubleshooting](help.md).
 
@@ -26,7 +26,7 @@ To upgrade, stop streaming, close TallyCaster and run the newer MSI. You do not 
 
 Right-click the ZIP, choose **Extract All**, then open `TallyCaster.exe`. Keep the executable, DLLs and subfolders together.
 
-Moving from ZIP to MSI installs a separate copy and leaves the extracted folder intact. Both use the same language, bitrates, still image path and remaining queue for the same Windows user. [Save a show](show.md) before closing to keep the media pool as well.
+Moving from ZIP to MSI installs a separate copy and leaves the extracted folder intact. Both use the same language, bitrates, still image path, media pool and remaining queue for the same Windows user.
 
 ## Choose the display language
 

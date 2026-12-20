@@ -1,6 +1,6 @@
 # Formats and local data
 
-TallyCaster v0.3.4 sends 720p video at 30 fps regardless of the input resolution or frame rate.
+TallyCaster v0.3.5 sends 720p video at 30 fps regardless of the input resolution or frame rate.
 
 ## Supported input
 
@@ -30,6 +30,7 @@ Enter `%LOCALAPPDATA%\TallyCaster` in the File Explorer address bar to find the 
 | File | Contents |
 | --- | --- |
 | `settings.json` | Selected display language (`uiLanguage`: `ja` or `en`, omitted if unset), video and audio bitrates, still image path |
+| `media-pool.json` | Media pool paths and order |
 | `playlist.json` | Remaining queue paths, order and start positions |
 | Named JSON file | The media pool and remaining queue at the time you [saved the show](show.md), in the location you chose |
 

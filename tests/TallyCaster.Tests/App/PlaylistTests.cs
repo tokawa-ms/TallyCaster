@@ -15,6 +15,112 @@ public sealed class PlaylistTests
         new(Path.Combine(Path.GetDirectoryName(app.Store.FilePath)!, "playlist.json"));
 
     [Fact]
+    public async Task Durations_TrackRestoredEntriesAndStartEdits()
+    {
+        await using var app = new AppHarness(savedQueue:
+            [new(_a.Path, TimeSpan.FromSeconds(5)), new(_b.Path, TimeSpan.FromSeconds(10))]);
+        await app.Main.InitializeAsync();
+        var queue = app.Main.Playlist;
+        Assert.Equal(["0:55.000", "0:50.000"], queue.Items.Select(i => i.DurationText));
+        Assert.Equal(UiText.Format("Playlist_Total", "1:45.000"), queue.QueueDurationText);
+        app.Prompt.OnEditStart = _ => TimeSpan.FromSeconds(20);
+        await queue.EditStartAsync(queue.Items[1]);
+        Assert.Equal("0:40.000", queue.Items[1].DurationText);
+        Assert.Equal(UiText.Format("Playlist_Total", "1:35.000"), queue.QueueDurationText);
+        queue.Selected = queue.Items[0];
+        queue.RemoveCommand.Execute(null);
+        Assert.Equal(UiText.Format("Playlist_Total", "0:40.000"), queue.QueueDurationText);
+    }
+
+    [Fact]
+    public async Task MissingRestoredEntry_ShowsUnknownRatherThanIncompleteTotal()
+    {
+        await using var app = new AppHarness(register: path => Task.FromResult(path == _a.Path
+            ? new RegistrationResult(path, _a, MediaError.None)
+            : new RegistrationResult(path, null, MediaError.FileNotFound)),
+            savedQueue: [new(_a.Path, TimeSpan.Zero), new(_b.Path, TimeSpan.Zero)]);
+        await app.Main.InitializeAsync();
+        Assert.Equal("—", app.Main.Playlist.Items[1].DurationText);
+        Assert.Equal(UiText.Format("Playlist_Total", "—"), app.Main.Playlist.QueueDurationText);
+        Assert.NotNull(app.Main.Playlist.Message);
+    }
+
+    [Fact]
+    public async Task ProgramTime_FollowsPositionsEarlyCutsAndNaturalEnd()
+    {
+        await using var app = new AppHarness();
+        await app.Main.InitializeAsync();
+        app.Apply();
+        var queue = app.Main.Playlist;
+        await queue.EnqueueAsync(_a, TimeSpan.FromSeconds(10));
+        await queue.EnqueueAsync(_b, TimeSpan.FromSeconds(20));
+        await queue.SendHeadCommand.ExecuteAsync();
+        var session = Assert.Single(app.Engine.Sessions);
+        session.SetPosition(TimeSpan.FromSeconds(25));
+        app.Main.Tick();
+        Assert.Equal(UiText.Format("Program_TotalTime", "0:15", "1:30", "1:15"), queue.ProgramTimeText);
+        await queue.SendHeadCommand.ExecuteAsync();
+        session.SetPosition(TimeSpan.FromSeconds(30));
+        app.Main.Tick();
+        Assert.Equal(UiText.Format("Program_TotalTime", "0:25", "0:55", "0:30"), queue.ProgramTimeText);
+        session.SetPosition(TimeSpan.FromSeconds(23));
+        app.Main.Tick();
+        Assert.Equal(UiText.Format("Program_TotalTime", "0:18", "0:55", "0:37"), queue.ProgramTimeText);
+        session.Raise(ProgramEventKind.EndOfMedia);
+        app.Main.Tick();
+        Assert.Equal(UiText.Format("Program_TotalTime", "0:55", "0:55", "0:00"), queue.ProgramTimeText);
+        await app.Main.StopAsync();
+        app.Main.Tick();
+        Assert.Null(queue.ProgramTimeText);
+    }
+
+    [Fact]
+    public async Task ProgramTime_AutomaticAdvanceCountsCompletedClipAndResetsForNewSession()
+    {
+        await using var app = new AppHarness();
+        await app.Main.InitializeAsync();
+        app.Apply();
+        var queue = app.Main.Playlist;
+        await queue.EnqueueAsync(_a, TimeSpan.FromSeconds(10));
+        await queue.EnqueueAsync(_b, TimeSpan.FromSeconds(20));
+        await queue.SendHeadCommand.ExecuteAsync();
+        var session = Assert.Single(app.Engine.Sessions);
+        session.Raise(ProgramEventKind.EndOfMedia);
+        await TestAssets.Eventually(() => queue.IsEmpty);
+        session.SetPosition(TimeSpan.FromSeconds(25));
+        app.Main.Tick();
+        Assert.Equal(UiText.Format("Program_TotalTime", "0:55", "1:30", "0:35"), queue.ProgramTimeText);
+        await app.Main.StopAsync();
+        await queue.EnqueueAsync(_c, TimeSpan.FromSeconds(30));
+        await queue.SendHeadCommand.ExecuteAsync();
+        app.Main.Tick();
+        Assert.Equal(UiText.Format("Program_TotalTime", "0:00", "0:30", "0:30"), queue.ProgramTimeText);
+    }
+
+    [Fact]
+    public async Task ProgramTime_DoesNotMistakeNewGenerationOfSameClipForPreviousPosition()
+    {
+        await using var app = new AppHarness();
+        await app.Main.InitializeAsync();
+        app.Apply();
+        var queue = app.Main.Playlist;
+        await queue.EnqueueAsync(_a, TimeSpan.FromSeconds(10));
+        await queue.EnqueueAsync(_a, TimeSpan.FromSeconds(20));
+        await queue.SendHeadCommand.ExecuteAsync();
+        var session = Assert.Single(app.Engine.Sessions);
+        session.SetPosition(TimeSpan.FromSeconds(25));
+        app.Main.Tick();
+        session.SetStatusGeneration(2);
+        session.SetPosition(TimeSpan.FromSeconds(22));
+        app.Main.Tick();
+        Assert.Equal(UiText.Format("Program_TotalTime", "0:15", "1:30", "1:15"), queue.ProgramTimeText);
+        await queue.SendHeadCommand.ExecuteAsync();
+        session.SetPosition(TimeSpan.FromSeconds(30));
+        app.Main.Tick();
+        Assert.Equal(UiText.Format("Program_TotalTime", "0:25", "0:55", "0:30"), queue.ProgramTimeText);
+    }
+
+    [Fact]
     public async Task EditStart_TargetsRestoredDuplicateWithoutChangingCue_AndRefreshesHeadPreview()
     {
         await using var app = new AppHarness(savedQueue: [new(_a.Path, TimeSpan.Zero), new(_a.Path, TimeSpan.FromSeconds(2))]);
@@ -235,7 +341,7 @@ public sealed class PlaylistTests
     }
 
     [Fact]
-    public async Task RestoredQueue_CuesOnlyItsHead_AndIgnoresLatePreparationAfterRemoval()
+    public async Task RestoredQueue_ResolvesDurations_AndIgnoresLatePreparationAfterRemoval()
     {
         var slow = new TaskCompletionSource<RegistrationResult>(TaskCreationOptions.RunContinuationsAsynchronously);
         List<string> opened = [];
@@ -247,7 +353,8 @@ public sealed class PlaylistTests
         }, savedQueue: [new(_a.Path, TimeSpan.Zero), new(_b.Path, at)]);
         var startup = app.Main.InitializeAsync();
         var queue = app.Main.Playlist;
-        Assert.Equal([_a.Path], opened);
+        Assert.Equal([_a.Path, _b.Path], opened);
+        Assert.Equal("0:57.397", queue.Items[1].DurationText);
         queue.Selected = queue.Items[0];
         queue.RemoveCommand.Execute(null);
         Assert.Equal([_a.Path, _b.Path], opened);

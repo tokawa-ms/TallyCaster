@@ -65,7 +65,8 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
             new PlaylistStore(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(store.FilePath)!, "playlist.json")),
             media.Register, () => IsEngineReady, Logs.PlaylistFailed, prompt);
         Cue = new CueViewModel(Playlist, media.Preview, previewSurface, ui);
-        Pool = new MediaPoolViewModel(media.Register, prompt, asset => Playlist.EnqueueAsync(asset, TimeSpan.Zero));
+        Pool = new MediaPoolViewModel(media.Register, prompt, asset => Playlist.EnqueueAsync(asset, TimeSpan.Zero),
+            new MediaPoolStore(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(store.FilePath)!, "media-pool.json")));
         SaveShowCommand = new AsyncRelayCommand(SaveShowAsync);
         LoadShowCommand = new AsyncRelayCommand(LoadShowAsync, CanLoadShow);
         ScheduleCommand = new(Schedule, () => !IsScheduled && CanStart());
@@ -264,6 +265,8 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
     public async Task InitializeAsync()
     {
         Task restorePreview = Playlist.PrepareHeadAsync();
+        Task restoreDurations = Playlist.ResolveDurationsAsync();
+        Task restorePool = Pool.RestoreAsync();
         EngineStatus status;
         try
         {
@@ -283,7 +286,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         OnPropertyChanged(nameof(EngineText));
         OnPropertyChanged(nameof(IsEngineReady));
         Playlist.Update();
-        await restorePreview;
+        await Task.WhenAll(restorePreview, restoreDurations, restorePool);
     }
 
     /// <summary>Called by the UI timer (about 30 times a second).</summary>
@@ -297,6 +300,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         _programSurface?.Update();
         Cue.Tick();
         Program.Update(_snapshot, _controller.ProgramStatus);
+        Playlist.UpdateProgramTime(_snapshot, _controller.ProgramStatus);
         CheckSchedule();
     }
 
@@ -369,6 +373,7 @@ public sealed class MainViewModel : ObservableObject, IAsyncDisposable
         OnPropertyChanged(nameof(StatusDetail));
         Settings.RefreshLanguage();
         foreach (var item in Pool.Items) item.RefreshLanguage();
+        Pool.RefreshLanguage();
         Playlist.RefreshLanguage();
         Cue.RefreshLanguage();
         Program.RefreshLanguage();

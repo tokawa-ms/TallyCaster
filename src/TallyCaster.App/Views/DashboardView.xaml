@@ -46,6 +46,7 @@
                     <Button Content="{loc:Localized Playlist_Send}" Command="{Binding SendHeadCommand}" Style="{StaticResource AccentButton}" />
                 </WrapPanel>
                 <TextBlock DockPanel.Dock="Bottom" Text="{Binding Message}" Style="{StaticResource ErrorText}" />
+                <TextBlock DockPanel.Dock="Bottom" Text="{Binding QueueDurationText}" Margin="0,4,0,0" />
                 <Grid>
                     <ListView ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" SelectionMode="Single"
                               AutomationProperties.Name="{loc:Localized Playlist_Title}">
@@ -58,9 +59,10 @@
                         </ListView.ItemContainerStyle>
                         <ListView.View>
                             <GridView>
-                                <GridViewColumn Width="80" CellTemplate="{StaticResource ThumbnailCell}" />
-                                <GridViewColumn Header="{loc:Localized Pool_ColumnName}" Width="240" DisplayMemberBinding="{Binding Name}" />
-                                <GridViewColumn Header="{loc:Localized Playlist_Start}" Width="95" DisplayMemberBinding="{Binding StartText}" />
+                                <GridViewColumn Width="70" CellTemplate="{StaticResource ThumbnailCell}" />
+                                <GridViewColumn Header="{loc:Localized Pool_ColumnName}" Width="135" DisplayMemberBinding="{Binding Name}" />
+                                <GridViewColumn Header="{loc:Localized Playlist_Start}" Width="90" DisplayMemberBinding="{Binding StartText}" />
+                                <GridViewColumn Header="{loc:Localized Playlist_ActualDuration}" Width="100" DisplayMemberBinding="{Binding DurationText}" />
                             </GridView>
                         </ListView.View>
                     </ListView>
@@ -81,6 +83,7 @@
                                 Style="{StaticResource AccentButton}" Margin="0" />
                     </StackPanel>
                 </DockPanel>
+                <TextBlock DockPanel.Dock="Bottom" Text="{Binding PersistenceError}" Style="{StaticResource ErrorText}" TextWrapping="Wrap" />
                 <Grid>
                     <ListView x:Name="PoolList" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}"
                               SelectionMode="Single" AllowDrop="True"

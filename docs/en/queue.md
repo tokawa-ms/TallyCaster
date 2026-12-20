@@ -12,6 +12,10 @@ The media pool lists the files you can use. The playout queue lists what will go
 
 To play the same break video twice, add it to the queue twice. Each occurrence has its own start position.
 
+**Actual duration** is the time from each entry's start position to the end. **Program length** below the queue sums the remaining entries. If a duration cannot be determined, the total is shown as `—`.
+
+While streaming, the counter next to the language selector shows the position, program length and remaining time, including the portion already sent. An early cut removes the unsent portion from the total. Time spent holding on black is not included.
+
 ## Edit a later entry
 
 Right-click `02_Talk.mp4` in the queue and select **Change start position…**. You do not need to move it to the top.

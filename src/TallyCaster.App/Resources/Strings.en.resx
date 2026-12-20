@@ -336,6 +336,12 @@
   <data name="Playlist_Up"><value>Move up</value></data>
   <data name="Playlist_Down"><value>Move down</value></data>
   <data name="Playlist_Start"><value>Start</value></data>
+  <data name="Playlist_ActualDuration"><value>Actual duration</value></data>
+  <data name="Playlist_Total"><value>Program length: {0}</value></data>
+  <data name="Playlist_DurationError"><value>Could not determine the duration of {0}. The program length is unknown.</value></data>
+  <data name="Program_TotalTime"><value>{0} / {1} | Remaining {2}</value></data>
+  <data name="Pool_LoadError"><value>The saved media pool could not be loaded.</value></data>
+  <data name="Pool_SaveError"><value>The media pool could not be saved. These changes will not survive a restart.</value></data>
   <data name="Playlist_EditStart"><value>Change start position…</value></data>
   <data name="Playlist_Duration"><value>Clip duration: {0}</value></data>
   <data name="Playlist_EntryChanged"><value>The entry was changed or taken. The start position was not applied.</value></data>

@@ -1,5 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.IO;
+using System.Text.Json;
 using TallyCaster.App.Localization;
 using TallyCaster.App.Mvvm;
 using TallyCaster.App.Services;
@@ -95,13 +97,17 @@ public sealed class MediaPoolViewModel : ObservableObject
     private readonly Func<string, Task<RegistrationResult>> _register;
     private readonly IUserPrompt _prompt;
     private readonly Func<MediaAsset, Task> _enqueue;
+    private readonly MediaPoolStore? _store;
     private MediaItemViewModel? _selected;
+    private string? _persistenceErrorKey;
 
-    public MediaPoolViewModel(Func<string, Task<RegistrationResult>> register, IUserPrompt prompt, Func<MediaAsset, Task> enqueue)
+    public MediaPoolViewModel(Func<string, Task<RegistrationResult>> register, IUserPrompt prompt, Func<MediaAsset, Task> enqueue,
+        MediaPoolStore? store = null)
     {
         _register = register;
         _prompt = prompt;
         _enqueue = enqueue;
+        _store = store;
         Items.CollectionChanged += (_, _) => OnPropertyChanged(nameof(IsEmpty));
         AddFilesCommand = new AsyncRelayCommand(() => AddAsync(_prompt.PickMediaFiles()));
         RemoveCommand = new RelayCommand(Remove, () => _selected is not null);
@@ -113,6 +119,42 @@ public sealed class MediaPoolViewModel : ObservableObject
     internal event Action<MediaError>? RegistrationFailed;
 
     public bool IsEmpty => Items.Count == 0;
+    public string? PersistenceError => _persistenceErrorKey is null ? null : UiText.Get(_persistenceErrorKey);
+
+    internal async Task RestoreAsync()
+    {
+        if (_store is null) return;
+        IReadOnlyList<string> paths;
+        try { paths = _store.Load(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
+        {
+            SetPersistenceError("Pool_LoadError");
+            return;
+        }
+        await AddCoreAsync(paths, save: false);
+    }
+
+    internal void RefreshLanguage() => OnPropertyChanged(nameof(PersistenceError));
+
+    private void SetPersistenceError(string? key)
+    {
+        _persistenceErrorKey = key;
+        OnPropertyChanged(nameof(PersistenceError));
+    }
+
+    private void Save()
+    {
+        if (_store is null) return;
+        try
+        {
+            _store.Save(Items.Select(item => item.Path));
+            SetPersistenceError(null);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            SetPersistenceError("Pool_SaveError");
+        }
+    }
 
     public AsyncRelayCommand AddFilesCommand { get; }
 
@@ -137,11 +179,13 @@ public sealed class MediaPoolViewModel : ObservableObject
     {
         SelectedItem = null;
         Items.Clear();
-        return AddAsync(paths);
+        return AddCoreAsync(paths, save: true, forceSave: true);
     }
 
     /// <summary>Adds files in the given order. A path already in the pool is skipped.</summary>
-    public async Task AddAsync(IEnumerable<string> paths)
+    public Task AddAsync(IEnumerable<string> paths) => AddCoreAsync(paths, save: true);
+
+    private async Task AddCoreAsync(IEnumerable<string> paths, bool save, bool forceSave = false)
     {
         List<(MediaItemViewModel Item, Task<RegistrationResult> Task)> pending = [];
         foreach (string path in paths)
@@ -167,6 +211,7 @@ public sealed class MediaPoolViewModel : ObservableObject
             pending.Add((item, RegisterAsync(full)));
         }
 
+        if (save && (forceSave || pending.Count > 0)) Save();
         if (pending.Count > 0 && SelectedItem is null)
         {
             SelectedItem = pending[0].Item;
@@ -216,5 +261,6 @@ public sealed class MediaPoolViewModel : ObservableObject
         int index = Items.IndexOf(item);
         Items.Remove(item);
         SelectedItem = Items.Count == 0 ? null : Items[Math.Min(index, Items.Count - 1)];
+        Save();
     }
 }

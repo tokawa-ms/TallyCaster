@@ -1,8 +1,8 @@
 ![TallyCaster](docs/assets/banner.svg)
 
-![Version 0.3.4, Windows 11 x64, .NET 10, RTMP / RTMPS](docs/assets/badges.svg)
+![Version 0.3.5, Windows 11 x64, .NET 10, RTMP / RTMPS](docs/assets/badges.svg)
 
-[日本語](README.md) · English · [Illustrated guide](https://tokawa-ms.github.io/TallyCaster/en/) · [Download v0.3.4](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.4)
+[日本語](README.md) · English · [Illustrated guide](https://tokawa-ms.github.io/TallyCaster/en/) · [Download v0.3.5](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.5)
 
 TallyCaster plays local MP4 files into a Microsoft Teams meeting through RTMP-In. An operator can line up an opening announcement, a talk and a break video, each with its own start position. Switching clips keeps the same meeting connection and encoders running. Ingest through RTMP-In and playback inside the meeting have been confirmed in a real Teams meeting.
 
@@ -10,11 +10,11 @@ TallyCaster plays local MP4 files into a Microsoft Teams meeting through RTMP-In
 
 ## Install or update
 
-Download the MSI or ZIP from **Assets** on the [v0.3.4 release page](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.4). Each download has a matching SHA-256 file. The MSI is unsigned.
+Download the MSI or ZIP from **Assets** on the [v0.3.5 release page](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.5). Each download has a matching SHA-256 file. The MSI is unsigned.
 
-Run `TallyCaster-0.3.4-win-x64.msi` on Windows 11 x64 with administrator privileges. Launch TallyCaster from the Start menu. To update, stop streaming, close the app, and run the newer MSI. No manual uninstall is needed. Downgrades are blocked.
+Run `TallyCaster-0.3.5-win-x64.msi` on Windows 11 x64 with administrator privileges. Launch TallyCaster from the Start menu. To update, stop streaming, close the app, and run the newer MSI. No manual uninstall is needed. Downgrades are blocked.
 
-For portable use, extract the entire ZIP and run `TallyCaster.exe`. Switching from ZIP to MSI is a first installation, not an upgrade of the extracted folder. Both editions share the language, bitrates, still image path and remaining queue for the current Windows user. Save a JSON file before closing the app to keep the media pool as well.
+For portable use, extract the entire ZIP and run `TallyCaster.exe`. Switching from ZIP to MSI is a first installation, not an upgrade of the extracted folder. Both editions share the language, bitrates, still image path, media pool and remaining queue for the current Windows user.
 
 ## Display language
 
@@ -31,6 +31,8 @@ At the right of the tab row, choose **表示言語 → English** or **Language �
 5. **Take next when the clip ends** is on at startup. Turn it off to take each clip manually.
 
 Right-click any queue entry, choose **Change start position…**, enter `m:ss`, and select **Apply**. Only that entry changes, even if the same clip appears more than once. Thumbnails show a frame near the beginning in the media pool and the selected start frame in the queue.
+
+Each entry's **Actual duration** runs from its start position to the end; **Program length** sums the remaining queue. While streaming, the counter next to the language selector includes the portion already sent. Cutting early adjusts the total to exclude the part not sent. An unavailable duration is shown as `—`.
 
 ### Schedule a stream
 
@@ -81,7 +83,7 @@ To package a release, publish a self-contained `win-x64` Release build to `artif
 | --- | --- |
 | Input | Local MP4 with H.264 Baseline, Main or High video up to Level 5.1 (8-bit 4:2:0, SDR) and AAC-LC audio or no audio. |
 | Output | 1280×720 at 30 fps, H.264 video and 48 kHz stereo AAC-LC. Video: 500–3,000 kbps (default 2,000); audio: 96–192 kbps (default 128). |
-| Saved on disk | Under `%LOCALAPPDATA%\TallyCaster`, `settings.json` stores the display language, bitrates and still image path; `playlist.json` stores the remaining files, their order and start positions. Media files are referenced, not copied. |
+| Saved on disk | Under `%LOCALAPPDATA%\TallyCaster`, `settings.json` stores the display language, bitrates and still image path; `media-pool.json` stores the media pool; `playlist.json` stores the remaining files, their order and start positions. Media files are referenced, not copied. |
 | Connection details | The ingest URL and stream key stay in memory. A plain `rtmp://` destination requires confirmation; TallyCaster never downgrades RTMPS automatically. |
 
 Detailed or fast-moving footage can exceed the selected bitrate. See the [local FLV and loopback RTMP measurements](spikes/PlayoutProbe/README.md) and the [original design notes (Japanese)](plan/design-teams-rtmp-in-1.md).
@@ -100,6 +102,6 @@ The `docs` directory includes Docsify and its plugins. GitHub Pages publishes `/
 
 TallyCaster's source code is released under the [MIT License](LICENSE). Bundled components such as the FFmpeg libraries remain under their own licenses; the [third-party notices](THIRD-PARTY-NOTICES.md) list them with their terms.
 
-TallyCaster uses libraries from the [FFmpeg project](https://ffmpeg.org/) under the [LGPL version 2.1 or later](licenses/FFmpeg/COPYING.LGPLv2.1). The [v0.3.4 distributions](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.4) include the corresponding FFmpeg source at `sources\FFmpeg-n8.1.3.tar.gz` and the build configuration and scripts in `eng\media`, relative to the application directory. Replacement with interface-compatible FFmpeg DLLs is not restricted.
+TallyCaster uses libraries from the [FFmpeg project](https://ffmpeg.org/) under the [LGPL version 2.1 or later](licenses/FFmpeg/COPYING.LGPLv2.1). The [v0.3.5 distributions](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.5) include the corresponding FFmpeg source at `sources\FFmpeg-n8.1.3.tar.gz` and the build configuration and scripts in `eng\media`, relative to the application directory. Replacement with interface-compatible FFmpeg DLLs is not restricted.
 
 The guide includes Docsify and its plugins. See the [Docsify license](docs/vendor/docsify-5.1.0/LICENSE) and [bundled dependency notices](docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md).
