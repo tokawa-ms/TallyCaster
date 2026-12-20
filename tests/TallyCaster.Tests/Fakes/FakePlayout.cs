@@ -141,6 +141,9 @@ internal sealed class FakeSession(OutputQuality quality) : IPlayoutSession
 
     public long Generation => _generation;
 
+    public void SetPosition(TimeSpan position) => Status = Status with { Position = position };
+    public void SetStatusGeneration(long generation) => Status = Status with { Generation = generation };
+
     public async Task ConnectAsync(CancellationToken cancellationToken)
     {
         ConnectCalls++;

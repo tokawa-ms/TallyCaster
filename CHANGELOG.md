@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.5] - 2026-12-20
+
+### Added
+
+- See each queued clip's duration from its start position and the total length of the remaining queue.
+- While streaming, see the program position, length and remaining time next to the language selector.
+- Restore the media pool automatically on the next launch.
+
+### Fixed
+
+- The media pool no longer disappears on restart when it has not been saved to a show file.
+
 ## [0.3.4] - 2026-12-19
 
 ### Added
@@ -38,6 +50,7 @@
 
 - TallyCaster starts in Japanese when no language preference has been saved, including on the first launch after upgrading from 0.2.x. Windows regional settings still control number formatting.
 
+[0.3.5]: https://github.com/tokawa-ms/TallyCaster/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/tokawa-ms/TallyCaster/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/tokawa-ms/TallyCaster/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/tokawa-ms/TallyCaster/compare/v0.3.1...v0.3.2

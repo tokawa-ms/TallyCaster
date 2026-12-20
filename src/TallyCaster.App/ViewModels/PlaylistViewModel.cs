@@ -13,10 +13,25 @@ internal enum PlaylistIssue { Load, Save, Prepare }
 
 public sealed class PlaylistItem(PlaylistEntry entry, MediaAsset? asset = null) : ObservableObject
 {
+    private MediaAsset? _asset = asset;
     public PlaylistEntry Entry { get; private set; } = entry;
-    internal MediaAsset? Asset { get; set; } = asset;
+    internal MediaAsset? Asset
+    {
+        get => _asset;
+        set
+        {
+            if (Set(ref _asset, value))
+            {
+                OnPropertyChanged(nameof(DurationText));
+                OnPropertyChanged(nameof(Thumbnail));
+            }
+        }
+    }
     public string Name => Path.GetFileName(Entry.Path);
     public string StartText => TimeFormat.WithMilliseconds(Entry.InPoint);
+    internal TimeSpan? Duration => Asset is null || Entry.InPoint >= Asset.Duration
+        ? null : Asset.Duration - Entry.InPoint;
+    public string DurationText => Duration is { } duration ? TimeFormat.WithMilliseconds(duration) : "—";
     /// <summary>The frame at this occurrence's own start position.</summary>
     public ThumbnailRequest Thumbnail => new(Entry.Path, Asset, Entry.InPoint);
 
@@ -24,6 +39,7 @@ public sealed class PlaylistItem(PlaylistEntry entry, MediaAsset? asset = null) 
     {
         Entry = Entry with { InPoint = start };
         OnPropertyChanged(nameof(StartText));
+        OnPropertyChanged(nameof(DurationText));
         OnPropertyChanged(nameof(Thumbnail));
     }
 }
@@ -47,6 +63,13 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
     private bool _autoAdvance = true;
     private bool _disposed;
     private Func<string>? _message;
+    private TimeSpan _completed;
+    private TimeSpan _currentStart;
+    private MediaAsset? _currentAsset;
+    private long _currentTakeId;
+    private long _currentGeneration;
+    private TimeSpan _lastCurrentElapsed;
+    private string? _programTimeText;
 
     internal PlaylistViewModel(PlayoutController controller, PlaylistStore store,
         Func<string, Task<RegistrationResult>> register, Func<bool> canSend, Action<PlaylistIssue, string?> report,
@@ -81,8 +104,22 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
     public RelayCommand DownCommand { get; }
     public AsyncRelayCommand SendHeadCommand { get; }
     public string? Message => _message?.Invoke();
+    public string QueueDurationText => UiText.Format("Playlist_Total", FormatTotal(QueueDuration));
+    public string? ProgramTimeText
+    {
+        get => _programTimeText;
+        private set => Set(ref _programTimeText, value);
+    }
+    private TimeSpan? QueueDuration => _items.Any(item => item.Duration is null)
+        ? null : TimeSpan.FromTicks(_items.Sum(item => item.Duration!.Value.Ticks));
+    private static string FormatTotal(TimeSpan? value) => value is { } time ? TimeFormat.WithMilliseconds(time) : "—";
     private void SetMessage(Func<string>? message) => Set(ref _message, message, nameof(Message));
-    internal void RefreshLanguage() => OnPropertyChanged(nameof(Message));
+    internal void RefreshLanguage()
+    {
+        OnPropertyChanged(nameof(Message));
+        OnPropertyChanged(nameof(QueueDurationText));
+        UpdateProgramTime(_controller.Snapshot, _controller.ProgramStatus);
+    }
     internal PlaylistItem? Head => _items.FirstOrDefault();
     internal bool CanEdit => !_disposed && !_taking && _controller.Snapshot.CanEditCue;
 
@@ -104,14 +141,15 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         }
     }
 
-    internal Task ReplaceAsync(IEnumerable<PlaylistEntry> entries)
+    internal async Task ReplaceAsync(IEnumerable<PlaylistEntry> entries)
     {
         _items.Clear();
         foreach (var entry in entries) _items.Add(new(entry));
         Selected = Head;
         SetMessage(null);
         _handledEnd = _controller.Snapshot.HoldReason;
-        return QueueChangedAsync();
+        Task preparation = QueueChangedAsync();
+        await Task.WhenAll(preparation, ResolveDurationsAsync());
     }
 
     internal Task EnqueueAsync(MediaAsset asset, TimeSpan start, bool atFront = false)
@@ -171,6 +209,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
 
         item.Asset ??= asset;
         item.SetStart(start.Value);
+        OnPropertyChanged(nameof(QueueDurationText));
         if (item == Head)
         {
             // Reopen both the preview and the prepared cue, including a previously invalid head.
@@ -190,6 +229,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         if (InPoint.Validate(start, asset.Duration) != InPointError.None) return CueRequestResult.InvalidInPoint;
         // A synchronous preparation can raise Ready (and auto-take) before SetInPointAsync returns.
         head.SetStart(start);
+        OnPropertyChanged(nameof(QueueDurationText));
         Save();
         var result = await _controller.SetInPointAsync(start);
         Update();
@@ -212,6 +252,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
                 var asset = await RegisterEntryAsync(head);
                 if (_disposed || version != _headVersion) return;
                 head.Asset = asset;
+                OnPropertyChanged(nameof(QueueDurationText));
             }
 
             var result = await _controller.PrepareAsync(head.Asset, head.Entry.InPoint);
@@ -230,6 +271,67 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
     {
         var result = await _register(item.Entry.Path);
         return result.Asset ?? throw new MediaException(result.Error, result.NativeCode);
+    }
+
+    internal async Task ResolveDurationsAsync()
+    {
+        foreach (var item in _items.ToArray())
+        {
+            if (_disposed || !_items.Contains(item) || item.Asset is not null ||
+                ReferenceEquals(item, _previewHead)) continue;
+            try
+            {
+                var asset = await RegisterEntryAsync(item);
+                if (!_disposed && _items.Contains(item) && item.Asset is null &&
+                    !ReferenceEquals(item, _previewHead))
+                {
+                    item.Asset = asset;
+                    OnPropertyChanged(nameof(QueueDurationText));
+                }
+            }
+            catch (Exception ex) when (ex is MediaException or OutputException or IOException or UnauthorizedAccessException)
+            {
+                if (!_disposed && _items.Contains(item))
+                {
+                    SetMessage(() => UiText.Format("Playlist_DurationError", item.Name));
+                    _report(PlaylistIssue.Prepare, UiText.Describe(ex is MediaException media ? media.Error : MediaError.ReadFailed));
+                }
+            }
+        }
+    }
+
+    internal void UpdateProgramTime(PlayoutSnapshot snapshot, ProgramStatus? status)
+    {
+        if (!snapshot.IsOnAir || _currentAsset is null)
+        {
+            ProgramTimeText = null;
+            return;
+        }
+        if (snapshot.ProgramTakeId != _currentTakeId) return;
+        if (snapshot is { State: ProgramState.Holding, HoldReason.Kind: ProgramEventKind.EndOfMedia } ||
+            status is not null && status.Asset == _currentAsset && status.Generation == _currentGeneration)
+            _lastCurrentElapsed = CurrentElapsed(snapshot, status);
+        TimeSpan elapsed = _lastCurrentElapsed;
+        TimeSpan position = _completed + elapsed;
+        TimeSpan? total = QueueDuration is { } queued
+            ? _completed + (_currentAsset.Duration - _currentStart) + queued : null;
+        TimeSpan? remaining = total is { } length
+            ? TimeSpan.FromSeconds(Math.Max(0, Math.Floor(length.TotalSeconds) - Math.Floor(position.TotalSeconds)))
+            : null;
+        ProgramTimeText = UiText.Format("Program_TotalTime", TimeFormat.MinutesSeconds(position),
+            total is { } t ? TimeFormat.MinutesSeconds(t) : "—",
+            remaining is { } r ? TimeFormat.MinutesSeconds(r) : "—");
+    }
+
+    private TimeSpan CurrentElapsed(PlayoutSnapshot snapshot, ProgramStatus? status)
+    {
+        if (_currentAsset is null) return TimeSpan.Zero;
+        TimeSpan position = snapshot is { State: ProgramState.Holding, HoldReason.Kind: ProgramEventKind.EndOfMedia }
+            ? _currentAsset.Duration
+            : status is not null && status.Asset == _currentAsset && status.Generation == _currentGeneration
+                ? status.Position : _currentStart;
+        return TimeSpan.FromTicks(Math.Clamp((position - _currentStart).Ticks, 0,
+            (_currentAsset.Duration - _currentStart).Ticks));
     }
 
     private void ReportMediaError(PlaylistItem item, Exception ex)
@@ -278,6 +380,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
     {
         if (!CanSend(expected)) return;
         var head = _items[0];
+        UpdateProgramTime(expected, _controller.ProgramStatus);
         _taking = true;
         NotifyCommands();
         try
@@ -285,9 +388,16 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
             var result = await _controller.TakeAsync(expected);
             if (result == TakeResult.Taken)
             {
+                _completed = expected.IsOnAir ? _completed + _lastCurrentElapsed : TimeSpan.Zero;
+                _currentAsset = head.Asset;
+                _currentStart = head.Entry.InPoint;
+                _lastCurrentElapsed = TimeSpan.Zero;
+                _currentTakeId = _controller.Snapshot.ProgramTakeId;
+                _currentGeneration = _controller.ProgramStatus?.Generation ?? 0;
                 _items.RemoveAt(0);
                 if (Selected == head) Selected = Head;
                 _ = QueueChangedAsync();
+                UpdateProgramTime(_controller.Snapshot, _controller.ProgramStatus);
             }
             else if (result is TakeResult.MediaFailed or TakeResult.OutputFailed)
             {
@@ -324,6 +434,7 @@ public sealed class PlaylistViewModel : ObservableObject, IDisposable
         if (Head != _previewHead) SetMessage(null);
         Save();
         OnPropertyChanged(nameof(IsEmpty));
+        OnPropertyChanged(nameof(QueueDurationText));
         Task preparation = PrepareHeadAsync();
         Update();
         return preparation;

@@ -313,6 +313,12 @@
   <data name="Playlist_Up"><value>上へ</value></data>
   <data name="Playlist_Down"><value>下へ</value></data>
   <data name="Playlist_Start"><value>開始位置</value></data>
+  <data name="Playlist_ActualDuration"><value>実動画長</value></data>
+  <data name="Playlist_Total"><value>番組長：{0}</value></data>
+  <data name="Playlist_DurationError"><value>{0} の実動画長を確認できません。番組長は不明です。</value></data>
+  <data name="Program_TotalTime"><value>{0} / {1} ｜ 残り {2}</value></data>
+  <data name="Pool_LoadError"><value>保存したメディアプールを読み込めませんでした。</value></data>
+  <data name="Pool_SaveError"><value>メディアプールを保存できませんでした。今回の変更は再起動後に復元できません。</value></data>
   <data name="Playlist_EditStart"><value>開始位置を変更…</value></data>
   <data name="Playlist_Duration"><value>素材の長さ：{0}</value></data>
   <data name="Playlist_EntryChanged"><value>対象の項目が変更または送出されたため、開始位置を変更しませんでした。</value></data>

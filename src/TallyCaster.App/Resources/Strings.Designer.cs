@@ -1039,6 +1039,15 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 実動画長.
+        /// </summary>
+        public static string Playlist_ActualDuration {
+            get {
+                return ResourceManager.GetString("Playlist_ActualDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to 再生終了時に次を自動送出.
         /// </summary>
         public static string Playlist_Auto {
@@ -1062,6 +1071,15 @@ namespace TallyCaster.App.Resources {
         public static string Playlist_Duration {
             get {
                 return ResourceManager.GetString("Playlist_Duration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} の実動画長を確認できません。番組長は不明です。.
+        /// </summary>
+        public static string Playlist_DurationError {
+            get {
+                return ResourceManager.GetString("Playlist_DurationError", resourceCulture);
             }
         }
         
@@ -1152,6 +1170,15 @@ namespace TallyCaster.App.Resources {
         public static string Playlist_Title {
             get {
                 return ResourceManager.GetString("Playlist_Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 番組長：{0}.
+        /// </summary>
+        public static string Playlist_Total {
+            get {
+                return ResourceManager.GetString("Playlist_Total", resourceCulture);
             }
         }
         
@@ -1255,11 +1282,29 @@ namespace TallyCaster.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 保存したメディアプールを読み込めませんでした。.
+        /// </summary>
+        public static string Pool_LoadError {
+            get {
+                return ResourceManager.GetString("Pool_LoadError", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to なし.
         /// </summary>
         public static string Pool_NoAudio {
             get {
                 return ResourceManager.GetString("Pool_NoAudio", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to メディアプールを保存できませんでした。今回の変更は再起動後に復元できません。.
+        /// </summary>
+        public static string Pool_SaveError {
+            get {
+                return ResourceManager.GetString("Pool_SaveError", resourceCulture);
             }
         }
         
@@ -1359,6 +1404,15 @@ namespace TallyCaster.App.Resources {
         public static string Program_Position {
             get {
                 return ResourceManager.GetString("Program_Position", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} / {1} ｜ 残り {2}.
+        /// </summary>
+        public static string Program_TotalTime {
+            get {
+                return ResourceManager.GetString("Program_TotalTime", resourceCulture);
             }
         }
         

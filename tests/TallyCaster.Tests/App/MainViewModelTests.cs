@@ -1,6 +1,8 @@
 using TallyCaster.App.Localization;
 using TallyCaster.Core;
 using TallyCaster.Media;
+using TallyCaster.App.ViewModels;
+using TallyCaster.App.Services;
 using TallyCaster.Tests.Fakes;
 
 namespace TallyCaster.Tests.App;
@@ -10,6 +12,51 @@ public sealed class MainViewModelTests
 {
     private readonly MediaAsset _a = TestAssets.Create("A", TimeSpan.FromMinutes(5));
     private readonly MediaAsset _b = TestAssets.Create("B", TimeSpan.FromMinutes(5));
+
+    [Fact]
+    public async Task MediaPool_RestoresLastChangesAndKeepsMissingFiles()
+    {
+        await using var app = new AppHarness();
+        await app.Main.InitializeAsync();
+        await app.Main.Pool.AddAsync([_a.Path, _b.Path]);
+        app.Main.Pool.SelectedItem = app.Main.Pool.Items[0];
+        app.Main.Pool.RemoveCommand.Execute(null);
+        await app.Main.DisposeAsync();
+
+        var controller = new PlayoutController(new FakeEngine(), app.Store.Load());
+        var media = new MediaServices(_ => Task.FromResult(new EngineStatus(EngineHealth.Ready)),
+            path => Task.FromResult(new RegistrationResult(path, null, MediaError.FileNotFound)), null, null);
+        await using var restored = new MainViewModel(controller, app.Store, app.Prompt, InlineDispatcher.Instance, media);
+        await restored.InitializeAsync();
+        var item = Assert.Single(restored.Pool.Items);
+        Assert.Equal(_b.Path, item.Path);
+        Assert.False(item.IsAvailable);
+        Assert.Equal([_b.Path], new MediaPoolStore(Path.Combine(Path.GetDirectoryName(app.Store.FilePath)!, "media-pool.json")).Load());
+    }
+
+    [Fact]
+    public async Task MediaPool_InvalidSavedDataIsReportedAndNotOverwrittenOnStartup()
+    {
+        await using var app = new AppHarness();
+        string path = Path.Combine(Path.GetDirectoryName(app.Store.FilePath)!, "media-pool.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        await File.WriteAllTextAsync(path, "{");
+        await app.Main.InitializeAsync();
+        Assert.Equal(UiText.Get("Pool_LoadError"), app.Main.Pool.PersistenceError);
+        await app.Main.Pool.AddAsync([]);
+        Assert.Equal("{", await File.ReadAllTextAsync(path));
+    }
+
+    [Fact]
+    public async Task MediaPool_SaveFailureIsVisible()
+    {
+        await using var app = new AppHarness();
+        string path = Path.Combine(Path.GetDirectoryName(app.Store.FilePath)!, "media-pool.json");
+        Directory.CreateDirectory(path);
+        await app.Main.Pool.AddAsync([_a.Path]);
+        Assert.Equal(UiText.Get("Pool_SaveError"), app.Main.Pool.PersistenceError);
+        Assert.Single(app.Main.Pool.Items);
+    }
 
     [Fact]
     public async Task ShowFile_RestoresBothListsAndExactDuplicateCuePointsWithoutSavingDestination()

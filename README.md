@@ -1,8 +1,8 @@
 ![TallyCaster](docs/assets/banner.svg)
 
-![バージョン 0.3.4、Windows 11 x64、.NET 10、RTMP／RTMPS](docs/assets/badges.svg)
+![バージョン 0.3.5、Windows 11 x64、.NET 10、RTMP／RTMPS](docs/assets/badges.svg)
 
-日本語 · [English](README-en.md) · [操作ガイド](https://tokawa-ms.github.io/TallyCaster/) · [ダウンロード（v0.3.4）](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.4)
+日本語 · [English](README-en.md) · [操作ガイド](https://tokawa-ms.github.io/TallyCaster/) · [ダウンロード（v0.3.5）](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.5)
 
 TallyCaster は、手元の MP4 動画を Microsoft Teams 会議の RTMP-In に送出する Windows アプリです。例えば、開会前の案内、本編、休憩映像を番組順に並べ、それぞれ指定した位置から再生できます。素材が切り替わっても会議への接続とエンコーダーは維持されます。実際の Teams 会議で、RTMP-In への取り込みと会議内での受信を確認しています。
 
@@ -10,11 +10,11 @@ TallyCaster は、手元の MP4 動画を Microsoft Teams 会議の RTMP-In に�
 
 ## インストールと更新
 
-[GitHub Releases](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.4) の **Assets** から MSI または ZIP をダウンロードします。各ファイルの SHA-256 も公開しています。MSI は未署名です。
+[GitHub Releases](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.5) の **Assets** から MSI または ZIP をダウンロードします。各ファイルの SHA-256 も公開しています。MSI は未署名です。
 
-Windows 11 x64 で `TallyCaster-0.3.4-win-x64.msi` を実行し、管理者権限でインストールします。スタートメニューから TallyCaster を起動できます。更新時は配信を停止してアプリを閉じ、新しいバージョンの MSI を実行してください。旧版を先に削除する必要はありません。古いバージョンへの上書きはできません。
+Windows 11 x64 で `TallyCaster-0.3.5-win-x64.msi` を実行し、管理者権限でインストールします。スタートメニューから TallyCaster を起動できます。更新時は配信を停止してアプリを閉じ、新しいバージョンの MSI を実行してください。旧版を先に削除する必要はありません。古いバージョンへの上書きはできません。
 
-インストールせずに使う場合は、ZIP をすべて展開して `TallyCaster.exe` を起動します。ZIP 版から MSI 版に移る場合は初回インストールとなり、展開済みのフォルダーは残ります。同じ Windows ユーザーなら、表示言語、画質設定、静止画のパスと未送出のキューを引き継げます。メディアプールも残すには終了前に JSON に保存してください。
+インストールせずに使う場合は、ZIP をすべて展開して `TallyCaster.exe` を起動します。ZIP 版から MSI 版に移る場合は初回インストールとなり、展開済みのフォルダーは残ります。同じ Windows ユーザーなら、表示言語、画質設定、静止画のパス、メディアプールと未送出のキューを引き継げます。
 
 ## 表示言語を変更する
 
@@ -31,6 +31,8 @@ Windows 11 x64 で `TallyCaster-0.3.4-win-x64.msi` を実行し、管理者権�
 5. 「再生終了時に次を自動送出」は起動時にオンです。配信中の素材が正常に終わると、次の素材を送出します。手動で切り替える場合はオフにしてください。
 
 送出キューでは、先頭以外の行も右クリックして「開始位置を変更…」を選び、`分:秒` を入力して「適用」を押せます。同じ動画が複数あっても、変更されるのはその行だけです。左端のサムネイルには、メディアプールでは冒頭付近、送出キューでは各行の開始位置の映像が表示されます。
+
+各行の「実動画長」は開始位置から動画の最後までの長さ、「番組長」は未送出の行の合計です。配信中は表示言語の左に、送出済みの部分を含む再生位置、番組長、残り時間を表示します。途中で次の動画へ切り替えると、送出しなかった部分を除いて番組長を更新します。動画の長さを確認できない場合は `—` を表示します。
 
 ### 予約配信
 
@@ -81,7 +83,7 @@ dotnet run --project src\TallyCaster.App
 | --- | --- |
 | 入力 | ローカルの MP4。映像は H.264 Baseline／Main／High、Level 5.1 以下、8-bit 4:2:0、SDR。音声は AAC-LC または音声なし。 |
 | 出力 | 1280×720・30 fps の H.264 と、48 kHz ステレオの AAC-LC。映像は 500～3,000 kbps（既定 2,000）、音声は 96～192 kbps（既定 128）。 |
-| ローカル保存 | `%LOCALAPPDATA%\TallyCaster` の `settings.json` に表示言語、ビットレート、静止画のパス、`playlist.json` に未送出の素材のパス・順序・開始位置を保存します。素材本体はコピーしません。 |
+| ローカル保存 | `%LOCALAPPDATA%\TallyCaster` の `settings.json` に表示言語、ビットレート、静止画のパス、`media-pool.json` にメディアプール、`playlist.json` に未送出の素材のパス・順序・開始位置を保存します。素材本体はコピーしません。 |
 | 接続情報 | 取り込み URL とストリームのキーはメモリ上だけで扱います。平文の `rtmp://` には確認が必要で、RTMPS から自動的に切り替えることはありません。 |
 
 動きの激しい素材では実測ビットレートが設定を上回る場合があります。[ローカル FLV・ループバック RTMP の検証記録](spikes/PlayoutProbe/README.md)に測定条件と結果があります。メディア処理の構成は[初期設計書](plan/design-teams-rtmp-in-1.md)を参照してください。
@@ -100,6 +102,6 @@ Docsify とプラグインは `docs` に同梱しています。公開元は `ma
 
 TallyCaster のソースコードは [MIT License](LICENSE) で公開しています。同梱する FFmpeg などのコンポーネントには、それぞれのライセンスが適用されます。対象と条件は[サードパーティ表記](THIRD-PARTY-NOTICES.md)にまとめています。
 
-TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 以降](licenses/FFmpeg/COPYING.LGPLv2.1)で使用しています。[v0.3.4 の配布物](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.4)には、アプリのフォルダー内の `sources\FFmpeg-n8.1.3.tar.gz` に対応する FFmpeg のソース、`eng\media` にビルド設定・スクリプトを同梱しています。互換性のある FFmpeg DLL への差し替えは制限していません。
+TallyCaster は [FFmpeg](https://ffmpeg.org/) のライブラリを [LGPL 2.1 以降](licenses/FFmpeg/COPYING.LGPLv2.1)で使用しています。[v0.3.5 の配布物](https://github.com/tokawa-ms/TallyCaster/releases/tag/v0.3.5)には、アプリのフォルダー内の `sources\FFmpeg-n8.1.3.tar.gz` に対応する FFmpeg のソース、`eng\media` にビルド設定・スクリプトを同梱しています。互換性のある FFmpeg DLL への差し替えは制限していません。
 
 操作ガイドに同梱する Docsify とプラグインについては、[Docsify のライセンス](docs/vendor/docsify-5.1.0/LICENSE)と[内包ライブラリの表記](docs/vendor/docsify-5.1.0/THIRD-PARTY-NOTICES.md)を参照してください。
